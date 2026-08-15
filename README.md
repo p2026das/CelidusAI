@@ -1,6 +1,6 @@
-# CelidusAI — Your CAD Copilot
+# CelidusAI — Your CAD Agent
 
-[Celidus.com](https://celidus.com) — An AI-powered **text-to-CAD** copilot for
+[Celidus.com](https://celidus.com) — An AI-powered **text-to-CAD** agent for
 [FreeCAD](https://www.freecad.org). Describe a part in plain English and CelidusAI turns it
 into a working FreeCAD Python script that builds the 3D model in your document.
 
