@@ -823,6 +823,7 @@ class CelidusAIServer(object):
         self.driver_connected = False
         self.driver_info = {}
         self.driver_last_seen = 0.0
+        self.freecad_proc = None
         self.state_lock = threading.Lock()
         self._counter = 0
         self.memory = Memory()
@@ -888,9 +889,11 @@ class CelidusAIServer(object):
             return False
         macro = os.path.join(_HERE, "CelidusAI-Driver.FCMacro")
         try:
-            subprocess.Popen([exe, macro],
-                             cwd=_HERE,
-                             creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            proc = subprocess.Popen([exe, macro],
+                                    cwd=_HERE,
+                                    creationflags=getattr(subprocess, "CREATE_NEW_CONSOLE", 0))
+            with self.state_lock:
+                self.freecad_proc = proc
             return True
         except Exception:
             return False
@@ -904,7 +907,16 @@ class CelidusAIServer(object):
     def driver_alive(self, timeout=10):
         """True only while the driver has been polling recently. FreeCAD
         may exit (or be killed) without ever notifying the server, so the
-        sticky driver_connected flag is not enough - we heartbeat instead."""
+        sticky driver_connected flag is not enough - we heartbeat instead.
+        If we launched FreeCAD ourselves and that process has exited, the
+        driver is dead immediately (no stale-heartbeat window)."""
+        proc = self.freecad_proc
+        if proc is not None:
+            try:
+                if proc.poll() is not None:
+                    return False
+            except Exception:  # noqa: BLE001
+                pass
         return (self.driver_connected
                 and (time.time() - self.driver_last_seen) < timeout)
 
