@@ -52,6 +52,34 @@ so the OpenAI / Claude / Mistral / OpenRouter editions share one codebase.
   holes, fillets/chamfers/drafts/thickness, linear/polar patterns, mirrors, booleans and
   clones — merged into the model's tool registry and system prompt.
 
+## 💡 How CelidusAI differs
+
+Text-to-CAD generation for FreeCAD is a growing space (FreeCAD AI, FreeCAD MCP,
+local-agent copilots, and commercial cloud builders). Most tools stop at *generation*.
+CelidusAI goes further — it is the only FreeCAD agent with a **measure-then-learn
+design review loop**:
+
+- **It measures what it built.** After every batch the driver reads the real geometry
+  (volume, surface area, wall thickness, holes, radii, draft) and the server runs
+  shape-grounded DFM rules — thin walls, non-standard holes, sharp corners, draft,
+  material cost. No guessing from code; the review is based on the actual solid.
+- **It learns from your decisions.** Every **Fix / Ignore / Approve** click is stored in
+  a persistent SQLite memory. The reviewer ranks issues by historical fix-rate, so the
+  loudest warnings are the ones people actually act on, and it applies the preferences
+  you taught it (default wall thickness, hole radius, …) to future builds.
+- **It remembers design patterns.** Known issue types from past builds with the same
+  tool-call signature surface automatically as pattern warnings on the next build.
+- **It prices the part.** Using density and price-per-kg, every build reports material
+  cost next to volume.
+- **One web flow, end to end.** Describe a part (or upload a sketch/photo), CelidusAI
+  opens FreeCAD, plans with tool calls, builds the solid, measures it, reviews it, and
+  lets you fix issues with one click — with a **40+ tool Sketcher & PartDesign library**
+  (patterns, mirrors, booleans, fillets, chamfers, drafts, clones) rather than raw
+  generated scripts.
+
+Generation is the table stakes. **Measuring real geometry and learning from how you
+respond to its reviews** is what makes CelidusAI an agent rather than a code generator.
+
 ## 📋 Requirements
 
 - **FreeCAD 0.20+** (Python 3, Qt5/PySide2). FreeCAD 1.0 works too.
