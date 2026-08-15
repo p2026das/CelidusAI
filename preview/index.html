@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CelidusAI — UI preview (mock LLM)</title>
+<style>
+  /* ---------- resets ---------- */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #141414;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #e0e0e0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    overflow: auto;
+  }
+
+  /* ---------- mock FreeCAD window ---------- */
+  .window {
+    width: min(1180px, 100%);
+    height: min(780px, 92vh);
+    min-height: 560px;
+    display: flex; flex-direction: column;
+    border: 1px solid #3d3d3d; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,.6);
+  }
+  .titlebar {
+    background: #2d2d2d; color: #fff; padding: 7px 14px;
+    font-size: 12px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #3d3d3d;
+  }
+  .titlebar .dots { display: flex; gap: 6px; }
+  .titlebar .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .titlebar .dot.r { background: #e05252; } .titlebar .dot.y { background: #e0b352; } .titlebar .dot.g { background: #63b35f; }
+  .titlebar .appname { font-weight: 600; letter-spacing: .3px; }
+  .titlebar .badge { margin-left: auto; color: #8a8a8a; font-size: 11px; }
+  .toolbar {
+    background: #252526; border-bottom: 1px solid #3d3d3d;
+    padding: 6px 12px; display: flex; gap: 8px; align-items: center; font-size: 11px; color: #9a9a9a;
+  }
+  .toolbar .tb-item { padding: 3px 10px; background: #333; border-radius: 4px; color: #cfcfcf; cursor: default; }
+  .toolbar .tb-item.sel { background: #0066cc; color: #fff; }
+
+  .content { flex: 1; display: flex; min-height: 0; }
+
+  /* ---------- combo view (fake tree) ---------- */
+  .combo {
+    width: 210px; background: #252526; border-right: 1px solid #3d3d3d;
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .combo h4 {
+    font-size: 11px; font-weight: 600; color: #9a9a9a; text-transform: uppercase;
+    letter-spacing: .6px; padding: 10px 12px 6px; border-bottom: 1px solid #333;
+  }
+  #tree { flex: 1; overflow: auto; padding: 8px 6px; font-size: 12px; }
+  .tree-node { padding: 3px 8px; border-radius: 4px; display: flex; align-items: center; gap: 7px; cursor: default; }
+  .tree-node.root { font-weight: 600; color: #fff; }
+  .tree-node.child { margin-left: 14px; color: #d5d5d5; }
+  .tree-node.grandchild { margin-left: 28px; color: #b8b8b8; }
+  .tree-node:hover { background: #333; }
+  .swatch { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+  .tree-empty { color: #6a6a6a; font-size: 11px; padding: 4px 8px; font-style: italic; }
+
+  /* ---------- 3d viewport (canvas renderer) ---------- */
+  .viewport {
+    flex: 1; min-width: 0; position: relative; background: #1b2431;
+    background-image:
+      linear-gradient(rgba(120,150,190,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,150,190,.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  #viewCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+  #viewCanvas:active { cursor: grabbing; }
+  .viewport .hint {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; color: #7d8aa0;
+    font-size: 13px; text-align: center; padding: 20px;
+    pointer-events: none;
+  }
+  .viewport .hint .big { font-size: 44px; }
+  .viewport .controls {
+    position: absolute; top: 10px; right: 12px; font-size: 11px; color: #6f7c94;
+    background: rgba(20,30,45,.55); border-radius: 4px; padding: 2px 8px;
+  }
+  .viewport .holemode {
+    position: absolute; top: 10px; left: 12px; display: none;
+    font-size: 11px; color: #ffb86b; background: rgba(90,50,10,.6);
+    border: 1px solid #b8773a; border-radius: 4px; padding: 2px 8px;
+  }
+  .viewport .axis { position: absolute; left: 14px; bottom: 14px; font-size: 11px; color: #7d8aa0; letter-spacing: 1px; }
+  .viewport .axis b.x { color: #e05252; } .viewport .axis b.y { color: #63b35f; } .viewport .axis b.z { color: #5b8dd9; }
+
+  /* ---------- mock report view (mirrors FreeCAD's console) ---------- */
+  .reportbar { background: #1b1b1f; border-top: 1px solid #3d3d3d; flex: none; }
+  .reporthead {
+    font-size: 11px; color: #9a9a9a; padding: 4px 10px; cursor: pointer;
+    user-select: none; display: flex; justify-content: space-between;
+  }
+  .reporthead:hover { color: #cfcfcf; }
+  #reportLog {
+    font-family: Consolas, Monaco, monospace; font-size: 11px; color: #8ec98e;
+    padding: 0 10px 8px; margin: 0; white-space: pre-wrap; max-height: 110px;
+    overflow: auto; line-height: 1.5;
+  }
+
+  /* ---------- CelidusAI dock (faithful port of celidusai_core.py styles) ---------- */
+  .dock {
+    width: 380px; background: #1e1e1e; border-left: 1px solid #3d3d3d;
+    display: flex; flex-direction: column; min-height: 0; flex: none;
+  }
+  .dock-title {
+    background: #2d2d2d; color: #fff; font-weight: bold; font-size: 14px;
+    padding: 8px 12px; border-bottom: 1px solid #3d3d3d;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .dock-title .reset {
+    font-size: 11px; font-weight: normal; color: #8a8a8a; cursor: pointer;
+    border: 1px solid #3d3d3d; border-radius: 4px; padding: 2px 7px;
+  }
+  .dock-title .reset:hover { color: #fff; border-color: #5a5a5a; }
+  .provider { color: #8a8a8a; font-size: 11px; padding: 6px 12px 2px; }
+
+  #chat {
+    flex: 1; overflow-y: auto; padding: 8px;
+    font-size: 13px; color: #e8e8e8; min-height: 0;
+    scrollbar-width: thin; scrollbar-color: #3d3d3d transparent;
+  }
+  #chat::-webkit-scrollbar { width: 8px; }
+  #chat::-webkit-scrollbar-thumb { background: #3d3d3d; border-radius: 4px; }
+
+  .bubble { margin: 6px 0; }
+  .bubble .who { color: #808080; font-size: 11px; margin-top: 2px; }
+  .bubble.user { text-align: right; }
+  .bubble.user .box {
+    display: inline-block; max-width: 85%; text-align: left;
+    background: #2b4a75; color: #fff; border-radius: 10px;
+    padding: 8px 12px; font-size: 13px; word-break: break-word;
+  }
+  .bubble.assistant { text-align: left; }
+  .bubble.assistant .box {
+    display: inline-block; max-width: 90%; text-align: left;
+    background: #2b2b2b; border: 1px solid #3d3d3d; border-radius: 10px;
+    padding: 8px 12px; font-size: 13px; word-break: break-word;
+  }
+  .bubble.assistant .msg-text { line-height: 1.45; }
+  .codeblock {
+    background: #111; color: #d4d4d4; border: 1px solid #3d3d3d;
+    border-radius: 8px; padding: 10px; margin: 8px 0;
+    font-family: Consolas, Monaco, monospace; font-size: 12px;
+    white-space: pre-wrap; word-break: break-word; line-height: 1.5;
+  }
+  .info { color: #7ab97a; font-size: 12px; margin: 4px 0; }
+  .error {
+    background: #3a1f1f; color: #ff8f8f; border: 1px solid #7a3030;
+    border-radius: 8px; padding: 8px 12px; margin: 6px 0; font-size: 12px;
+    font-family: Consolas, Monaco, monospace; white-space: pre-wrap;
+  }
+  .typing { color: #9a9a9a; font-size: 12px; font-style: italic; margin: 6px 0; }
+  .typing::after {
+    content: ''; display: inline-block; width: 4px; height: 12px; margin-left: 3px;
+    background: #9a9a9a; vertical-align: -1px; animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px 2px; }
+  .chip {
+    font-size: 11px; color: #c8c8c8; background: #2d2d2d; border: 1px solid #3d3d3d;
+    border-radius: 12px; padding: 4px 10px; cursor: pointer;
+  }
+  .chip:hover { border-color: #0066cc; color: #fff; }
+
+  .inputrow {
+    display: flex; align-items: center; gap: 8px;
+    background: #2d2d2d; border: 1px solid #3d3d3d; border-radius: 10px;
+    margin: 8px 12px 12px; padding: 6px 10px;
+  }
+  .inputrow input {
+    flex: 1; border: none; background: transparent; outline: none;
+    color: #fff; font-size: 14px; font-family: inherit;
+  }
+  .inputrow input::placeholder { color: #8a8a8a; }
+  .inputrow input:focus { box-shadow: none; }
+  .sendbtn {
+    width: 34px; height: 34px; flex: none; border: none; border-radius: 17px;
+    background: #0066cc; color: #fff; font-size: 16px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sendbtn:hover:not(:disabled) { background: #0077ee; }
+  .sendbtn:disabled { background: #335577; cursor: default; }
+
+  @media (max-width: 700px) {
+    .viewport { display: none; }
+    .combo { width: 170px; }
+    .dock { width: 360px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar">
+    <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+    <span class="appname">FreeCAD 1.0</span>
+    <span class="badge">CelidusAI UI preview · mock LLM</span>
+  </div>
+  <div class="toolbar">
+    <span class="tb-item">File</span><span class="tb-item">Edit</span>
+    <span class="tb-item sel">Macro</span><span class="tb-item">View</span><span class="tb-item">Help</span>
+  </div>
+
+  <div class="content">
+    <aside class="combo">
+      <h4>Combo view</h4>
+      <div id="tree"></div>
+    </aside>
+
+    <main class="viewport">
+      <canvas id="viewCanvas"></canvas>
+      <div class="hint" id="emptyHint">
+        <div class="big">🧊</div>
+        <div><b>3D viewport</b> (mock)</div>
+        <div style="max-width:300px; color:#6f7c94; font-size:12px;">
+          Ask CelidusAI to build something — wireframe models will appear here,
+          sized and placed like real FreeCAD.
+        </div>
+      </div>
+      <div class="controls">drag to rotate · scroll to zoom</div>
+      <div class="holemode" id="holeModeBadge">🔴 hole mode — click a model</div>
+      <div class="axis">X&nbsp;<b class="x">red</b> · Y&nbsp;<b class="y">green</b> · Z&nbsp;<b class="z">blue</b></div>
+    </main>
+
+    <section class="dock" id="dock">
+      <div class="dock-title">
+        <span>Ask CelidusAI</span>
+        <span class="reset" id="resetBtn">↺ Reset demo</span>
+      </div>
+      <div class="provider" id="providerLabel">Powered by MockLLM (preview)</div>
+      <div id="chat"></div>
+      <div class="chips" id="chips">
+        <button class="chip" data-p="Create a sphere, 20mm diameter">Sphere</button>
+        <button class="chip" data-p="Create two spheres (20mm diameter) connected by a cylinder (20mm diameter, 200mm height)">Two spheres + cylinder</button>
+        <button class="chip" data-p="Create a table: 1200x600x40mm top with four cylindrical legs">Table</button>
+        <button class="chip" data-p="Drill a 12mm hole through the center of a 100x50x10mm plate">Hole in plate</button>
+        <button class="chip" data-p="Create a plate like the design demo: 100x50x15">Plate (Sketch+Pad)</button>
+        <button class="chip" data-p="Make it red">Make it red</button>
+        <button class="chip" data-p="Make it bigger">Make it bigger</button>
+        <button class="chip" data-p="Rotate the cylinder 90 degrees around the X axis">Rotate 90°</button>
+        <button class="chip" data-p="Move it to (100, 50, 20)">Move it</button>
+        <button class="chip" data-p="Add a hole by clicking on the model">Hole by clicking</button>
+        <button class="chip" data-p="Fuse the last two objects">Fuse last two</button>
+      </div>
+      <form class="inputrow" id="chatForm">
+        <input id="chatInput" name="prompt" placeholder="What can I build for you?  💬" autocomplete="off">
+        <button class="sendbtn" type="submit" id="sendBtn" title="Send message (Enter)">🛠️</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="reportbar" id="reportbar">
+    <div class="reporthead" id="reportToggle">▾ Report view — what FreeCAD's console will print</div>
+    <pre id="reportLog"></pre>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+ * CelidusAI preview — mock LLM
+ * ===================================================================== */
+
+var objects = [];   // { name, type, pos:[x,y,z] (centroid), dims:{...},
+                    //   rot:{axis,deg}, color:[r,g,b], tree:false }
+var busy = false;
+var holeMode = false;
+var movedDuring = 0;
+var lastExtent = 1, lastCenter = [0, 0, 0];
+
+var SWATCH = {
+  "Part::Sphere":   "#5b8dd9",
+  "Part::Cylinder": "#e0b352",
+  "Part::Box":      "#e08052",
+  "Part::Cone":     "#9a5bd9",
+  "Part::Torus":    "#63b35f",
+  "Compound":       "#d9d95b",
+  "Cut":            "#c05b5b",
+  "Hole":           "#c05b5b",
+  "PartDesign::Body":       "#d9d95b",
+  "Sketcher::SketchObject": "#6a9fb5",
+  "PartDesign::Pad":        "#e08052",
+  "PartDesign::Pocket":     "#c05b5b",
+};
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function nextName(base) { return nextNames(base, 1)[0]; }
+
+function nextNames(base, count) {
+  // Like FreeCAD's auto-naming (Box, Box001, Box002 ...), aware of objects
+  // that already exist in the tree.
+  var taken = {};
+  objects.forEach(function (o) { taken[o.name] = true; });
+  var out = [];
+  var n = 0;
+  while (out.length < count) {
+    var name = n === 0 ? base : base + String(n).padStart(3, "0");
+    if (!taken[name]) { out.push(name); taken[name] = true; }
+    n += 1;
+  }
+  return out;
+}
+
+function logReport(text) {
+  var log = document.getElementById("reportLog");
+  log.textContent += (log.textContent ? "\n" : "") + text;
+  log.scrollTop = log.scrollHeight;
+}
+
+var REPORT_LABEL = {
+  "PartDesign::Body":       "SOLID BODY",
+  "PartDesign::Pad":        "SOLID",
+  "PartDesign::Pocket":     "SOLID",
+  "Sketcher::SketchObject": "2D profile (sketch)",
+};
+
+function reportSolidity() {
+  var names = [];
+  objects.forEach(function (o) {
+    if (o.tree === false) return;
+    names.push(" - " + o.name + ": " + (REPORT_LABEL[o.type] || "SOLID"));
+  });
+  if (!names.length) return;
+  logReport(["CelidusAI solidity report:"].concat(names).join("\n"));
+}
+
+function addObjects(list) {
+  list.forEach(function (o) { objects.push(o); });
+  renderTree();
+  updateViewportState();
+  reportSolidity();
+}
+
+function docSummary() {
+  if (!objects.length) return "";
+  var names = objects.map(function (o) { return o.name; }).join(", ");
+  return "The document already has: " + names + ".\n\n";
+}
+
+function pickObjectByName(text) {
+  var t = text.toLowerCase();
+  var found = null;
+  objects.forEach(function (o) {
+    if (found === null && t.indexOf(o.name.toLowerCase()) !== -1) found = o;
+  });
+  return found;
+}
+
+function firstRenderable() {
+  // first object with actual geometry (Body/Sketch nodes have none)
+  for (var i = 0; i < objects.length; i++) {
+    if (objects[i].pos && objects[i].dims) return objects[i];
+  }
+  return null;
+}
+
+/* ---- FreeCAD script builders ------------------------------------- */
+
+function buildSphere() {
+  var name = nextName("Sphere");
+  return {
+    text: "Done! A 20 mm diameter sphere (Radius = 10 mm) placed at the origin.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "obj = doc.addObject(\"Part::Sphere\", \"" + name + "\")\n" +
+      "obj.Radius = 10\n" +
+      "obj.Placement = App.Placement(App.Vector(0, 0, 10), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: name, type: "Part::Sphere", pos: [0, 0, 10], dims: { R: 10 } }]
+  };
+}
+
+function buildCylinder() {
+  var name = nextName("Cylinder");
+  return {
+    text: "Here's a 20 mm diameter cylinder, 100 mm tall, standing on the XY plane.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "obj = doc.addObject(\"Part::Cylinder\", \"" + name + "\")\n" +
+      "obj.Radius = 10\n" +
+      "obj.Height = 100\n" +
+      "obj.Placement = App.Placement(App.Vector(0, 0, 0), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: name, type: "Part::Cylinder", pos: [0, 0, 50], dims: { R: 10, H: 100 } }]
+  };
+}
+
+function buildBox(mode) {
+  // Sketch-based solid body, exactly like the recorded design-demo macro:
+  // Body -> Sketch (rectangle) -> Pad.
+  var L = 100, W = 50, H = 15;
+  var w = "base plate";
+  if (mode === "cube") { L = 40; W = 40; H = 40; w = "cube"; }
+  var bodyName = nextName("Body");
+  var padName = nextName("Pad");
+  return {
+    text: "Creating a " + w + " (" + L + "\u00d7" + W + "\u00d7" + H + " mm) as a parametric solid body: Body \u2192 Sketch \u2192 Pad, just like the design demo.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part, PartDesign, Sketcher\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "body = doc.addObject(\"PartDesign::Body\", \"" + bodyName + "\")\n" +
+      "\n" +
+      "sketch = body.newObject(\"Sketcher::SketchObject\", \"Sketch\")\n" +
+      "sketch.AttachmentSupport = (doc.getObject(\"Origin\"), [\"XY_Plane\"])\n" +
+      "sketch.MapMode = \"FlatFace\"\n" +
+      "sketch.addGeometry([\n" +
+      "    Part.LineSegment(App.Vector(-" + (L / 2) + ", -" + (W / 2) + ", 0), App.Vector(" + (L / 2) + ", -" + (W / 2) + ", 0)),\n" +
+      "    Part.LineSegment(App.Vector(" + (L / 2) + ", -" + (W / 2) + ", 0), App.Vector(" + (L / 2) + ", " + (W / 2) + ", 0)),\n" +
+      "    Part.LineSegment(App.Vector(" + (L / 2) + ", " + (W / 2) + ", 0), App.Vector(-" + (L / 2) + ", " + (W / 2) + ", 0)),\n" +
+      "    Part.LineSegment(App.Vector(-" + (L / 2) + ", " + (W / 2) + ", 0), App.Vector(-" + (L / 2) + ", -" + (W / 2) + ", 0)),\n" +
+      "], False)\n" +
+      "sketch.addConstraint([\n" +
+      "    Sketcher.Constraint(\"Coincident\", 0, 2, 1, 1),\n" +
+      "    Sketcher.Constraint(\"Coincident\", 1, 2, 2, 1),\n" +
+      "    Sketcher.Constraint(\"Coincident\", 2, 2, 3, 1),\n" +
+      "    Sketcher.Constraint(\"Coincident\", 3, 2, 0, 1),\n" +
+      "    Sketcher.Constraint(\"Vertical\", 0),\n" +
+      "    Sketcher.Constraint(\"Vertical\", 2),\n" +
+      "    Sketcher.Constraint(\"Horizontal\", 1),\n" +
+      "    Sketcher.Constraint(\"Horizontal\", 3),\n" +
+      "])\n" +
+      "\n" +
+      "pad = body.newObject(\"PartDesign::Pad\", \"" + padName + "\")\n" +
+      "pad.Profile = (sketch, [\"\"])\n" +
+      "pad.Length = " + H + "\n" +
+      "doc.recompute()\n" +
+      "```",
+    objects: [
+      { name: bodyName, type: "PartDesign::Body" },
+      { name: "Sketch", type: "Sketcher::SketchObject", parent: bodyName },
+      { name: padName, type: "PartDesign::Pad", parent: bodyName, pos: [0, 0, H / 2], dims: { L: L, W: W, H: H } }
+    ]
+  };
+}
+
+function buildCone() {
+  var name = nextName("Cone");
+  return {
+    text: "Creating a cone, 20 mm base radius and 50 mm tall.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "obj = doc.addObject(\"Part::Cone\", \"" + name + "\")\n" +
+      "obj.Radius1 = 20\n" +
+      "obj.Radius2 = 0\n" +
+      "obj.Height = 50\n" +
+      "obj.Placement = App.Placement(App.Vector(0, 0, 0), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: name, type: "Part::Cone", pos: [0, 0, 25], dims: { R1: 20, R2: 0, H: 50 } }]
+  };
+}
+
+function buildTorus() {
+  var name = nextName("Torus");
+  return {
+    text: "Creating a torus (donut) with a 40 mm major radius and 8 mm tube radius.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "obj = doc.addObject(\"Part::Torus\", \"" + name + "\")\n" +
+      "obj.Radius1 = 40\n" +
+      "obj.Radius2 = 8\n" +
+      "obj.Placement = App.Placement(App.Vector(0, 0, 40), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: name, type: "Part::Torus", pos: [0, 0, 40], dims: { R1: 40, R2: 8 } }]
+  };
+}
+
+function buildConnect() {
+  var sph = nextNames("Sphere", 2);
+  var s1 = sph[0], s2 = sph[1];
+  var c = nextNames("Cylinder", 1)[0];
+  return {
+    text: "Great example! Two 20 mm spheres linked by a 20 mm diameter, 200 mm long cylinder, centered along the X axis.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "s1 = doc.addObject(\"Part::Sphere\", \"" + s1 + "\")\n" +
+      "s1.Radius = 10\n" +
+      "s1.Placement = App.Placement(App.Vector(-60, 0, 10), App.Rotation())\n" +
+      "\n" +
+      "s2 = doc.addObject(\"Part::Sphere\", \"" + s2 + "\")\n" +
+      "s2.Radius = 10\n" +
+      "s2.Placement = App.Placement(App.Vector(60, 0, 10), App.Rotation())\n" +
+      "\n" +
+      "cyl = doc.addObject(\"Part::Cylinder\", \"" + c + "\")\n" +
+      "cyl.Radius = 10\n" +
+      "cyl.Height = 120\n" +
+      "cyl.Placement = App.Placement(App.Vector(0, 0, 10), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [
+      { name: s1, type: "Part::Sphere", pos: [-60, 0, 10], dims: { R: 10 } },
+      { name: s2, type: "Part::Sphere", pos: [60, 0, 10], dims: { R: 10 } },
+      { name: c, type: "Part::Cylinder", pos: [0, 0, 70], dims: { R: 10, H: 120 } }
+    ]
+  };
+}
+
+function buildHole() {
+  var plate = nextName("Plate"), cut = nextName("Cut");
+  return {
+    text: "I'll cut a 12 mm hole (Radius = 6) through the center of a 100\u00d750\u00d710 mm plate using a boolean cut.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "plate = doc.addObject(\"Part::Box\", \"" + plate + "\")\n" +
+      "plate.Length = 100\n" +
+      "plate.Width = 50\n" +
+      "plate.Height = 10\n" +
+      "\n" +
+      "drill = Part.makeCylinder(6, 30)  # slightly taller than the plate\n" +
+      "drill.Placement = App.Placement(App.Vector(50, 25, -5), App.Rotation())\n" +
+      "plate.Shape = plate.Shape.cut(drill)\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [
+      { name: plate, type: "Part::Box", pos: [0, 0, 5], dims: { L: 100, W: 50, H: 10 } },
+      { name: "HoleDrill", type: "Hole", pos: [50, 25, 5], dims: { R: 6, H: 30 }, color: [0.75, 0.36, 0.36], tree: false },
+      { name: cut, type: "Cut" }
+    ]
+  };
+}
+
+function buildTable() {
+  var top = nextName("TableTop");
+  var names = nextNames("Leg", 4);
+  var corners = [[450, 200], [-450, 200], [450, -200], [-450, -200]];
+  return {
+    text: "Building a table: 1200\u00d7600\u00d740 mm top with four 60 mm diameter, 700 mm tall legs at the corners.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "top = doc.addObject(\"Part::Box\", \"" + top + "\")\n" +
+      "top.Length = 1200\n" +
+      "top.Width = 600\n" +
+      "top.Height = 40\n" +
+      "top.Placement = App.Placement(App.Vector(0, 0, 700), App.Rotation())\n" +
+      "\n" +
+      "names = [\"" + names.join("\", \"") + "\"]\n" +
+      "corners = [(450, 200), (-450, 200), (450, -200), (-450, -200)]\n" +
+      "for i, (x, y) in enumerate(corners):\n" +
+      "    leg = doc.addObject(\"Part::Cylinder\", names[i])\n" +
+      "    leg.Radius = 30\n" +
+      "    leg.Height = 700\n" +
+      "    leg.Placement = App.Placement(App.Vector(x, y, 350), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: top, type: "Part::Box", pos: [0, 0, 740], dims: { L: 1200, W: 600, H: 40 } }].concat(
+      names.map(function (n, i) {
+        return { name: n, type: "Part::Cylinder", pos: [corners[i][0], corners[i][1], 350], dims: { R: 30, H: 700 } };
+      })
+    )
+  };
+}
+
+function colorStr(rgb) {
+  // FreeCAD wants floats in 0.0..1.0, not ints.
+  return rgb.map(function (v) { return v.toFixed(1); }).join(", ");
+}
+
+function buildColor(colorName, rgb) {
+  var target = firstRenderable() || (objects.length ? objects[0] : null);
+  if (target) {
+    target.color = rgb;
+    renderTree();
+    return {
+      text: "Sure — setting " + target.name + " to " + colorName + " (no new objects created).\n" + docSummary() +
+        "```python\n" +
+        "import FreeCAD as App\n" +
+        "\n" +
+        "doc = App.ActiveDocument\n" +
+        "obj = doc.getObject(\"" + target.name + "\")\n" +
+        "obj.ViewObject.ShapeColor = (" + colorStr(rgb) + ")\n" +
+        "\n" +
+        "App.ActiveDocument.recompute()\n" +
+        "```",
+      objects: []
+    };
+  }
+  // nothing to color yet — create a box and color it
+  var box = nextName("Box");
+  return {
+    text: "There's nothing in the document yet, so I'll create a box and paint it " + colorName + ".\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "\n" +
+      "doc = App.ActiveDocument or App.newDocument()\n" +
+      "\n" +
+      "obj = doc.addObject(\"Part::Box\", \"" + box + "\")\n" +
+      "obj.Length = 40\n" +
+      "obj.Width = 40\n" +
+      "obj.Height = 40\n" +
+      "obj.ViewObject.ShapeColor = (" + colorStr(rgb) + ")\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: box, type: "Part::Box", pos: [0, 0, 20], dims: { L: 40, W: 40, H: 40 }, color: rgb }]
+  };
+}
+
+var PROP = { R: "Radius", R1: "Radius1", R2: "Radius2", L: "Length", W: "Width", H: "Height" };
+
+function buildScale(factor) {
+  var target = firstRenderable();
+  if (!target) return buildFallback();
+  var d = target.dims || {};
+  Object.keys(d).forEach(function (k) { d[k] = Math.round(d[k] * factor * 10) / 10; });
+  renderTree();
+  var lines = Object.keys(d).map(function (k) { return "obj." + PROP[k] + " = " + d[k]; }).join("\n");
+  return {
+    text: "Scaling " + target.name + " by " + factor + "\u00d7. Because the model is parametric, the shape rebuilds instantly with the new dimensions.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "\n" +
+      "doc = App.ActiveDocument\n" +
+      "obj = doc.getObject(\"" + target.name + "\")\n" +
+      lines + "\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: []
+  };
+}
+
+function buildRotate(text) {
+  var target = pickObjectByName(text);
+  if (!target || !target.pos) target = firstRenderable();
+  if (!target) return buildFallback();
+  var axisM = text.match(/(?:around|about|along)\s+(?:the\s+)?([xyz])/i);
+  var axis = axisM ? axisM[1].toLowerCase() : "z";
+  var degM = text.match(/(\d+)\s*(?:deg|°|degrees?)/i);
+  var deg = degM ? parseInt(degM[1], 10) % 360 : 90;
+  var prev = target.rot && target.rot.axis === axis ? target.rot.deg : 0;
+  target.rot = { axis: axis, deg: (prev + deg) % 360 };
+  renderTree();
+  var vec = axis === "x" ? "App.Vector(1, 0, 0)" : axis === "y" ? "App.Vector(0, 1, 0)" : "App.Vector(0, 0, 1)";
+  return {
+    text: "Rotated " + target.name + " by " + target.rot.deg + "\u00b0 around the " + axis.toUpperCase() + " axis — the model rebuilds with the new orientation.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "\n" +
+      "doc = App.ActiveDocument\n" +
+      "obj = doc.getObject(\"" + target.name + "\")\n" +
+      "obj.Placement = App.Placement(App.Vector(" + target.pos[0] + ", " + target.pos[1] + ", " + target.pos[2] + "), App.Rotation(" + vec + ", " + target.rot.deg + "))\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: []
+  };
+}
+
+function buildMove(text) {
+  var target = pickObjectByName(text);
+  if (!target || !target.pos) target = firstRenderable();
+  if (!target) return buildFallback();
+  var abs = text.match(/to\s*\(?\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*\)?/i);
+  var rel = null;
+  if (!abs) {
+    rel = text.match(/by\s+(-?\d+(?:\.\d+)?)\s*(?:mm)?\s*(?:along|in|on)?\s*([xyzXYZ])/i) ||
+          text.match(/by\s+(-?\d+(?:\.\d+)?)\s*(?:mm)?\s+(up|down|left|right|forward|back|north|south|east|west)\b/i);
+  }
+  if (abs) {
+    target.pos = [parseFloat(abs[1]), parseFloat(abs[2]), parseFloat(abs[3])];
+  } else if (rel) {
+    var delta = parseFloat(rel[1]);
+    if (/[xyzXYZ]/.test(rel[2])) {
+      var idx = { x: 0, y: 1, z: 2 }[rel[2].toLowerCase()];
+      target.pos[idx] += delta;
+    } else {
+      var DIR = { up: [2, 1], down: [2, -1], left: [0, -1], right: [0, 1], forward: [1, 1], back: [1, -1], north: [1, 1], south: [1, -1], east: [0, 1], west: [0, -1] };
+      var d = DIR[rel[2]];
+      target.pos[d[0]] += delta * d[1];
+    }
+  } else {
+    return buildFallback();
+  }
+  renderTree();
+  return {
+    text: "Moved " + target.name + " to (" + target.pos.map(function (n) { return Math.round(n * 10) / 10; }).join(", ") + ").\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "\n" +
+      "doc = App.ActiveDocument\n" +
+      "obj = doc.getObject(\"" + target.name + "\")\n" +
+      "obj.Placement = App.Placement(App.Vector(" + target.pos[0] + ", " + target.pos[1] + ", " + target.pos[2] + "), App.Rotation())\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: []
+  };
+}
+
+function buildFuse(text) {
+  var parts = objects.filter(function (o) { return o.pos; });
+  if (parts.length < 2) return buildFallback();
+  var a = parts[parts.length - 2], b = parts[parts.length - 1];
+  var name = nextName("Fusion");
+  // tint the combined parts so the union is visible in the viewport
+  a.color = [0.85, 0.85, 0.36];
+  b.color = [0.85, 0.85, 0.36];
+  renderTree();
+  return {
+    text: "Fusing " + a.name + " and " + b.name + " into a single body with a boolean union.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument\n" +
+      "partA = doc.getObject(\"" + a.name + "\")\n" +
+      "partB = doc.getObject(\"" + b.name + "\")\n" +
+      "fused = Part.Fuse(partA.Shape, partB.Shape)\n" +
+      "Part.show(fused, \"" + name + "\")\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [{ name: name, type: "Compound" }]
+  };
+}
+
+function buildCut(text) {
+  var parts = objects.filter(function (o) { return o.pos; });
+  if (parts.length < 2) return buildFallback();
+  var a = parts[0], b = parts[parts.length - 1];
+  var name = nextName("Cut");
+  var bd = b.dims || {};
+  var toolR = bd.R || Math.min(bd.L != null ? bd.L : 20, bd.W != null ? bd.W : 20) / 2 || 6;
+  var drill = {
+    name: name, type: "Hole", tree: false,
+    pos: [b.pos[0], b.pos[1], a.pos[2]],
+    dims: { R: toolR, H: localTopZ(a) * 2 + 12 },
+    color: [0.75, 0.36, 0.36]
+  };
+  return {
+    text: "Subtracting " + b.name + " from " + a.name + " with a boolean cut — the tool passes straight through the base.\n" + docSummary() +
+      "```python\n" +
+      "import FreeCAD as App\n" +
+      "import Part\n" +
+      "\n" +
+      "doc = App.ActiveDocument\n" +
+      "base = doc.getObject(\"" + a.name + "\")\n" +
+      "tool = doc.getObject(\"" + b.name + "\")\n" +
+      "cut = Part.Cut(base.Shape, tool.Shape)\n" +
+      "Part.show(cut, \"" + name + "\")\n" +
+      "\n" +
+      "App.ActiveDocument.recompute()\n" +
+      "```",
+    objects: [drill]
+  };
+}
+
+function buildHoleClick() {
+  if (!objects.length) return buildFallback();
+  holeMode = true;
+  document.getElementById("holeModeBadge").style.display = "block";
+  return {
+    text: "Hole mode is ON — click anywhere on a wireframe model in the 3D viewport to drill a 12 mm hole there. (Drag still rotates the view; a small drag won't place a hole.)",
+    objects: []
+  };
+}
+
+function buildClear() {
+  // Wipe the document (objects, tree, report) and reset the camera.
+  objects = [];
+  holeMode = false;
+  document.getElementById("holeModeBadge").style.display = "none";
+  document.getElementById("reportLog").textContent = "";
+  renderTree();
+  updateViewportState();
+  cam.yaw = -0.7; cam.pitch = 0.45; cam.zoom = 1;
+  return {
+    text: "Everything cleared \u2014 document reset, tree and report emptied. Describe a new design, e.g. \"create a plate like the design demo\".",
+    objects: []
+  };
+}
+
+function buildGreeting() {
+  return {
+    text: "Hi! I'm CelidusAI, your CAD copilot (mock preview). Describe a part in plain English and I'll generate a FreeCAD script for it — and you'll see the wireframe model appear in the 3D viewport.\n\nTry one of the suggestion chips above, or something like:\n- \"Create a sphere, 20mm diameter\"\n- \"Two spheres connected by a cylinder\"\n- \"Rotate it 90 degrees\"\n- \"Move the sphere to (100, 50, 20)\"\n- \"Fuse the last two objects\"\n- \"Add a hole by clicking on the model\"\n- \"Make it red\" / \"Make it bigger\"",
+    objects: []
+  };
+}
+
+function buildFallback() {
+  // Honest mock: never fabricate an object for something we don't understand.
+  // (The real CelidusAI would hand this to the LLM instead.)
+  return {
+    text: "I couldn't match that to one of the demo intents in this preview — and since I'm a mock, I'd rather say so than build the wrong thing. (The real CelidusAI macro would send this to the LLM.)\n\nSupported demo intents: sphere, cylinder, cube, cone, torus, box/plate, two spheres + cylinder, table, hole/drill, click-to-drill, colors, and parametric edits — rotate, move, scale (bigger/smaller), fuse (boolean union), subtract (boolean cut).\n\nTry rephrasing, e.g. \"rotate it 90 degrees\" — or click a suggestion chip.",
+    objects: []
+  };
+}
+
+/* ---- intent matching ---------------------------------------------- */
+
+var INTENTS = [
+  { re: /^(hi|hello|hey|help)\b/i,          fn: buildGreeting },
+  { re: /\b(new design|start over|start fresh|fresh start|clear|reset|delete all|remove all|clean slate|wipe)\b/, fn: buildClear },
+  { re: /\brotate\b|\bturn\b|\btilt\b/,     fn: buildRotate },
+  { re: /\bmove\b|\bshift\b|\btranslate\b|\brelocate\b|\bplace\b/, fn: buildMove },
+  { re: /\bfuse\b|\bunion\b|\bmerge\b|\bcombine\b|\bjoin\b|\bbool/, fn: buildFuse },
+  { re: /\bsubtract\b|\bdifference\b|\bcut\b/, fn: buildCut },
+  { re: /\bclick(?:ed|ing)?\b.*\bhole\b|\bhole\b.*\bclick(?:ed|ing)?\b/, fn: buildHoleClick },
+  { re: /\bhole\b|\bdrill\b/,               fn: buildHole },
+  { re: /\btable\b/,                        fn: buildTable },
+  { re: /connect|compound|two .*sphere|dumbbell|\bbarbell\b/, fn: buildConnect },
+  { re: /\btorus\b|\bdonut\b/,              fn: buildTorus },
+  { re: /\bsphere\b/,                       fn: buildSphere },
+  { re: /\bcylinder\b|\bpipe\b/,            fn: buildCylinder },
+  { re: /\bcube\b/,                         fn: function () { return buildBox("cube"); } },
+  { re: /\bcone\b/,                         fn: buildCone },
+  { re: /\bbox\b|\bplate\b|\bblock\b/,      fn: function () { return buildBox("box"); } },
+  { re: /\bred\b/,                          fn: function () { return buildColor("red", [1.0, 0.0, 0.0]); } },
+  { re: /\bblue\b/,                         fn: function () { return buildColor("blue", [0.0, 0.0, 1.0]); } },
+  { re: /\bgreen\b/,                        fn: function () { return buildColor("green", [0.0, 1.0, 0.0]); } },
+  { re: /\byellow\b/,                       fn: function () { return buildColor("yellow", [1.0, 1.0, 0.0]); } },
+  { re: /\bcolor\b|\bpaint\b/,              fn: function () { return buildColor("blue", [0.0, 0.0, 1.0]); } },
+  { re: /\bdouble\b|\btwice\b|\b2x\b/,      fn: function () { return buildScale(2); } },
+  { re: /\bbigger\b|\blarger\b|\btaller\b|\bgrow\b|\bscale up\b/, fn: function () { return buildScale(1.5); } },
+  { re: /\bsmaller\b|\bshorter\b|\bscale down\b|\bhalve\b/, fn: function () { return buildScale(0.5); } },
+];
+
+function mockRespond(text) {
+  var t = text.toLowerCase();
+  for (var i = 0; i < INTENTS.length; i++) {
+    if (INTENTS[i].re.test(t)) return INTENTS[i].fn(text);
+  }
+  return buildFallback();
+}
+
+/* =====================================================================
+ * UI plumbing (mirrors ChatDock in src/celidusai_core.py)
+ * ===================================================================== */
+
+var chatEl = document.getElementById("chat");
+var inputEl = document.getElementById("chatInput");
+var sendBtn = document.getElementById("sendBtn");
+
+function appendHtml(fragment) {
+  chatEl.insertAdjacentHTML("beforeend", fragment);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+
+function appendUser(text) {
+  appendHtml(
+    '<div class="bubble user"><div class="box">' + esc(text) + '</div>' +
+    '<div class="who">You</div></div>'
+  );
+}
+
+function appendAssistant(text) {
+  var parts = text.split(/(```[\s\S]*?```)/g);
+  var body = "";
+  parts.forEach(function (part) {
+    if (!part) return;
+    if (part.indexOf("```") === 0) {
+      var code = part.replace(/^```[a-zA-Z0-9_-]*\s*/, "").replace(/```$/, "").replace(/\n$/, "");
+      body += '<pre class="codeblock">' + esc(code) + "</pre>";
+    } else {
+      body += '<div class="msg-text">' + esc(part).replace(/\n/g, "<br>") + "</div>";
+    }
+  });
+  appendHtml(
+    '<div class="bubble assistant"><div class="box">' + body + "</div>" +
+    '<div class="who">CelidusAI Copilot · MockLLM</div></div>'
+  );
+}
+
+function appendInfo(msg) { appendHtml('<div class="info">' + esc(msg) + "</div>"); }
+function appendError(msg) { appendHtml('<div class="error">' + esc(msg) + "</div>"); }
+
+function setBusy(b) {
+  busy = b;
+  sendBtn.disabled = b;
+  sendBtn.textContent = b ? "…" : "🛠️";
+}
+
+function sendMessage() {
+  if (busy) return;
+  var text = inputEl.value.trim();
+  if (!text) return;
+  appendUser(text);
+  inputEl.value = "";
+  setBusy(true);
+  appendHtml('<div class="typing" id="typing">CelidusAI is thinking…</div>');
+  chatEl.scrollTop = chatEl.scrollHeight;
+
+  // simulate network + LLM latency
+  var delay = 500 + Math.random() * 900;
+  setTimeout(function () {
+    var typing = document.getElementById("typing");
+    if (typing) typing.remove();
+    var reply;
+    try {
+      reply = mockRespond(text);
+    } catch (e) {
+      appendError("Mock LLM error:\n" + e.message);
+      setBusy(false);
+      return;
+    }
+    appendAssistant(reply.text);
+    addObjects(reply.objects);
+    setBusy(false);
+  }, delay);
+}
+
+function renderTree() {
+  var tree = document.getElementById("tree");
+  if (!objects.length) {
+    tree.innerHTML = '<div class="tree-node root">📄 Untitled</div><div class="tree-empty">No objects yet — ask CelidusAI to build something</div>';
+    return;
+  }
+  var html = '<div class="tree-node root">📄 Untitled</div>';
+  objects.forEach(function (o) {
+    if (o.tree === false) return;
+    var cls = o.parent ? "child grandchild" : "child";
+    var c = o.color ? "rgb(" + o.color.map(function (v) { return Math.round(v * 255); }).join(",") + ")" : (SWATCH[o.type] || "#888");
+    html += '<div class="tree-node ' + cls + '"><span class="swatch" style="background:' + c + '"></span>' + esc(o.name) + "</div>";
+  });
+  tree.innerHTML = html;
+}
+
+function updateViewportState() {
+  document.getElementById("emptyHint").style.display = objects.length ? "none" : "";
+}
+
+function resetDemo() {
+  objects = [];
+  holeMode = false;
+  document.getElementById("holeModeBadge").style.display = "none";
+  chatEl.innerHTML = "";
+  document.getElementById("reportLog").textContent = "";
+  cam.yaw = -0.7; cam.pitch = 0.45; cam.zoom = 1;
+  renderTree();
+  updateViewportState();
+  welcome();
+}
+
+document.getElementById("reportToggle").addEventListener("click", function () {
+  var log = document.getElementById("reportLog");
+  var hidden = log.style.display === "none";
+  log.style.display = hidden ? "" : "none";
+  this.textContent = (hidden ? "▾" : "▸") + " Report view — what FreeCAD's console will print";
+});
+
+function welcome() {
+  appendAssistant(
+    "Welcome to the CelidusAI UI preview!\n\nI'm a mock LLM — same chat experience as the real FreeCAD macro (src/celidusai_core.py), but scripted locally. Describe a part in plain English, or click a suggestion chip. Watch the viewport and the tree: objects I \"create\" appear as wireframe models, just like in real FreeCAD."
+  );
+}
+
+/* ---- events -------------------------------------------------------- */
+
+// Belt and suspenders: native form submit covers real-browser Enter clicks,
+// while the keydown listener covers environments where synthetic Enter
+// doesn't trigger form submission. preventDefault() stops double sends.
+document.getElementById("chatForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  sendMessage();
+});
+inputEl.addEventListener("keydown", function (e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+inputEl.addEventListener("keypress", function (e) {
+  if (e.key === "Enter" || e.keyCode === 13) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+document.getElementById("resetBtn").addEventListener("click", resetDemo);
+document.getElementById("chips").addEventListener("click", function (e) {
+  var chip = e.target.closest(".chip");
+  if (!chip) return;
+  inputEl.value = chip.dataset.p;
+  sendMessage();
+});
+
+renderTree();
+updateViewportState();
+welcome();
+
+/* =====================================================================
+ * 3D viewport — tiny dependency-free wireframe renderer
+ * ===================================================================== */
+
+var viewCanvas = document.getElementById("viewCanvas");
+var vctx = viewCanvas.getContext("2d");
+
+var cam = { yaw: -0.7, pitch: 0.45, zoom: 1 };
+var dragging = false, lastX = 0, lastY = 0, lastInteract = 0, lastT = performance.now();
+var SEG = 24;
+
+/* ---- object transforms (position + rotation) ----------------------- */
+
+function rotMatrix(axis, deg) {
+  var a = deg * Math.PI / 180;
+  var c = Math.cos(a), s = Math.sin(a);
+  if (axis === "x") return [[1, 0, 0], [0, c, -s], [0, s, c]];
+  if (axis === "y") return [[c, 0, s], [0, 1, 0], [-s, 0, c]];
+  return [[c, -s, 0], [s, c, 0], [0, 0, 1]];
+}
+
+function applyRot(p, rot) {
+  if (!rot || !rot.deg) return p;
+  var m = rotMatrix(rot.axis, rot.deg);
+  return [
+    m[0][0] * p[0] + m[0][1] * p[1] + m[0][2] * p[2],
+    m[1][0] * p[0] + m[1][1] * p[1] + m[1][2] * p[2],
+    m[2][0] * p[0] + m[2][1] * p[1] + m[2][2] * p[2]
+  ];
+}
+
+function applyObjTransform(p, o) {
+  var r = applyRot(p, o.rot);
+  return [r[0] + o.pos[0], r[1] + o.pos[1], r[2] + o.pos[2]];
+}
+
+function circleInXY(cx, cy, z, r) {
+  var pts = [];
+  for (var i = 0; i <= SEG; i++) {
+    var a = i / SEG * 2 * Math.PI;
+    pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z]);
+  }
+  return pts;
+}
+
+/* Local geometry — centered on the object's origin (its centroid).
+ * Transformed into world space later via applyObjTransform. */
+function primEdges(o) {
+  var d = o.dims || {}, edges = [];
+  switch (o.type) {
+    case "Part::Box":
+    case "PartDesign::Pad":
+    case "PartDesign::Pocket": {
+      var L = d.L, W = d.W, H = d.H;
+      var c = [
+        [-L/2, -W/2, -H/2], [L/2, -W/2, -H/2], [L/2, W/2, -H/2], [-L/2, W/2, -H/2],
+        [-L/2, -W/2, H/2], [L/2, -W/2, H/2], [L/2, W/2, H/2], [-L/2, W/2, H/2]
+      ];
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]
+        .forEach(function (e) { edges.push([c[e[0]], c[e[1]]]); });
+      break;
+    }
+    case "Part::Sphere": {
+      var R = d.R;
+      for (var v = 1; v < 6; v++) {
+        var lat = v / 6 * Math.PI;
+        edges.push(circleInXY(0, 0, R * Math.cos(lat), R * Math.sin(lat)));
+      }
+      for (var u = 0; u < 6; u++) {
+        var an = u / 6 * Math.PI;
+        var pts = [];
+        for (var i = 0; i <= SEG; i++) {
+          var t = i / SEG * 2 * Math.PI;
+          pts.push([R * Math.sin(t) * Math.cos(an), R * Math.sin(t) * Math.sin(an), R * Math.cos(t)]);
+        }
+        edges.push(pts);
+      }
+      break;
+    }
+    case "Part::Cylinder":
+    case "Hole": {
+      var R = d.R, H = d.H;
+      edges.push(circleInXY(0, 0, -H / 2, R));
+      edges.push(circleInXY(0, 0, H / 2, R));
+      for (var i = 0; i < 8; i++) {
+        var a = i / 8 * 2 * Math.PI;
+        edges.push([[R * Math.cos(a), R * Math.sin(a), -H / 2], [R * Math.cos(a), R * Math.sin(a), H / 2]]);
+      }
+      break;
+    }
+    case "Part::Cone": {
+      var R1 = d.R1, H = d.H;
+      edges.push(circleInXY(0, 0, -H / 2, R1));
+      for (var i = 0; i < 8; i++) {
+        var a = i / 8 * 2 * Math.PI;
+        edges.push([[R1 * Math.cos(a), R1 * Math.sin(a), -H / 2], [0, 0, H / 2]]);
+      }
+      break;
+    }
+    case "Part::Torus": {
+      var R1 = d.R1, R2 = d.R2;
+      for (var k = 0; k < 8; k++) {
+        var a = k / 8 * 2 * Math.PI;
+        var cx = R1 * Math.cos(a), cy = R1 * Math.sin(a);
+        var pts = [];
+        for (var i = 0; i <= SEG; i++) {
+          var t = i / SEG * 2 * Math.PI;
+          pts.push([cx + R2 * Math.cos(t) * Math.cos(a), cy + R2 * Math.cos(t) * Math.sin(a), R2 * Math.sin(t)]);
+        }
+        edges.push(pts);
+      }
+      break;
+    }
+  }
+  return edges;
+}
+
+/* ---- extents (rotation-aware) -------------------------------------- */
+
+function localExtents(o) {
+  var d = o.dims || {};
+  switch (o.type) {
+    case "Part::Box":
+    case "PartDesign::Pad":
+    case "PartDesign::Pocket": return { min: [-d.L / 2, -d.W / 2, -d.H / 2], max: [d.L / 2, d.W / 2, d.H / 2] };
+    case "Part::Sphere": return { min: [-d.R, -d.R, -d.R], max: [d.R, d.R, d.R] };
+    case "Part::Cylinder":
+    case "Hole": return { min: [-d.R, -d.R, -d.H / 2], max: [d.R, d.R, d.H / 2] };
+    case "Part::Cone": return { min: [-d.R1, -d.R1, -d.H / 2], max: [d.R1, d.R1, d.H / 2] };
+    case "Part::Torus": return { min: [-d.R1 - d.R2, -d.R1 - d.R2, -d.R2], max: [d.R1 + d.R2, d.R1 + d.R2, d.R2] };
+  }
+  return null;
+}
+
+function extents(o) {
+  var le = localExtents(o);
+  if (!le) return null;
+  var corners = [];
+  for (var x = 0; x < 2; x++) for (var y = 0; y < 2; y++) for (var z = 0; z < 2; z++) {
+    corners.push([x ? le.max[0] : le.min[0], y ? le.max[1] : le.min[1], z ? le.max[2] : le.min[2]]);
+  }
+  var outMin = [Infinity, Infinity, Infinity], outMax = [-Infinity, -Infinity, -Infinity];
+  corners.forEach(function (c) {
+    var w = applyObjTransform(c, o);
+    for (var i = 0; i < 3; i++) {
+      outMin[i] = Math.min(outMin[i], w[i]);
+      outMax[i] = Math.max(outMax[i], w[i]);
+    }
+  });
+  return { min: outMin, max: outMax };
+}
+
+/* ---- projection ---------------------------------------------------- */
+
+function toScreen(pt, extent, c, w, h) {
+  // Normalize the scene so the bounding extent maps to ~1 unit, then apply
+  // camera rotation and a gentle perspective (F >> depth range).
+  var x = (pt[0] - c[0]) / extent, y = (pt[1] - c[1]) / extent, z = (pt[2] - c[2]) / extent;
+  var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+  var x1 = x * cy - z * sy, z1 = x * sy + z * cy;
+  var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  var y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+  var k = 2.5 / (2.5 + z2);
+  var half = Math.min(w, h) * 0.42 * cam.zoom;
+  return [w / 2 + x1 * k * half, h / 2 - y2 * k * half, z2];
+}
+
+function drawEdges(edges, color, extent, c, w, h) {
+  if (!edges.length) return;
+  vctx.strokeStyle = color;
+  vctx.lineWidth = 1.7;
+  vctx.globalAlpha = 0.95;
+  vctx.beginPath();
+  edges.forEach(function (poly) {
+    var p0 = toScreen(poly[0], extent, c, w, h);
+    vctx.moveTo(p0[0], p0[1]);
+    for (var i = 1; i < poly.length; i++) {
+      var p = toScreen(poly[i], extent, c, w, h);
+      vctx.lineTo(p[0], p[1]);
+    }
+  });
+  vctx.stroke();
+  vctx.globalAlpha = 1;
+}
+
+function render() {
+  var w = viewCanvas.clientWidth, h = viewCanvas.clientHeight;
+  if (!w || !h) return;
+  vctx.clearRect(0, 0, w, h);
+
+  var mins = null, maxs = null;
+  objects.forEach(function (o) {
+    if (!o.pos) return;
+    var e = extents(o);
+    if (!e) return;
+    if (!mins) { mins = e.min.slice(); maxs = e.max.slice(); }
+    else {
+      for (var i = 0; i < 3; i++) {
+        mins[i] = Math.min(mins[i], e.min[i]);
+        maxs[i] = Math.max(maxs[i], e.max[i]);
+      }
+    }
+  });
+  if (!mins) return;  // nothing renderable yet — show the empty hint
+
+  var center = [(mins[0] + maxs[0]) / 2, (mins[1] + maxs[1]) / 2, (mins[2] + maxs[2]) / 2];
+  var extent = Math.max(maxs[0] - mins[0], maxs[1] - mins[1], maxs[2] - mins[2]) || 1;
+  lastExtent = extent;
+  lastCenter = center;
+
+  // world axes from the origin
+  var alen = extent * 0.5;
+  [["#e05252", [1, 0, 0]], ["#63b35f", [0, 1, 0]], ["#5b8dd9", [0, 0, 1]]].forEach(function (ax) {
+    var p0 = toScreen([0, 0, 0], extent, center, w, h);
+    var p1 = toScreen([ax[1][0] * alen, ax[1][1] * alen, ax[1][2] * alen], extent, center, w, h);
+    vctx.strokeStyle = ax[0];
+    vctx.lineWidth = 1.8;
+    vctx.beginPath();
+    vctx.moveTo(p0[0], p0[1]);
+    vctx.lineTo(p1[0], p1[1]);
+    vctx.stroke();
+  });
+
+  objects.forEach(function (o) {
+    if (!o.pos || !o.dims) return;  // skip Cut / Compound / unknown types
+    var color = o.color
+      ? "rgb(" + Math.round(o.color[0] * 255) + "," + Math.round(o.color[1] * 255) + "," + Math.round(o.color[2] * 255) + ")"
+      : "#9aa4b2";
+    var edges = primEdges(o).map(function (poly) {
+      return poly.map(function (pt) { return applyObjTransform(pt, o); });
+    });
+    drawEdges(edges, color, extent, center, w, h);
+  });
+}
+
+/* ---- camera controls ----------------------------------------------- */
+
+function frame(now) {
+  var dpr = window.devicePixelRatio || 1;
+  var w = viewCanvas.clientWidth, h = viewCanvas.clientHeight;
+  var W = Math.round(w * dpr), H = Math.round(h * dpr);
+  if (viewCanvas.width !== W || viewCanvas.height !== H) {
+    viewCanvas.width = W;
+    viewCanvas.height = H;
+    vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  // gentle auto-rotate when the user hasn't touched the view for a while
+  if (!dragging && now - lastInteract > 2500) cam.yaw += 0.00022 * (now - lastT);
+  lastT = now;
+  render();
+  requestAnimationFrame(frame);
+}
+
+viewCanvas.addEventListener("pointerdown", function (e) {
+  dragging = true; lastX = e.clientX; lastY = e.clientY; movedDuring = 0;
+  lastInteract = performance.now();
+  try { viewCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+});
+viewCanvas.addEventListener("pointermove", function (e) {
+  if (!dragging) return;
+  var dx = e.clientX - lastX, dy = e.clientY - lastY;
+  movedDuring += Math.abs(dx) + Math.abs(dy);
+  lastX = e.clientX; lastY = e.clientY;
+  cam.yaw += dx * 0.008;
+  cam.pitch = Math.max(-1.3, Math.min(1.3, cam.pitch + dy * 0.008));
+  lastInteract = performance.now();
+});
+viewCanvas.addEventListener("pointerup", function () { dragging = false; lastInteract = performance.now(); });
+viewCanvas.addEventListener("wheel", function (e) {
+  e.preventDefault();
+  cam.zoom = Math.max(0.35, Math.min(3, cam.zoom * (e.deltaY > 0 ? 0.9 : 1.1)));
+  lastInteract = performance.now();
+}, { passive: false });
+
+/* ---- click-to-drill ------------------------------------------------ */
+
+function localTopZ(o) {
+  var d = o.dims || {};
+  switch (o.type) {
+    case "Part::Box": return d.H / 2;
+    case "Part::Cylinder":
+    case "Hole": return d.H / 2;
+    case "Part::Sphere": return d.R;
+    case "Part::Cone": return d.H / 2;
+    case "Part::Torus": return d.R2;
+  }
+  return 0;
+}
+
+function pickObject(px, py) {
+  var w = viewCanvas.clientWidth, h = viewCanvas.clientHeight;
+  var best = null, bestD = Infinity;
+  objects.forEach(function (o) {
+    if (!o.pos) return;
+    var e = extents(o);
+    if (!e) return;
+    var corners = [];
+    for (var x = 0; x < 2; x++) for (var y = 0; y < 2; y++) for (var z = 0; z < 2; z++) {
+      corners.push([x ? e.max[0] : e.min[0], y ? e.max[1] : e.min[1], z ? e.max[2] : e.min[2]]);
+    }
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    corners.forEach(function (c) {
+      var sp = toScreen(c, lastExtent, lastCenter, w, h);
+      minX = Math.min(minX, sp[0]); maxX = Math.max(maxX, sp[0]);
+      minY = Math.min(minY, sp[1]); maxY = Math.max(maxY, sp[1]);
+    });
+    if (px >= minX && px <= maxX && py >= minY && py <= maxY) {
+      var depth = toScreen(o.pos, lastExtent, lastCenter, w, h)[2];
+      if (depth < bestD) { bestD = depth; best = o; }
+    }
+  });
+  return best;
+}
+
+function makeHole(target, px, py) {
+  var w = viewCanvas.clientWidth, h = viewCanvas.clientHeight;
+  var topLocal = [0, 0, localTopZ(target)];
+  var topWorld = applyObjTransform(topLocal, target);
+  var topScreen = toScreen(topWorld, lastExtent, lastCenter, w, h);
+  var half = Math.min(w, h) * 0.42 * cam.zoom;
+  var worldPerPx = half > 0 ? lastExtent / half : 1;  // world units per screen pixel
+  var dx = (px - topScreen[0]) * worldPerPx;
+  var dy = -(py - topScreen[1]) * worldPerPx;  // screen Y is inverted
+  var d = target.dims || {};
+  var halfX = (d.L != null ? d.L : (d.R != null ? d.R * 2 : 40)) / 2 - 8;
+  var halfY = (d.W != null ? d.W : (d.R != null ? d.R * 2 : 40)) / 2 - 8;
+  var offX = Math.max(-halfX, Math.min(halfX, dx));
+  var offY = Math.max(-halfY, Math.min(halfY, dy));
+  return {
+    name: nextName("Hole"),
+    type: "Hole",
+    pos: [topWorld[0] + offX, topWorld[1] + offY, topWorld[2]],
+    dims: { R: 6, H: 24 },
+    color: [0.75, 0.36, 0.36]
+  };
+}
+
+viewCanvas.addEventListener("click", function (e) {
+  if (!holeMode || movedDuring > 6) return;
+  var rect = viewCanvas.getBoundingClientRect();
+  var px = e.clientX - rect.left, py = e.clientY - rect.top;
+  var target = pickObject(px, py);
+  if (!target) {
+    appendInfo("That click didn't hit any model — click on a wireframe object to place the hole.");
+    return;
+  }
+  holeMode = false;
+  document.getElementById("holeModeBadge").style.display = "none";
+  var hole = makeHole(target, px, py);
+  addObjects([hole]);
+  appendAssistant(
+    "Drilled a 12 mm hole through " + target.name + " at (" +
+    hole.pos.map(function (n) { return Math.round(n); }).join(", ") +
+    ") using a boolean cut.\n\n" +
+    "```python\n" +
+    "import FreeCAD as App\n" +
+    "import Part\n" +
+    "\n" +
+    "doc = App.ActiveDocument\n" +
+    "obj = doc.getObject(\"" + target.name + "\")\n" +
+    "drill = Part.makeCylinder(6, 30)\n" +
+    "drill.Placement = App.Placement(App.Vector(" + hole.pos[0].toFixed(1) + ", " + hole.pos[1].toFixed(1) + ", " + hole.pos[2].toFixed(1) + "), App.Rotation())\n" +
+    "obj.Shape = obj.Shape.cut(drill)\n" +
+    "\n" +
+    "App.ActiveDocument.recompute()\n" +
+    "```"
+  );
+});
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

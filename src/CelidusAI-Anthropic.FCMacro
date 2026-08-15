@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+"""
+CelidusAI - Anthropic edition
+===========================
+AI-powered text-to-CAD copilot for FreeCAD, powered by Claude.
+
+1. Make sure the whole src/ folder is in your FreeCAD macro directory
+   (the core module celidusai_core.py must sit next to this file).
+2. Install the SDK into FreeCAD's Python:  pip install anthropic
+3. Set your key via the ANTHROPIC_API_KEY environment variable, a
+   ~/.celidusai.json file, or a .env file next to this macro
+   (see README.md / .env.example).
+4. Run this macro: the "Ask CelidusAI" dock opens on the right.
+
+Optionally set CELIDUSAI_ANTHROPIC_MODEL to override the model.
+
+Copyright (c) 2026 CelidusAI contributors. MIT License.
+"""
+import os
+import sys
+
+try:
+    _HERE = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    _HERE = os.getcwd()
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+import celidusai_core  # noqa: E402
+
+celidusai_core.show_chat_dock(celidusai_core.AnthropicCompleter())

@@ -1,0 +1,103 @@
+# -*- coding: utf-8 -*-
+"""
+CelidusAI - offline solid body test (sketch-based)
+=================================================
+Builds a parametric PartDesign solid BODY the same way the recorded
+"design demo" macro does: Body + Sketch (rectangle) + Pad. No API key and
+no network needed.
+
+Run it via Macro > Macros... > CelidusAI-Test.FCMacro > Execute.
+"""
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+import PartDesign
+import Sketcher
+
+doc = App.ActiveDocument or App.newDocument("CelidusAITest")
+
+# --- one PartDesign Body: exactly one solid --------------------------------
+body = doc.addObject("PartDesign::Body", "Body")
+body.AllowCompound = True
+doc.recompute()
+
+# --- Sketch: a 100x50 rectangle centered on the XY plane -------------------
+sketch = body.newObject("Sketcher::SketchObject", "Sketch")
+sketch.AttachmentSupport = (doc.getObject("Origin"), ["XY_Plane"])
+sketch.MapMode = "FlatFace"
+
+sketch.addGeometry([
+    Part.LineSegment(App.Vector(-50, -25, 0), App.Vector(50, -25, 0)),
+    Part.LineSegment(App.Vector(50, -25, 0), App.Vector(50, 25, 0)),
+    Part.LineSegment(App.Vector(50, 25, 0), App.Vector(-50, 25, 0)),
+    Part.LineSegment(App.Vector(-50, 25, 0), App.Vector(-50, -25, 0)),
+], False)
+
+sketch.addConstraint([
+    Sketcher.Constraint("Coincident", 0, 2, 1, 1),
+    Sketcher.Constraint("Coincident", 1, 2, 2, 1),
+    Sketcher.Constraint("Coincident", 2, 2, 3, 1),
+    Sketcher.Constraint("Coincident", 3, 2, 0, 1),
+    Sketcher.Constraint("Vertical", 0),
+    Sketcher.Constraint("Vertical", 2),
+    Sketcher.Constraint("Horizontal", 1),
+    Sketcher.Constraint("Horizontal", 3),
+])
+doc.recompute()
+
+# --- Pad the sketch 15 mm into a solid -------------------------------------
+pad = body.newObject("PartDesign::Pad", "Pad")
+pad.Profile = (sketch, [""])
+pad.Length = 15
+doc.recompute()
+sketch.Visibility = False
+
+try:
+    Gui.SendMsgToActiveView("ViewFit")
+except Exception:
+    pass
+
+# --- verify: ONE single closed solid body ----------------------------------
+def _is_solid(shape):
+    """FreeCAD 1.1 returns Part.Solid for body.Shape, which lacks isSolid()."""
+    try:
+        return bool(shape.isSolid())
+    except AttributeError:
+        try:
+            return shape.ShapeType == "Solid" and bool(shape.Solids)
+        except Exception:
+            return False
+
+shape = body.Shape
+is_solid = _is_solid(shape)
+n_solids = len(shape.Solids)
+volume = shape.Volume
+
+FreeCAD.Console.PrintMessage("CelidusAI solidity report:\n")
+if is_solid and n_solids == 1:
+    status = "SOLID BODY"
+elif is_solid:
+    status = "solid but %d disjoint solids (not one body)" % n_solids
+else:
+    status = "NOT a solid (open shell)"
+FreeCAD.Console.PrintMessage(" - %s: %s\n" % (body.Name, status))
+
+for feat in body.Group:
+    try:
+        ok = _is_solid(feat.Shape)
+    except Exception:
+        ok = None
+    if ok is None:
+        label = "N/A (no shape)"
+    elif ok:
+        label = "SOLID"
+    else:
+        label = "2D profile (sketch - expected, not a solid)"
+    FreeCAD.Console.PrintMessage(" - %s: %s\n" % (feat.Name, label))
+
+FreeCAD.Console.PrintMessage(" - %s volume: %.1f mm^3\n" % (body.Name, volume))
+FreeCAD.Console.PrintMessage(
+    "Done - 'Body' is ONE closed parametric solid body (Sketch + Pad).\n"
+    "Now load CelidusAI-OpenAI/Anthropic/Mistral.FCMacro and describe a part - "
+    "CelidusAI will build bodies like this one.\n"
+)

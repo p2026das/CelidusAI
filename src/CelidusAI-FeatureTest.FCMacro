@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+"""
+CelidusAI - feature toolkit verification macro (Sketcher + PartDesign)
+=====================================================================
+Exercises the Sketcher and PartDesign tools from celidusai_features.py
+(through the celidusai_tools dispatch registry, exactly as the driver uses
+them) against a live document, then reports PASS/FAIL per step and a final
+solidity check.
+
+Run it via Macro > Macros... > CelidusAI-FeatureTest.FCMacro > Execute.
+Can also run headless via freecadcmd:  freecadcmd CelidusAI-FeatureTest.FCMacro
+"""
+import os
+import sys
+
+import FreeCAD as App
+
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+
+import celidusai_tools  # noqa: E402
+
+_results = []
+
+
+def report(name, result):
+    ok = not (isinstance(result, str) and result.startswith("error:"))
+    tag = "PASS" if ok else "FAIL"
+    FreeCAD.Console.PrintMessage(" [%s] %s -> %s\n" % (tag, name, result))
+    _results.append(ok)
+
+
+def main():
+    doc = App.newDocument("CelidusAIFeatureTest")
+    FreeCAD.Console.PrintMessage("CelidusAI feature toolkit verification\n")
+
+    report("new_body", celidusai_tools.dispatch(doc, "new_body",
+                                                {"name": "TestBody"}))
+    report("sketch_rectangle", celidusai_tools.dispatch(
+        doc, "sketch_rectangle",
+        {"body": "TestBody", "length": 40, "width": 30}))
+    report("add_pad", celidusai_tools.dispatch(
+        doc, "add_pad", {"body": "TestBody", "sketch": "Sketch", "length": 10}))
+    report("sketch_circle", celidusai_tools.dispatch(
+        doc, "sketch_circle", {"body": "TestBody", "radius": 2}))
+    report("add_hole_feature", celidusai_tools.dispatch(
+        doc, "add_hole_feature",
+        {"body": "TestBody", "sketch": "Sketch001", "diameter": 4, "depth": 6}))
+    report("add_chamfer_feature", celidusai_tools.dispatch(
+        doc, "add_chamfer_feature", {"body": "TestBody", "feature": "Pad",
+                                     "size": 1}))
+    report("add_fillet_feature", celidusai_tools.dispatch(
+        doc, "add_fillet_feature", {"body": "TestBody", "feature": "Pad",
+                                    "radius": 1}))
+    report("add_draft", celidusai_tools.dispatch(
+        doc, "add_draft", {"body": "TestBody", "feature": "Pad", "angle": 5}))
+    report("add_thickness", celidusai_tools.dispatch(
+        doc, "add_thickness", {"body": "TestBody", "feature": "Pad",
+                               "thickness": 1}))
+    report("add_linear_pattern", celidusai_tools.dispatch(
+        doc, "add_linear_pattern",
+        {"body": "TestBody", "feature": "Pad", "direction": "X",
+         "length": 20, "occurrences": 3}))
+    report("add_polar_pattern", celidusai_tools.dispatch(
+        doc, "add_polar_pattern",
+        {"body": "TestBody", "feature": "Pad", "angle": 180,
+         "occurrences": 6, "axis": "Z"}))
+    report("add_mirror", celidusai_tools.dispatch(
+        doc, "add_mirror", {"body": "TestBody", "feature": "Pad", "plane": "YZ"}))
+    report("add_multitransform", celidusai_tools.dispatch(
+        doc, "add_multitransform",
+        {"body": "TestBody", "feature": "Pad",
+         "transforms": ["LinearPattern", "PolarPattern"]}))
+    report("add_sub_cylinder", celidusai_tools.dispatch(
+        doc, "add_sub_cylinder",
+        {"body": "TestBody", "radius": 2, "height": 6}))
+
+    report("new_body(ToolBody)", celidusai_tools.dispatch(
+        doc, "new_body", {"name": "ToolBody"}))
+    report("add_box", celidusai_tools.dispatch(
+        doc, "add_box",
+        {"body": "ToolBody", "length": 8, "width": 8, "height": 8}))
+    report("add_pd_boolean", celidusai_tools.dispatch(
+        doc, "add_pd_boolean",
+        {"body": "TestBody", "operation": "Fuse",
+         "tool_bodies": ["ToolBody"]}))
+
+    try:
+        doc.recompute()
+        rec = "PASS"
+    except Exception as exc:  # noqa: BLE001
+        rec = "FAIL (%s)" % exc
+    FreeCAD.Console.PrintMessage(" [%s] doc.recompute\n" % rec)
+    _results.append(rec == "PASS")
+
+    body = doc.getObject("TestBody")
+    shape = body.Shape
+    try:
+        n_solids = len(shape.Solids)
+    except Exception:  # noqa: BLE001
+        n_solids = -1
+    FreeCAD.Console.PrintMessage(
+        " TestBody volume: %.1f mm^3, solids: %s\n" % (shape.Volume, n_solids))
+
+    passed = sum(1 for r in _results if r)
+    total = len(_results)
+    FreeCAD.Console.PrintMessage(
+        "FEATURE TEST: %d/%d steps passed\n" % (passed, total))
+
+
+main()

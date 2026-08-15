@@ -1,0 +1,154 @@
+# -*- coding: utf-8 -*-
+"""
+CelidusAI driver - runs inside FreeCAD's GUI
+==========================================
+Connects to the CelidusAI launcher server (celidusai_server.py), polls for
+pending tool calls, executes them against the live document via the
+celidusai_tools library, and reports results back. The model builds in real
+time in the 3D view.
+
+Run it inside FreeCAD via Macro > Macros... > CelidusAI-Driver.FCMacro > Execute.
+The launcher server launches it automatically on first build, or you can run
+it manually.
+
+Environment:
+    CELIDUSAI_SERVER_URL   default http://127.0.0.1:8123
+"""
+import json
+import os
+import sys
+import time
+import traceback
+import urllib.error
+import urllib.request
+
+import FreeCAD as App
+import FreeCADGui as Gui
+
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+
+import celidusai_tools  # noqa: E402
+import measure  # noqa: E402
+
+SERVER_URL = os.environ.get("CELIDUSAI_SERVER_URL", "http://127.0.0.1:8123")
+POLL_MS = 300
+
+LOG_FILE = os.path.join(os.path.expanduser("~"), "celidusai-driver.log")
+
+
+def _log(msg):
+    try:
+        with open(LOG_FILE, "a", encoding="utf-8") as fh:
+            fh.write("[%s] %s\n" % (time.strftime("%H:%M:%S"), msg))
+    except Exception:
+        pass
+    FreeCAD.Console.PrintMessage("[CelidusAI] %s\n" % msg)
+
+_state = {"stop": False, "busy": False}
+
+
+def _request(path, method="GET", body=None):
+    url = SERVER_URL + path
+    data = None
+    headers = {}
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _register():
+    """Announce this driver to the server. Retries until it answers."""
+    info = {
+        "doc": (App.ActiveDocument.Name if App.ActiveDocument else ""),
+        "version": App.Version() if hasattr(App, "Version") else "?",
+        "host": os.environ.get("COMPUTERNAME", ""),
+    }
+    for _ in range(20):
+        try:
+            _request("/api/driver/register", "POST", info)
+            _log("driver connected to %s" % SERVER_URL)
+            return True
+        except Exception:
+            time.sleep(1)
+    _log("could not reach %s - retrying in background." % SERVER_URL)
+    return False
+
+
+def _poll():
+    if _state["busy"] or _state["stop"]:
+        return
+    try:
+        resp = _request("/api/driver/pending")
+    except Exception:
+        return  # server down - quietly retry next tick
+    job_id = resp.get("job_id")
+    batch = resp.get("batch") or []
+    if not job_id or not batch:
+        return
+    _state["busy"] = True
+    try:
+        _execute_batch(job_id, batch)
+    except Exception as exc:
+        _log("driver error: %s\n%s" % (exc, traceback.format_exc()))
+    finally:
+        _state["busy"] = False
+
+
+def _execute_batch(job_id, batch):
+    doc = App.ActiveDocument
+    if doc is None:
+        doc = App.newDocument("CelidusAI")
+    results = []
+    for call in batch:
+        name = call.get("name")
+        args = call.get("arguments") or {}
+        _log("executing %s %s" % (name, args))
+        results.append(celidusai_tools.dispatch(doc, name, args))
+    try:
+        doc.recompute()
+    except Exception:
+        pass
+    metrics = None
+    try:
+        metrics = measure.measure_model(doc)
+    except Exception as exc:
+        _log("measure error: %s" % exc)
+    try:
+        Gui.SendMsgToActiveView("ViewFit")
+    except Exception:
+        pass
+    _request("/api/driver/results", "POST",
+             {"job_id": job_id, "results": results, "metrics": metrics})
+    _log("batch complete: %s" % results)
+
+
+def _on_timer():
+    _poll()
+
+
+def main():
+    FreeCAD.Console.PrintMessage("[CelidusAI] driver starting\n")
+    if not _register():
+        pass  # keep polling; register again next tick when the server returns
+    from PySide import QtCore
+    timer = QtCore.QTimer()
+    timer.timeout.connect(_on_timer)
+    timer.start(POLL_MS)
+    _state["timer"] = timer  # keep a reference so the timer isn't collected
+    FreeCAD.Console.PrintMessage(
+        "[CelidusAI] driver running (poll %d ms). Open the launcher page in "
+        "your browser and describe a part.\n" % POLL_MS)
+
+
+if __name__ == "__main__":
+    # Launched from the server via subprocess (or run manually via
+    # Macro > Macros...). FreeCAD's own Qt event loop keeps the timer firing.
+    main()
+    FreeCAD.Console.PrintMessage("[CelidusAI] driver idle - waiting for jobs\n")
+else:
+    main()

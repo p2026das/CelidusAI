@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CelidusAI — text-to-CAD launcher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #141414;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #e0e0e0;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .window {
+    width: min(820px, 100%);
+    height: min(720px, 94vh);
+    display: flex; flex-direction: column;
+    border: 1px solid #3d3d3d; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,.6);
+    background: #1e1e1e;
+  }
+  .head {
+    background: #2d2d2d; color: #fff; padding: 10px 16px;
+    font-size: 15px; font-weight: 600; letter-spacing: .3px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #3d3d3d;
+  }
+  .head .logo { font-size: 18px; }
+  .head .badge { margin-left: auto; font-size: 11px; font-weight: normal; color: #8a8a8a; }
+  .head .status {
+    font-size: 11px; font-weight: normal; padding: 3px 10px; border-radius: 12px;
+    background: #335577; color: #cfd8e3;
+  }
+  .head .status.connecting { background: #775533; color: #ffe0b0; }
+  .head .status.building  { background: #335577; color: #cfe0ff; }
+  .head .status.done      { background: #2d5a2d; color: #c8ffc8; }
+  .head .status.failed    { background: #6b2d2d; color: #ffc8c8; }
+
+  .prompt {
+    padding: 14px 16px;
+    border-bottom: 1px solid #3d3d3d;
+    background: #252526;
+  }
+  .prompt .label { font-size: 11px; color: #9a9a9a; margin-bottom: 8px; }
+  .prompt form { display: flex; gap: 8px; }
+  .prompt input {
+    flex: 1; background: #1e1e1e; border: 1px solid #3d3d3d; border-radius: 10px;
+    color: #fff; font-size: 14px; padding: 10px 14px; outline: none;
+    font-family: inherit;
+  }
+  .prompt input:focus { border-color: #0066cc; }
+  .prompt input::placeholder { color: #8a8a9a; }
+  .buildbtn {
+    border: none; border-radius: 10px; padding: 0 22px;
+    background: #0066cc; color: #fff; font-size: 14px; font-weight: 600;
+    cursor: pointer;
+  }
+  .buildbtn:hover:not(:disabled) { background: #0077ee; }
+  .buildbtn:disabled { background: #335577; cursor: default; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 2px; }
+  .chip {
+    font-size: 11px; color: #c8c8c8; background: #2d2d2d; border: 1px solid #3d3d3d;
+    border-radius: 12px; padding: 4px 10px; cursor: pointer;
+  }
+  .chip:hover { border-color: #0066cc; color: #fff; }
+
+  .log-wrap { flex: 1; overflow-y: auto; padding: 12px 16px; font-size: 13px; min-height: 0; }
+  .log-line { margin: 5px 0; line-height: 1.45; word-break: break-word; }
+  .log-line .tick { font-family: Consolas, monospace; }
+  .log-line.call  { color: #c8d4e8; font-family: Consolas, monospace; font-size: 12.5px; }
+  .log-line.ok    { color: #7ab97a; }
+  .log-line.error { color: #ff8f8f; }
+  .log-line.retry { color: #ffb86b; font-style: italic; }
+  .log-line.info  { color: #9a9a9a; }
+  .log-line.assistant { color: #e8e8e8; }
+  .typing { color: #9a9a9a; font-style: italic; }
+  .typing::after {
+    content: ''; display: inline-block; width: 4px; height: 12px; margin-left: 3px;
+    background: #9a9a9a; vertical-align: -1px; animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .empty { color: #6a6a6a; font-size: 12px; text-align: center; padding: 60px 20px; }
+  .empty .big { font-size: 40px; margin-bottom: 12px; }
+
+  .foot {
+    background: #1b1b1f; border-top: 1px solid #3d3d3d; padding: 8px 16px;
+    font-size: 11px; color: #7d8aa0; display: flex; gap: 16px; align-items: center;
+  }
+  .foot .dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
+  .foot .dot.on { background: #63b35f; }
+  .foot .dot.off { background: #b34f4f; }
+
+  .design { border-top: 1px solid #3d3d3d; background: #232326; }
+  .design-head {
+    display: flex; align-items: center; padding: 8px 16px; font-size: 12px;
+    color: #c8d4e8; cursor: pointer; user-select: none;
+  }
+  .design-head:hover { background: #28282c; }
+  .design-head .minbtn {
+    margin-left: auto; background: none; border: 1px solid #3d3d3d; color: #9a9a9a;
+    border-radius: 8px; padding: 2px 10px; font-size: 11px; cursor: pointer;
+  }
+  .design-body { max-height: 200px; overflow-y: auto; padding: 4px 16px 12px; }
+  .d-sec { margin-top: 8px; }
+  .d-title { font-size: 10px; color: #7d8aa0; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+  .d-rows { display: flex; flex-direction: column; gap: 3px; }
+  .d-row {
+    display: flex; align-items: center; gap: 8px; font-size: 12px;
+    font-family: Consolas, monospace; color: #d0d0d0;
+  }
+  .d-row .nm { color: #8ab4f8; min-width: 110px; }
+  .d-row .vl { color: #ffd479; }
+  .d-row input.dv {
+    background: #1a1a1c; border: 1px solid #3d3d3d; color: #ffd479;
+    border-radius: 6px; font-size: 12px; font-family: Consolas, monospace;
+    width: 90px; padding: 2px 6px;
+  }
+  .d-row input.dv:focus { outline: none; border-color: #0066cc; }
+  .d-row .tag { color: #6a6a6a; font-size: 10px; }
+  .d-actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+  .rebuildbtn {
+    border: none; border-radius: 8px; padding: 8px 16px;
+    background: #7a5a00; color: #ffe8b0; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+  .rebuildbtn:hover:not(:disabled) { background: #8f6a00; }
+  .rebuildbtn:disabled { background: #3a3a3a; color: #777; cursor: default; }
+  .d-hint { font-size: 11px; color: #7d8aa0; }
+
+  .panel { border: 1px solid #3d3d3d; border-radius: 8px; background: #252526; }
+  .panel-head {
+    display: flex; align-items: center; padding: 8px 12px; font-size: 12px;
+    color: #c8d4e8; border-bottom: 1px solid #3d3d3d;
+  }
+  .panel-head .minbtn {
+    margin-left: auto; background: none; border: 1px solid #3d3d3d; color: #9a9a9a;
+    border-radius: 8px; padding: 2px 10px; font-size: 11px; cursor: pointer;
+  }
+  .panel-body { max-height: 220px; overflow-y: auto; padding: 8px 12px; font-size: 12px; }
+</style>
+</head>
+
+<body>
+
+<div class="window">
+  <div class="head">
+    <span class="logo">🛠️</span> CelidusAI
+    <span class="badge">Text-To-CAD · FreeCAD launcher</span>
+    <span class="status idle" id="status">Idle</span>
+  </div>
+
+  <div class="banner" id="banner" style="display:none; background: #3d3d3d; border: 1px solid #3d3d3d; padding: 8px 12px; margin: -8px -16px; font-size: 12px; color: #c8d4e8;">
+    <span id="bannerText">Ready — driver connected</span>
+    <span style="margin-left:12px;">[<a id="openFreeCAD" href="javascript:void(0)" style="color:#7ab97a;">Start FreeCAD</a>]</span>
+  </div>
+
+  <div class="prompt">
+    <div class="label">Describe the CAD model to build in FreeCAD:</div>
+    <form id="promptForm" autocomplete="off">
+      <input id="prompt" placeholder="e.g. a 100x50x15 mm plate with four 10 mm corner holes…" list="history">
+      <datalist id="history"></datalist>
+      <button class="buildbtn" id="buildBtn" type="submit">Build ▸</button>
+    </form>
+    <div style="padding: 8px 0 2px;">
+      <label class="chip" style="cursor:pointer; display:inline-block; margin:0; opacity:.45; cursor:default;"
+             title="Vision is on hold - add OpenRouter credits to re-enable">
+        Upload sketch/photo &#128444; <span style="color:#888">(on hold)</span>
+        <input id="imageInput" type="file" accept="image/*" style="display:none;" disabled>
+      </label>
+    </div>
+
+    <div class="panel" id="reviewPanel" style="display:none; margin-top:12px;">
+      <div class="panel-head">
+        <span>Design Review</span>
+        <button id="reviewMin" class="minbtn" type="button">Hide ▾</button>
+      </div>
+      <div id="reviewBody" class="panel-body"></div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips">
+    <span class="chip" data-p="Create a gearbox housing">gearbox housing</span>
+    <span class="chip" data-p="Create an engine block with a stepped shaft">engine block</span>
+    <span class="chip" data-p="Create a flange with 6 bolt holes in a polar pattern">flange</span>
+    <span class="chip" data-p="Create a slotted mounting plate">slotted plate</span>
+    <span class="chip" data-p="Create an L-shaped angle bracket">L-bracket</span>
+    <span class="chip" data-p="Create a box 100x50x15 mm with a hole">box with hole</span>
+    <span class="chip" data-p="Create a sphere">sphere</span>
+    <span class="chip" data-p="Create a cylinder">cylinder</span>
+    <span class="chip" data-p="Create a round table">table</span>
+    <span class="chip" data-p="Retry demo">retry demo</span>
+  </div>
+
+  <div class="log-wrap" id="log"><div class="empty"><div class="big">🛠️</div>
+    Describe a part in plain English, then press <b>Build</b>. Watch it appear
+    in FreeCAD. Built-in chips above are pre-tested demo plans.</div>
+  </div>
+
+  <div class="design" id="designPanel" style="display:none;">
+    <div class="design-head" id="designHead">Design</div>
+    <div class="design-body" id="designBody"></div>
+  </div>
+
+  <div class="foot">
+    <span class="dot" id="dot"></span>
+    <span id="footText">disconnected</span>
+    <span style="margin-left:auto;">v1 · FreeCAD 1.1</span>
+    <button id="connectDriver" style="margin-left:12px; border: none; border-radius: 6px; padding: 6px 12px; background: #7a5a00; color: #ffe8b0; font-size: 12px; font-weight: 600; cursor: pointer;">Connect Driver</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var pollTimer = null;
+  var currentJob = null;
+  var cached = {};      // job_id -> snapshot (for design panel)
+  var inputEl = document.getElementById("prompt");
+  var logEl = document.getElementById("log");
+  var statusEl = document.getElementById("status");
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function addLine(kind, text) {
+    var el = document.createElement("div");
+    el.className = "log-line " + kind;
+    el.innerHTML = "<span class=\"tick\">▸</span> " + esc(text);
+    logEl.appendChild(el);
+    logEl.scrollTop = logEl.scrollHeight;
+    return el;
+  }
+
+  function clearLog() {
+    logEl.innerHTML = "";
+    var d = document.getElementById("designBody");
+    d.innerHTML = "";
+    document.getElementById("designPanel").style.display = "none";
+  }
+
+  function setStatus(text, cls) {
+    statusEl.textContent = text;
+    statusEl.className = "status " + (cls || "idle");
+  }
+
+  function setDriver(on, text) {
+    var dot = document.getElementById("dot");
+    dot.className = "dot " + (on ? "on" : "off");
+    document.getElementById("footText").textContent = text || (on ? "Driver connected" : "disconnected");
+  }
+
+  function fail(msg) {
+    clearInterval(pollTimer); pollTimer = null;
+    setStatus("Failed", "failed");
+    addLine("error", msg);
+  }
+
+  function startPoll(id) {
+    currentJob = id;
+    cached[id] = null;
+    setStatus("Building…", "building");
+    addLine("info", "job " + id + " submitted — building in FreeCAD…");
+    pollTimer = setInterval(pollJob, 400);
+  }
+
+  function pollJob() {
+    if (!currentJob) return;
+    fetch("/api/jobs/" + encodeURIComponent(currentJob))
+      .then(function (r) { return r.json(); })
+      .then(function (job) {
+        if (!job) { clearInterval(pollTimer); pollTimer = null; return; }
+        cached[job.id] = job;
+        renderLog(job);
+        if (job.status === "done") {
+          clearInterval(pollTimer); pollTimer = null;
+          setStatus("Done", "done");
+          renderDesign(job);
+          renderReview(job);
+        } else if (job.status === "failed") {
+          clearInterval(pollTimer); pollTimer = null;
+          setStatus("Failed", "failed");
+          if (job.error) addLine("error", job.error);
+        }
+      })
+      .catch(function () {});
+  }
+
+  function renderLog(job) {
+    var shown = 0;
+    logEl.querySelectorAll(".log-line").forEach(function (n) { n.remove(); });
+    logEl.querySelectorAll(".empty").forEach(function (n) { n.remove(); });
+    (job.steps || []).forEach(function (s) {
+      var el = addLine(s.kind === "call" ? "call" : (s.kind === "ok" ? "ok" : (s.kind === "error" ? "error" : (s.kind === "retry" ? "retry" : (s.kind === "assistant" ? "assistant" : "info")))), s.text);
+      shown++;
+    });
+    if (!shown) {
+      var empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = "<div class=\"big\">🛠️</div>Waiting for plan…";
+      logEl.appendChild(empty);
+    }
+  }
+
+  function renderDesign(job) {
+    var panel = document.getElementById("designPanel");
+    var body = document.getElementById("designBody");
+    panel.style.display = "block";
+    var h = "";
+    var params = job.params || {};
+    var pk = Object.keys(params);
+    if (pk.length) {
+      h += "<div class=\"d-sec\"><div class=\"d-title\">Parameters</div><div class=\"d-rows\">";
+      pk.forEach(function (k) {
+        h += "<div class=\"d-row\"><span class=\"nm\">" + esc(k) + "</span>" +
+             "<input class=\"dv\" value=\"" + esc(params[k]) + "\" data-k=\"" + esc(k) + "\">" +
+             "<span class=\"tag\">mm</span></div>";
+      });
+      h += "</div></div>";
+    }
+    h += "<div class=\"d-sec\"><div class=\"d-title\">Steps</div><div class=\"d-rows\">";
+    (job.history || []).forEach(function (st) {
+      h += "<div class=\"d-row\"><span class=\"nm\">" + esc(st.name) + "</span>" +
+           "<span class=\"vl\">" + esc(JSON.stringify(st.arguments || {})) + "</span></div>";
+    });
+    h += "</div></div>";
+    if (pk.length) {
+      h += "<div class=\"d-actions\">" +
+           "<button class=\"rebuildbtn\" id=\"rebuildBtn\">Rebuild with values ▸</button>" +
+           "<span class=\"d-hint\">edits apply as $params on the next build</span></div>";
+    }
+    body.innerHTML = h;
+    var rb = document.getElementById("rebuildBtn");
+    if (rb) {
+      rb.addEventListener("click", function () {
+        var params = {};
+        body.querySelectorAll("input.dv").forEach(function (inp) {
+          params[inp.dataset.k] = Number(inp.value);
+        });
+        fetch("/api/rebuild", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ job_id: currentJob, params: params })
+        }).then(function (r) { return r.json(); }).then(function (data) {
+          if (data.job_id) startPoll(data.job_id);
+          else if (data.error) fail(data.error);
+        }).catch(function (err) { fail("Rebuild failed: " + err); });
+      });
+    }
+  }
+
+  function renderReview(job) {
+    var panel = document.getElementById("reviewPanel");
+    var body = document.getElementById("reviewBody");
+    var crit = (job.critique || []);
+    if (!crit.length) { panel.style.display = "none"; return; }
+    panel.style.display = "block";
+    body.innerHTML = crit.map(function (i) {
+      var sev = { critical: "#c0392b", warning: "#e67e22", info: "#2980b9" }[i.severity] || "#666";
+      return "<div class=\"issue\" style=\"border:1px solid " + sev +
+        "; border-radius:6px; padding:8px; margin:6px 0;\">" +
+        "<div><b style=\"color:" + sev + "\">" + esc(i.severity.toUpperCase()) +
+        "</b> " + esc(i.issue_type) + "</div>" +
+        "<div style=\"color:#dde6f0;\">" + esc(i.finding) + "</div>" +
+        (i.suggestion ? "<div style=\"color:#8fa3c0; font-size:11px;\">suggestion: " +
+          esc(i.suggestion) + "</div>" : "") +
+        "<div style=\"margin-top:6px;\">" +
+        "<button class=\"chip\" data-act=\"fix\" data-issue=\"" + esc(i.issue_type) + "\">Fix</button> " +
+        "<button class=\"chip\" data-act=\"ignore\" data-issue=\"" + esc(i.issue_type) + "\">Ignore</button> " +
+        "<button class=\"chip\" data-act=\"approve\" data-issue=\"" + esc(i.issue_type) + "\">Approve</button>" +
+        "</div></div>";
+    }).join("");
+    return true;
+  }
+
+  function showDriverPrompt() {
+    document.getElementById("banner").style.display = "block";
+    document.getElementById("bannerText").textContent = "FreeCAD not running — click below to start it, then rebuild";
+  }
+
+  function hideDriverBanner() {
+    document.getElementById("banner").style.display = "none";
+    document.getElementById("bannerText").textContent = "Ready — driver connected";
+  }
+
+  function tryStartFreeCAD() {
+    window.open("D:\\FreeCAD_1.1.1-Windows-x86_64-py311\\FreeCAD_1.1.1-Windows-x86_64-py311\\bin\\FreeCAD.exe", "_blank");
+  }
+
+  function attemptBuild() {
+    // Quick check: is the driver connected?
+    fetch("/api/status").then(function (r) { return r.json(); }).then(function (s) {
+      if (!s.driver_connected) {
+        showDriverPrompt();
+        return;
+      }
+      // driver connected — proceed with normal build
+      clearLog();
+      addLine("info", "submitting…");
+      setStatus("Planning…", "building");
+      fetch("/api/build", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: text })
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data.error) { fail(data.error); return; }
+        startPoll(data.job_id);
+        hideDriverBanner();
+      }).catch(function (err) { fail("Build failed: " + err); });
+    }).catch(function () { setDriver(false, "server unreachable"); showDriverBanner(); });
+  }
+
+  document.getElementById("promptForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = inputEl.value.trim();
+    if (!text) return;
+    attemptBuild();
+  });
+
+  function decide(act, issueType) {
+
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var chip = e.target.closest("[data-p]");
+    if (chip) {
+      inputEl.value = chip.dataset.p;
+      document.getElementById("promptForm").dispatchEvent(new Event("submit"));
+    }
+  });
+
+  document.getElementById("reviewBody").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (b) decide(b.dataset.act, b.dataset.issue);
+  });
+
+  document.getElementById("reviewMin").addEventListener("click", function () {
+    var p = document.getElementById("reviewPanel");
+    p.style.display = p.style.display === "none" ? "block" : "none";
+  });
+
+  document.getElementById("imageInput").addEventListener("change", function (e) {
+    var f = e.target.files[0];
+    if (!f) { fail("Vision is on hold. Text-to-CAD builds still work."); return; }
+    if (f.size > 5 * 1024 * 1024) { alert("Image too large (max 5 MB)."); return; }
+    var r = new FileReader();
+    r.onload = function () {
+      clearLog();
+      addLine("info", "Vision is on hold - this endpoint is disabled.");
+      addLine("info", "Describe the part in text instead, or add OpenRouter credits to re-enable.");
+      setStatus("Idle", "idle");
+    };
+    r.readAsDataURL(f);
+  });
+
+  // Status polling for the driver dot
+  function pollStatus() {
+    fetch("/api/status").then(function (r) { return r.json(); }).then(function (s) {
+      setDriver(!!s.driver_connected, s.driver_connected ? "Driver connected" : "disconnected");
+    }).catch(function () { setDriver(false, "server unreachable"); });
+  }
+  pollStatus();
+  setInterval(pollStatus, 2000);
+
+  // Connect Driver: ask the server to register the FreeCAD driver
+  function connectDriver() {
+    fetch("/api/driver/register", {method: "POST", headers: {"Content-Type": "application/json"}})
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.ok) {
+          setDriver(true, "Driver connected");
+          addLine("info", "Driver registered successfully");
+        } else {
+          setDriver(false, "Driver registration failed");
+          addLine("error", "Could not connect driver — make sure FreeCAD is running with CelidusAI-Driver.FCMacro");
+        }
+      })
+      .catch(function () { setDriver(false, "server unreachable"); addLine("error", "Could not reach server to connect driver"); });
+  }
+
+  document.getElementById("connectDriver").addEventListener("click", connectDriver);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# -*- coding: utf-8 -*-
+"""Headless verification of src/measure.py metrics against known solids.
+
+Run: freecadcmd src/CelidusAI-MeasureProbe.FCMacro
+Reads nothing; writes a report to %TEMP%/measure_probe.txt.
+"""
+import os
+import sys
+import tempfile
+
+import FreeCAD as App
+import FreeCADGui  # noqa: F401  (workbench module load)
+
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _THIS_DIR not in sys.path:
+    sys.path.insert(0, _THIS_DIR)
+
+import celidusai_tools  # noqa: E402
+import measure  # noqa: E402
+
+OUT = os.path.join(tempfile.gettempdir(), "measure_probe.txt")
+_report = []
+def log(*a):
+    line = " ".join(str(x) for x in a)
+    _report.append(line)
+    FreeCAD.Console.PrintMessage(line + "\n")
+
+doc = App.newDocument("MeasureProbe")
+T = celidusai_tools
+
+T.dispatch(doc, "new_body", {"name": "B"})
+T.dispatch(doc, "sketch_rectangle", {"body": "B", "length": 40, "width": 30})
+T.dispatch(doc, "add_pad", {"body": "B", "sketch": "Sketch", "length": 10})
+# leave a 2 mm wall: pocket a 36x26 rect 8 mm deep on the top
+T.dispatch(doc, "sketch_rectangle", {"body": "B", "length": 36, "width": 26})
+T.dispatch(doc, "add_pocket", {"body": "B", "sketch": "Sketch001", "length": 8})
+# a through 10 mm hole
+T.dispatch(doc, "sketch_circle", {"body": "B", "radius": 5, "cx": 10, "cy": 10,
+                                  "attach": "Pad:6"})
+T.dispatch(doc, "add_pocket", {"body": "B", "sketch": "Sketch002", "length": 10,
+                              "through": True})
+doc.recompute()
+
+m = measure.measure_model(doc)
+log("target:", m["target"])
+log("volume_mm3:", round(m["volume_mm3"], 1))
+log("min_wall_thickness_mm:", m["min_wall_thickness_mm"])
+log("holes:", m["holes"])
+log("min_radius_mm:", m["min_radius_mm"])
+
+ok = True
+wall = m["min_wall_thickness_mm"]
+if wall is None or not (1.5 <= wall <= 3.0):
+    log("FAIL min_wall: expected ~2 mm, got", wall)
+    ok = False
+diams = [h["diameter"] for h in m["holes"]]
+if not any(abs(d - 10.0) < 0.5 for d in diams):
+    log("FAIL holes: expected a 10 mm hole, got", diams)
+    ok = False
+log("PROBE", "PASS" if ok else "FAIL")
+with open(OUT, "w", encoding="utf-8") as fh:
+    fh.write("\n".join(_report))

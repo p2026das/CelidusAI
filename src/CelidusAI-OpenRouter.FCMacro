@@ -1,0 +1,35 @@
+# -*- coding: utf-8 -*-
+"""
+CelidusAI - OpenRouter edition
+============================
+AI-powered text-to-CAD copilot for FreeCAD, powered by OpenRouter
+(one API key for OpenAI, Claude, Mistral, Gemini, ... models).
+
+1. Make sure the whole src/ folder is in your FreeCAD macro directory
+   (the core module celidusai_core.py must sit next to this file).
+2. No SDK to install - the OpenRouter client uses only Python's standard
+   library, so it works in FreeCAD's bundled Python as-is.
+3. Set your key via the OPENROUTER_API_KEY environment variable, a
+   ~/.celidusai.json file, or a .env file next to this macro
+   (see README.md / .env.example).
+4. Run this macro: the "Ask CelidusAI" dock opens on the right.
+
+Model override (optional): set CELIDUSAI_OPENROUTER_MODEL, e.g.
+  openai/gpt-4o-mini, anthropic/claude-sonnet-4-20250514,
+  mistralai/mistral-large-latest, google/gemini-2.0-flash-001
+
+Copyright (c) 2026 CelidusAI contributors. MIT License.
+"""
+import os
+import sys
+
+try:
+    _HERE = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    _HERE = os.getcwd()
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+
+import celidusai_core  # noqa: E402
+
+celidusai_core.show_chat_dock(celidusai_core.OpenRouterCompleter())
