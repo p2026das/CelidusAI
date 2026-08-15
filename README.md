@@ -18,10 +18,8 @@ builds the 3D model in your document.
        🧊 3D model
 ```
 
-Built as a FreeCAD macro and inspired by the [original CelidusAI project](https://github.com/islamnurdin/CelidusAI)
-(MIT) by Islam Nurdin & Mussie. This version is a rewrite with a single shared core and
-thin per-provider macros, so the OpenAI / Claude / Mistral / OpenRouter editions share
-one codebase.
+Built as a FreeCAD macro with a single shared core and thin per-provider macros,
+so the OpenAI / Claude / Mistral / OpenRouter editions share one codebase.
 
 ## ✨ Features
 
@@ -234,6 +232,5 @@ The system prompt that teaches the model how to drive FreeCAD lives in
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE). Credits: CelidusAI contributors; based on the original
-CelidusAI (MIT) by Islam Nurdin & Mussie, powered by FreeCAD, OpenAI, Claude, Mistral and
-OpenRouter.
+MIT — see [LICENSE](LICENSE). Credits: CelidusAI contributors; powered by FreeCAD, OpenAI,
+Claude, Mistral and OpenRouter.

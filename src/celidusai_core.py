@@ -21,7 +21,6 @@ provider macros (e.g. ``CelidusAI-OpenAI.FCMacro``). The imports below are
 guarded so the module can still be imported elsewhere for tooling/tests.
 
 Copyright (c) 2026 CelidusAI contributors.
-Based on the original CelidusAI project (MIT) by Islam Nurdin & Mussie.
 """
 
 import html
