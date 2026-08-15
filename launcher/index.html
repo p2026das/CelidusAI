@@ -394,7 +394,7 @@
     window.open("D:\\FreeCAD_1.1.1-Windows-x86_64-py311\\FreeCAD_1.1.1-Windows-x86_64-py311\\bin\\FreeCAD.exe", "_blank");
   }
 
-  function attemptBuild() {
+  function attemptBuild(text) {
     // Quick check: is the driver connected?
     fetch("/api/status").then(function (r) { return r.json(); }).then(function (s) {
       if (!s.driver_connected) {
@@ -414,17 +414,30 @@
         startPoll(data.job_id);
         hideDriverBanner();
       }).catch(function (err) { fail("Build failed: " + err); });
-    }).catch(function () { setDriver(false, "server unreachable"); showDriverBanner(); });
+    }).catch(function () { setDriver(false, "server unreachable"); showDriverPrompt(); });
   }
 
   document.getElementById("promptForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var text = inputEl.value.trim();
     if (!text) return;
-    attemptBuild();
+    attemptBuild(text);
   });
 
   function decide(act, issueType) {
+    if (!currentJob) return;
+    fetch("/api/issues/decide", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ job_id: currentJob, issue_type: issueType, action: act })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (data.job_id) {
+        currentJob = data.job_id;
+        setStatus("Rebuilding…", "building");
+        pollTimer = setInterval(pollJob, 400);
+      }
+    }).catch(function () {});
+  }
 
   document.getElementById("chips").addEventListener("click", function (e) {
     var chip = e.target.closest("[data-p]");
