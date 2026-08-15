@@ -20,7 +20,7 @@ Run this module only from inside FreeCAD's Python, by loading one of the
 provider macros (e.g. ``CelidusAI-OpenAI.FCMacro``). The imports below are
 guarded so the module can still be imported elsewhere for tooling/tests.
 
-Copyright (c) 2026 CelidusAI contributors.
+Copyright (c) 2026 Debabrata Das, founder of CelidusAI.
 """
 
 import html

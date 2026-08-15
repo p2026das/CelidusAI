@@ -232,5 +232,5 @@ The system prompt that teaches the model how to drive FreeCAD lives in
 
 ## 📄 License
 
-MIT — see [LICENSE](LICENSE). Credits: CelidusAI contributors; powered by FreeCAD, OpenAI,
-Claude, Mistral and OpenRouter.
+MIT — see [LICENSE](LICENSE). Created by Debabrata Das, founder of CelidusAI;
+powered by FreeCAD, OpenAI, Claude, Mistral and OpenRouter.
