@@ -822,6 +822,7 @@ class CelidusAIServer(object):
         self.jobs = {}
         self.driver_connected = False
         self.driver_info = {}
+        self.driver_last_seen = 0.0
         self.state_lock = threading.Lock()
         self._counter = 0
         self.memory = Memory()
@@ -832,7 +833,7 @@ class CelidusAIServer(object):
         job_id = "job-%d" % self._counter
         job = Job(job_id, prompt, self.completer)
         self.jobs[job_id] = job
-        if not self.driver_connected:
+        if not self.driver_alive():
             job.add_step("info", "Opening FreeCAD...")
         threading.Thread(target=run_agent, args=(job, self), daemon=True).start()
         return job
@@ -859,7 +860,7 @@ class CelidusAIServer(object):
         job = Job(job_id, text, RebuildCompleter(steps, text))
         job.params = merged
         self.jobs[job_id] = job
-        if not self.driver_connected:
+        if not self.driver_alive():
             job.add_step("info", "Opening FreeCAD...")
         threading.Thread(target=run_agent, args=(job, self), daemon=True).start()
         return job, None
@@ -874,13 +875,13 @@ class CelidusAIServer(object):
         job_id = "job-%d" % self._counter
         job = Job(job_id, text, VisionCompleter(plan["tool_calls"], text))
         self.jobs[job_id] = job
-        if not self.driver_connected:
+        if not self.driver_alive():
             job.add_step("info", "Opening FreeCAD...")
         threading.Thread(target=run_agent, args=(job, self), daemon=True).start()
         return job_id
 
     def ensure_freecad(self):
-        if self.driver_connected or not self.launch_freecad:
+        if self.driver_alive() or not self.launch_freecad:
             return False
         exe = find_freecad()
         if not exe:
@@ -897,11 +898,20 @@ class CelidusAIServer(object):
     def driver_register(self, info):
         with self.state_lock:
             self.driver_connected = True
+            self.driver_last_seen = time.time()
             self.driver_info = info or {}
+
+    def driver_alive(self, timeout=10):
+        """True only while the driver has been polling recently. FreeCAD
+        may exit (or be killed) without ever notifying the server, so the
+        sticky driver_connected flag is not enough - we heartbeat instead."""
+        return (self.driver_connected
+                and (time.time() - self.driver_last_seen) < timeout)
 
     def driver_pending(self):
         """Called by the driver: return the next batch to execute, or None."""
         with self.state_lock:
+            self.driver_last_seen = time.time()
             for job in self.jobs.values():
                 if job.pending_batch is not None:
                     batch = job.pending_batch
@@ -999,7 +1009,7 @@ class CelidusAIServer(object):
         # Populate history synchronously so it's available immediately
         newjob.history = steps
         self.jobs[new_id] = newjob
-        if not self.driver_connected:
+        if not self.driver_alive():
             newjob.add_step("info", "Opening FreeCAD...")
         threading.Thread(target=run_agent, args=(newjob, self), daemon=True).start()
         return new_id
@@ -1043,7 +1053,7 @@ def make_handler(server):
                     self._send(404, "launcher/index.html not found", "text/plain")
             elif self.path == "/api/status":
                 self._send(200, {
-                    "driver_connected": server.driver_connected,
+                    "driver_connected": server.driver_alive(),
                     "driver_info": server.driver_info,
                     "freecad_found": find_freecad() is not None,
                     "jobs": len(server.jobs),
@@ -1067,7 +1077,7 @@ def make_handler(server):
                 if not prompt:
                     self._send(400, {"error": "prompt is required"})
                     return
-                if not server.driver_connected:
+                if not server.driver_alive():
                     server.ensure_freecad()
                 job = server.new_job(prompt)
                 self._send(200, {"job_id": job.id})
@@ -1079,7 +1089,7 @@ def make_handler(server):
                 if err:
                     self._send(400, {"error": err})
                 else:
-                    if not server.driver_connected:
+                    if not server.driver_alive():
                         server.ensure_freecad()
                     self._send(200, {"job_id": job.id})
             elif self.path == "/api/driver/register":
@@ -1122,7 +1132,7 @@ def make_handler(server):
                     })
                     return
                 try:
-                    if not server.driver_connected:
+                    if not server.driver_alive():
                         server.ensure_freecad()
                     job_id = server.vision_job(image)
                     self._send(200, {"job_id": job_id})
