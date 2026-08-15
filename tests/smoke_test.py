@@ -258,6 +258,17 @@ class _S:
     def __init__(self):
         self.state_lock = _t.RLock()
         self.jobs = {}
+        self.learned_tools = {}
+        self._learn_lock = _t.RLock()
+
+    def all_tool_schemas(self):
+        return server.tool_schemas()
+
+    def expand_learned(self, calls):
+        return calls
+
+    def learn_from_job(self, job):
+        return
 
 
 r = mock.complete_with_tools("sys", [{"role": "user", "content": "retry demo"}], schemas)

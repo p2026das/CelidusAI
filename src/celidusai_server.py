@@ -38,6 +38,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 from celidusai_tools import TOOLS, tool_schemas, dispatch, ToolError  # noqa: E402
+import celidusai_learn  # noqa: E402
 import vision  # noqa: E402
 from memory import Memory  # noqa: E402
 from dfm import evaluate as dfm_evaluate, signature_from_history  # noqa: E402
@@ -645,7 +646,7 @@ def run_agent(job, server):
     for attempt in range(1, MAX_RETRIES + 2):
         try:
             reply = job.completer.complete_with_tools(
-                system, job.messages, tool_schemas()
+                system, job.messages, server.all_tool_schemas()
             )
         except Exception as exc:
             job.error = "LLM error: %s" % exc
@@ -665,6 +666,9 @@ def run_agent(job, server):
             except Exception:
                 pass
             return
+
+        # Expand any learned composite tools into their primitive recipe.
+        calls = server.expand_learned(calls)
 
         if reply.get("params"):
             job.params.update(reply["params"])
@@ -749,6 +753,10 @@ def run_agent(job, server):
             except Exception:
                 pass
             job.add_step("info", "Done - model built and solid.")
+            try:
+                server.learn_from_job(job)
+            except Exception:
+                pass
             return
 
         job.add_step(
@@ -778,6 +786,14 @@ def _resolve_args(args, params):
                 return params[name]
         return args
     return args
+
+
+def _recipe_signature(recipe):
+    """Structural signature of a composite recipe: step names plus the set of
+    argument keys per step. Used to dedupe synthesized tools."""
+    return tuple(
+        (s.get("name"), tuple(sorted((s.get("arguments") or {}).keys())))
+        for s in (recipe or []))
 
 
 def _call_label(call):
@@ -828,6 +844,13 @@ class CelidusAIServer(object):
         self._counter = 0
         self.memory = Memory()
         self.memory_path = self.memory.path
+        # Self-authoring tool library: composite tools mined from successful
+        # builds. name -> definition {name, description, recipe, params,
+        # schema, keywords, times_used}.
+        self.learned_tools = {}
+        for defn in self.memory.list_learned_tools():
+            self.learned_tools[defn["name"]] = defn
+        self._learn_lock = threading.Lock()
 
     def new_job(self, prompt):
         self._counter += 1
@@ -880,6 +903,104 @@ class CelidusAIServer(object):
             job.add_step("info", "Opening FreeCAD...")
         threading.Thread(target=run_agent, args=(job, self), daemon=True).start()
         return job_id
+
+    # -- self-authoring tool library --------------------------------------
+
+    def all_tool_schemas(self):
+        """Base tool schemas plus schemas of any learned composite tools."""
+        learned = sorted(
+            (d["schema"] for d in self.learned_tools.values()
+             if d.get("schema")),
+            key=lambda s: s["function"]["name"])
+        return tool_schemas() + learned
+
+    def learn_from_job(self, job):
+        """Mine a successful build's tool sequence; synthesize any new
+        composite tool for idioms shared across >= 2 builds."""
+        try:
+            history = job.history or []
+            seq = [h["name"] for h in history if h.get("name") != "reset_doc"]
+            if len(seq) < celidusai_learn.MIN_SEQ_LEN:
+                return
+            with self._learn_lock:
+                self.memory.record_build_seq(seq, job.prompt, recipe=[
+                    {"name": h.get("name"),
+                     "arguments": h.get("arguments") or {},
+                     "resolved": h.get("resolved") or {}}
+                    for h in history if h.get("name") != "reset_doc"])
+                stored = [(r["id"], r["seq"]) for r in self.memory.all_build_seqs()]
+            windows = celidusai_learn.find_recurring_windows(stored)
+            new_tools = []
+            for window, ids in windows:
+                if window[0] == "reset_doc":
+                    continue
+                # recipe from the newest build that shares this window
+                src_id = max(ids)
+                steps = self._steps_for_seq(src_id)
+                if not steps:
+                    continue
+                prompt = self._prompt_for_seq(src_id)
+                keywords = celidusai_learn.keywords_from_text(prompt)
+                name = self._tool_name_for(window, steps)
+                defn = celidusai_learn.synthesize_composite(
+                    name, window, steps, keywords=keywords)
+                with self._learn_lock:
+                    self.learned_tools[name] = defn
+                    self.memory.upsert_learned_tool(defn)
+                new_tools.append(name)
+            if new_tools:
+                job.add_step("info", "Learned %d new composite tool(s): %s"
+                             % (len(new_tools), ", ".join(new_tools)))
+        except Exception as exc:  # noqa: BLE001
+            job.add_step("info", "tool learning skipped: %s" % exc)
+
+    def _tool_name_for(self, window, steps):
+        """Pick a name for a synthesized composite, reusing an existing tool
+        when its recipe (step names + argument structure) already matches, so
+        repeated builds with near-identical plans refresh the tool instead of
+        duplicating it. Genuinely different recipes share the base slug with a
+        numeric suffix."""
+        base = celidusai_learn.slugify(window)
+        sig = _recipe_signature(steps)
+        for existing in self.learned_tools.values():
+            if existing["name"] == base or existing["name"].startswith(base + "_"):
+                if _recipe_signature(existing["recipe"]) == sig:
+                    return existing["name"]
+        name = base
+        n = 2
+        while name in self.learned_tools:
+            name = "%s_%d" % (base, n)
+            n += 1
+        return name
+
+    def _steps_for_seq(self, src_id):
+        """Return concrete steps (name/arguments/resolved) for the stored
+        build whose seq row id == src_id."""
+        for r in self.memory.all_build_seqs():
+            if r["id"] == src_id:
+                return r["recipe"] or []
+        return []
+
+    def _prompt_for_seq(self, src_id):
+        for r in self.memory.all_build_seqs():
+            if r["id"] == src_id and r.get("prompt"):
+                return r["prompt"]
+        return ""
+
+    def expand_learned(self, calls):
+        """Expand composite-tool calls into their primitive recipe calls."""
+        out = []
+        for c in calls:
+            name = c.get("name")
+            defn = self.learned_tools.get(name)
+            if defn is None:
+                out.append(c)
+                continue
+            with self._learn_lock:
+                self.memory.bump_learned_usage(name)
+            out.extend(celidusai_learn.expand_composite(
+                defn, c.get("arguments") or {}))
+        return out
 
     def ensure_freecad(self):
         if self.driver_alive() or not self.launch_freecad:
