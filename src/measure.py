@@ -19,11 +19,23 @@ except ImportError:
 _DENSITY_KG_M3 = float(os.environ.get("CELIDUSAI_DENSITY_KG_M3", "2700"))
 _PRICE_PER_KG = float(os.environ.get("CELIDUSAI_PRICE_PER_KG", "3"))
 
+# makeOffsetShape(-t) is OCC's thick-solid offset, which on heavily filleted /
+# chamfered solids (hundreds of edges) can hang or hard-crash FreeCAD. The wall
+# sweep is a DFM estimate, not a precision measurement, so we bail out above an
+# edge-count budget rather than risk killing the driver.
+_WALL_MAX_EDGES = int(os.environ.get("CELIDUSAI_WALL_MAX_EDGES", "120"))
+
 
 def _measure_wall(solid, lo=0.2, hi=25.0, samples=80):
     """Largest offset distance before the solid thins to nothing == thinnest
-    wall. Uses makeOffsetShape(-t); returns None if unavailable."""
+    wall. Uses makeOffsetShape(-t); returns None if unavailable or if the solid
+    is too complex for a safe offset sweep."""
     if solid is None:
+        return None
+    try:
+        if len(solid.Edges) > _WALL_MAX_EDGES:
+            return None
+    except Exception:  # noqa: BLE001
         return None
     best = None
     for i in range(samples):
