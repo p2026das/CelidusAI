@@ -1,8 +1,8 @@
 # CelidusAI — Your CAD Copilot
 
-An AI-powered **text-to-CAD** copilot for [FreeCAD](https://www.freecad.org). Describe a
-part in plain English and CelidusAI turns it into a working FreeCAD Python script that
-builds the 3D model in your document.
+[Celidus.com](https://celidus.com) — An AI-powered **text-to-CAD** copilot for
+[FreeCAD](https://www.freecad.org). Describe a part in plain English and CelidusAI turns it
+into a working FreeCAD Python script that builds the 3D model in your document.
 
 ```
 "Create two spheres (20mm diameter) connected by a cylinder
