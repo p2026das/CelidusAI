@@ -1,0 +1,15 @@
+{
+  "id": "celidusai/celidusai-finetune",
+  "title": "CelidusAI CAD IR Fine-tune",
+  "code_file": "kaggle_finetune.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "celidusai/celidusai-cad-ir-training"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

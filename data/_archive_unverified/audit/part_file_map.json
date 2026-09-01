@@ -1,0 +1,3959 @@
+{
+  "mounting_plate_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_000": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_001": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_002": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_003": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_004": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_005": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_006": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "user_build_4": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_30": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_31": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_33": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "ArchDetail": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "ArchDetail",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\LOCAL_ArchDetail.FCStd",
+    "origin": "local_example"
+  },
+  "Bathroom_cabinet_sink": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Bathroom/Bathroom_cabinet_sink.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5f61aa45ae42fa4d4464d660f67cb2c71582c6bb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Bathroom/Bathroom_cabinet_sink.FCStd",
+    "needs_download": true
+  },
+  "Precast_Beam_for_Slabs_BIM_Parametric": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Beams/Precast Concrete/Precast_Beam_for_Slabs_BIM_Parametric.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\04e0494010941b84e1c4da11f6edc5d29c9bac2d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Beams/Precast Concrete/Precast_Beam_for_Slabs_BIM_Parametric.FCStd"
+  },
+  "Profile HEA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Beams/Profile HEA.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\40592ecd8e226fc9ec5c7e5d2e29efcc35bed088.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Beams/Profile HEA.FCStd"
+  },
+  "Bedroom_closet": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Bedroom/Bedroom_closet.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b1b50ff77ae52dde0777ce13663266ca1b02f0c3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Bedroom/Bedroom_closet.FCStd"
+  },
+  "Beds": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Bedroom/Beds.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\72de781d06aabdbf31e902bb84c4cc381601f85b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Bedroom/Beds.FCStd"
+  },
+  "FCBL_bed_double": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Bedroom/FCBL_bed_double.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3afe5183330b8cc845c4039ad097b1cdd4965b24.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Bedroom/FCBL_bed_double.FCStd"
+  },
+  "FCBL_nightstand_wall_hung": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Bedroom/FCBL_nightstand_wall_hung.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8777930fe0edd34f4be84a4dfc34fedc381dc01b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Bedroom/FCBL_nightstand_wall_hung.FCStd"
+  },
+  "Canal block": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Construction blocks/Canal block.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\115e74a0b93fa53c049f09d89bd83b9a47bd7cfe.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Construction blocks/Canal block.FCStd"
+  },
+  "Simple door": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Generic/Simple door.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\91c076cb5b75b7c7c7f5f357edd8233704939674.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Generic/Simple door.fcstd"
+  },
+  "Double glass doors with handles and transom": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Glass/Double glass doors with handles and transom.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2a911e175c7c3e2c23a0b3b7525c7afca4548988.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Glass/Double glass doors with handles and transom.FCStd"
+  },
+  "Simple glass door with handles and transom": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Glass/Simple glass door with handles and transom.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\439e1bdd4d4c3b53f753259c0357902efaade171.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Glass/Simple glass door with handles and transom.FCStd"
+  },
+  "Double doors with shutters and trim": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Shutter/Double doors with shutters and trim.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d2786d1724ccc40a291df71a9c2e6297e277e830.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Shutter/Double doors with shutters and trim.FCStd"
+  },
+  "Single door with shutters and trims": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Shutter/Single door with shutters and trims.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6cc2a2d69ddb8192824ce23cd9b6fcaa281bfaef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Shutter/Single door with shutters and trims.FCStd"
+  },
+  "Single door with shutters, transom and trim": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Shutter/Single door with shutters, transom and trim.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6236ae28fa359a8c95a09cdb9a8bf93c441da38a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Shutter/Single door with shutters, transom and trim.FCStd"
+  },
+  "Double doors with transom and trims": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors/Wood/Double doors with transom and trims.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e6edeb9769cb38345a6dc014063fec1a92373807.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors/Wood/Double doors with transom and trims.FCStd"
+  },
+  "Doors_windows": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors_Windows/Doors_windows.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3579f9aa4836bb95ad7c8f9845685770d326866b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors_Windows/Doors_windows.FCStd"
+  },
+  "Doors_windows_module_01": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Doors_Windows/Doors_windows_module_01.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\92f01d8d9738e80e960604d01f04ae9d56252953.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Doors_Windows/Doors_windows_module_01.FCStd"
+  },
+  "Air conditionning": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Electric equipment/Air conditionning.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\384a030cb8fd59f92f767a6a693cf7e89794c785.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Electric equipment/Air conditionning.FCStd"
+  },
+  "Fountain": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Garden/Fountain.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ef0a48fcb8fc4252ea0551dd6f21fb5ed119644d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Garden/Fountain.FCStd"
+  },
+  "80x80x8cm shower box": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Hydro equipment/80x80x8cm shower box.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2825c0f52c5419d74adfd9b1a927b25c7c6194d3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Hydro equipment/80x80x8cm shower box.fcstd"
+  },
+  "ShowerPad1x1m": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Hydro equipment/ShowerPad1x1m.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6341568b5627e72b8c32a7b71dc9e94c63a34c22.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Hydro equipment/ShowerPad1x1m.FCStd"
+  },
+  "ShowerPad2x1.2m": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Hydro equipment/ShowerPad2x1.2m.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\02dd381da056ece25f1fcca83ed9512294a1fe60.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Hydro equipment/ShowerPad2x1.2m.FCStd"
+  },
+  "Wall-Hung-Toilets": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Hydro equipment/Wall-Hung-Toilets.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cb1c37ca7bba7ded430607ee0ab83c824934e6eb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Hydro equipment/Wall-Hung-Toilets.FCStd"
+  },
+  "WallHungBidet": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Hydro equipment/WallHungBidet.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\566fbfd24bd8924310fee21901d83dfb9ec19293.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Hydro equipment/WallHungBidet.FCStd"
+  },
+  "WallHungToilet": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Hydro equipment/WallHungToilet.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\43e53138565c37693b67a775ae9035e871dc79ef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Hydro equipment/WallHungToilet.FCStd"
+  },
+  "Kitchen_cabinet_base": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Kitchen/Kitchen_cabinet_base.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e2692afbb198f72b35704ae5546e0d841906ec7d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Kitchen/Kitchen_cabinet_base.FCStd"
+  },
+  "Kitchen_cabinet_sink": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Kitchen/Kitchen_cabinet_sink.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\78dac02782eef0ae4f231c0845b41ad0f279a983.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Kitchen/Kitchen_cabinet_sink.FCStd"
+  },
+  "Kitchen_cabinet_superior": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Kitchen/Kitchen_cabinet_superior.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4f50656b4a39ee6c6939136141fa38e6b3430ea2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Kitchen/Kitchen_cabinet_superior.FCStd"
+  },
+  "Kitchen_cabinet_vertical": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Kitchen/Kitchen_cabinet_vertical.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e282e38fc3999e8376cd9527e6a5f7b825ee8e84.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Kitchen/Kitchen_cabinet_vertical.FCStd"
+  },
+  "FCBL_light_pendant_TM": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Lighting/FCBL_light_pendant_TM.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5b53192d5567a43b34b88b5084c3be4a75d1efe3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Lighting/FCBL_light_pendant_TM.FCStd",
+    "needs_download": true
+  },
+  "FCBL_chair": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Living room/FCBL_chair.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8355e0bc56882720258b24df220d2ac977e19754.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Living room/FCBL_chair.FCStd",
+    "needs_download": true
+  },
+  "FCBL_chair_upholstered": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Living room/FCBL_chair_upholstered.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\99d9789c161917ae7013919420ccc90272424179.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Living room/FCBL_chair_upholstered.FCStd"
+  },
+  "Rectangular_center_table": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Living room/Rectangular_center_table.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0b3d01ee116616c97faeceba9ca37def719cd672.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Living room/Rectangular_center_table.FCStd"
+  },
+  "Sofa_Armchair": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Living room/Sofa_Armchair.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\97a2a1a11a4fb85e0c45c216104c807250b33d40.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Living room/Sofa_Armchair.FCStd"
+  },
+  "FCBL_street_lamp_post": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Miscellaneous/FCBL_street_lamp_post.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\57d89c485b6613afe79ec9d9ff4b2a258964bcd5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Miscellaneous/FCBL_street_lamp_post.FCStd"
+  },
+  "steel-sheets-2000mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Roof/steel-sheets-2000mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c7faa183bae520a896ed93cfd5007df6a570bfb0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Roof/steel-sheets-2000mm.fcstd"
+  },
+  "SolarTubes": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Solar/SolarTubes.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cf26dab9f88f688e9399cc86268209359f0d9ed4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Solar/SolarTubes.FCStd",
+    "needs_download": true
+  },
+  "Window_casement_parametric": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Windows/Casement/Window_casement_parametric.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c80cca8bc9af531342fbc802de59c385156839d7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Windows/Casement/Window_casement_parametric.FCStd"
+  },
+  "Editable_structural_glazing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Architectural Parts/Windows/Glass-skin/Editable_structural_glazing.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8a3c33850b555a01173d00e916ce5da7e47b3a4e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Architectural Parts/Windows/Glass-skin/Editable_structural_glazing.FCStd"
+  },
+  "BIMExample": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "BIMExample",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\LOCAL_BIMExample.FCStd",
+    "origin": "local_example"
+  },
+  "2-5inch-Disk-Drive-7mm-SATA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Storage/HDD/2-5inch-Disk-Drive-7mm-SATA.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\94029d53272f8480809745c5a08665595708e040.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Storage/HDD/2-5inch-Disk-Drive-7mm-SATA.fcstd"
+  },
+  "3-5inch-Disk-Drive-SATA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Storage/HDD/3-5inch-Disk-Drive-SATA.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fcd942af9c5af81e55e4ca0441fe70a2ac4b0508.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Storage/HDD/3-5inch-Disk-Drive-SATA.fcstd"
+  },
+  "Generic_MICRO_SD_CARD": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Storage/SD/Generic_MICRO_SD_CARD.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e0271210e36480bbf776e9640efc4f384170bf34.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Storage/SD/Generic_MICRO_SD_CARD.fcstd"
+  },
+  "Generic_SD_card": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Storage/SD/Generic_SD_card.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d2558f0edea9d7bce54cfad0cdec810ab4bc5b2f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Storage/SD/Generic_SD_card.fcstd"
+  },
+  "SD_card": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Storage/SD/SD_card.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ddbffbdfbd9c364f4f014f0d6a7f6dc132f47352.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Storage/SD/SD_card.FCStd"
+  },
+  "USB & SD Holder": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Storage/USB&SD Holder/USB & SD Holder.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e9b033a24451c0d9eb30e2ef9094e374f12da1dc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Storage/USB&SD Holder/USB & SD Holder.FCStd"
+  },
+  "soporte webcam": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Computing/Webcam/Webcam support/soporte webcam.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d48b57ec4f8dc39f536fc25b5340b1c48876bf31.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Computing/Webcam/Webcam support/soporte webcam.FCStd"
+  },
+  "battery-holder-4-AAA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Batteries/battery-holder-4-AAA.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8fc7397a8b8c2b1071e008463db9c8261f78347f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Batteries/battery-holder-4-AAA.fcstd"
+  },
+  "battery-holder-6F22": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Batteries/battery-holder-6F22.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\255931305bbb5e3764a47e312a33a1784a190fe5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Batteries/battery-holder-6F22.fcstd",
+    "needs_download": true
+  },
+  "battery-holder-8-AAA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Batteries/battery-holder-8-AAA.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\584531c4b5edac239a5c5a39128fd475a2ba1b6d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Batteries/battery-holder-8-AAA.fcstd"
+  },
+  "EmergencyButton_LAY37": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Electrical Switches/EmergencyButton_LAY37.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0c64ce3a4eeb561f82c77199a093b9ac57f90d0b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Electrical Switches/EmergencyButton_LAY37.fcstd",
+    "needs_download": true
+  },
+  "Metal_Box_Aliexpress_170x130x80": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Enclosures/Metal_Box_Aliexpress_170x130x80.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\143f5e1a9b9ec54ff7433e48da37f9de6dae2707.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Enclosures/Metal_Box_Aliexpress_170x130x80.fcstd"
+  },
+  "RND_455_00135": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Enclosures/RND_455_00135.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fab73c6b342edc5efa909d5a8ba4de5d7c8bb24a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Enclosures/RND_455_00135.fcstd"
+  },
+  "RND_455_00194": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Enclosures/RND_455_00194.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7d2716551a4d0566911487ad84f8550011c6bb69.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Enclosures/RND_455_00194.fcstd"
+  },
+  "endstop-v1-2-makerbot": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Endstop/endstop-v1-2-makerbot.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ebc2eac38c3c7f86d2c92608fd314e0ed34d0df1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Endstop/endstop-v1-2-makerbot.fcstd"
+  },
+  "endstop": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Endstop/endstop.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e68f556146edfda8bbd4ee22a826898c8687abb7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Endstop/endstop.fcstd",
+    "needs_download": true
+  },
+  "endstopsmall": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Endstop/endstopsmall.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8cbfb1c72ecc1a61f54d4598796a239007129185.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Endstop/endstopsmall.fcstd",
+    "needs_download": true
+  },
+  "microswitch-ESS05-EGE": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Endstop/microswitch-ESS05-EGE.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5f19ceb26152e01ba776a1dc86f142d589fa1016.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Endstop/microswitch-ESS05-EGE.fcstd"
+  },
+  "CatNozzle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Hotend/CatNozzle.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1cc1ac50c417e187031e1e7dc139c7495c38b318.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Hotend/CatNozzle.fcstd",
+    "needs_download": true
+  },
+  "Hotend-3d-printer": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Hotend/Hotend-3d-printer.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\43d8e50326daa5ec3c921d3083165d972e01f9ef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Hotend/Hotend-3d-printer.fcstd"
+  },
+  "Lerge_V5_heatblock": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Hotend/Lerge_V5_heatblock.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f6be30883a0cf006638cc5365f4d04190051017e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Hotend/Lerge_V5_heatblock.FCStd"
+  },
+  "MK8": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Hotend/MK8.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1bfeea62f665c629fa9b1e6dc61e7f4eab11e6a6.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Hotend/MK8.FCStd"
+  },
+  "j-head": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Hotend/j-head.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\afc21e28fce83f4e6a5d05b344839c46d0fe56cf.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Hotend/j-head.fcstd",
+    "needs_download": true
+  },
+  "motor-dfrobot-GB37Y3530-45.8EN": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Motors/motor-dfrobot-GB37Y3530-45.8EN.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\dd89b473b7d7f93afc79e44e7735185209e4f49c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Motors/motor-dfrobot-GB37Y3530-45.8EN.FCStd",
+    "needs_download": true
+  },
+  "IRM-60 ST power supply": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Power Supplies/IRM-60 ST series power supply/IRM-60 ST power supply.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c356bf475ab1f5b93546d8d8427573423a8f2c0f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Power Supplies/IRM-60 ST series power supply/IRM-60 ST power supply.FCStd"
+  },
+  "servo_rod_100mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Accesories/servo_rod_100mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0485e33d38767c234b297836ffd194a8b85e01f5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Accesories/servo_rod_100mm.fcstd"
+  },
+  "Emax-es08A": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Emax-ES08A/Emax-es08A.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bba8e38c0a624523cd4bdfcf0dada46d73511727.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Emax-ES08A/Emax-es08A.fcstd",
+    "needs_download": true
+  },
+  "servo-screw-1.7x6.2mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Emax-ES08A/servo-screw-1.7x6.2mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a91cd5ba34f85deebfaa947e42162c074374feb3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Emax-ES08A/servo-screw-1.7x6.2mm.fcstd"
+  },
+  "Futaba3003-bottom-bolt": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Futaba3003/Futaba3003-bottom-bolt.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cf6550439fc1d2df85d5dd905b44252183b91b7a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Futaba3003/Futaba3003-bottom-bolt.fcstd",
+    "needs_download": true
+  },
+  "Futaba3003-horn-bolt-short-version": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Futaba3003/Futaba3003-horn-bolt-short-version.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\509b36defe5b6dba972baa5e35c2376bd3455999.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Futaba3003/Futaba3003-horn-bolt-short-version.fcstd",
+    "needs_download": true
+  },
+  "Futaba3003-rounded-horn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Futaba3003/Futaba3003-rounded-horn.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\dbcfd441d160c790c0a9cf6409dc5579e48b12a9.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Futaba3003/Futaba3003-rounded-horn.fcstd",
+    "needs_download": true
+  },
+  "Futaba3003-shaft-bolt": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Futaba3003/Futaba3003-shaft-bolt.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9752716e9c43c0219c588c6cbda25e4c2920bc3e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Futaba3003/Futaba3003-shaft-bolt.fcstd"
+  },
+  "Futaba3003": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/Futaba3003/Futaba3003.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7e8bd85797e4d97992825a038de59e040162724e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/Futaba3003/Futaba3003.fcstd",
+    "needs_download": true
+  },
+  "Servo sg90": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SG-90/Servo sg90.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\dafecc9ead5dc175a9b7c66604279c59dd8a70cf.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SG-90/Servo sg90.fcstd",
+    "needs_download": true
+  },
+  "SM-S4303R-2-arms-big-horn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-2-arms-big-horn.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e7c55d3afa19ad1f8e28b3fdde0da0651f521347.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-2-arms-big-horn.fcstd"
+  },
+  "SM-S4303R-2-arms-small-horn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-2-arms-small-horn.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\adbace168f7bccd4f04cfa8da1eef11b0ec0e47e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-2-arms-small-horn.fcstd"
+  },
+  "SM-S4303R-bottom-screws": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-bottom-screws.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f212b002e5b8453a32e9846b0f8da4c24b009ad4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-bottom-screws.fcstd"
+  },
+  "SM-S4303R-horn-screw": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-horn-screw.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\47000b9eddd3884e75663477773eb492f83cfc3d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-horn-screw.fcstd",
+    "needs_download": true
+  },
+  "SM-S4303R-shaft-screw": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-shaft-screw.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fe659f5429c648dea272f4fae6c009b1e2e309b0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R-shaft-screw.fcstd"
+  },
+  "SM-S4303R": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\79c90da98e992b62650aeaba492c082f5640f1c2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Servos/SpringRC-SM-S4303R/SM-S4303R.fcstd",
+    "needs_download": true
+  },
+  "Winch-Model1-Cable-Guide": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Model1-Cable-Guide.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\74c20ffad11013137a3711d41e47d3e465540ff5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Model1-Cable-Guide.fcstd"
+  },
+  "Winch-Model1-Horizontal-roll": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Model1-Horizontal-roll.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\898efea48e7229ea4424d86cb91e260c12086627.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Model1-Horizontal-roll.fcstd"
+  },
+  "Winch-Model1-Mounting-Plate": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Model1-Mounting-Plate.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\804b3e68c1b6e1e87ba3d0a2b5a733c426074923.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Model1-Mounting-Plate.fcstd"
+  },
+  "Winch-Roll-Metal-Cable": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Roll-Metal-Cable.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9e16d3947570a945d8e6898e507a227617d6524e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/Winch/Winch-Model1-Parts/Winch-Roll-Metal-Cable.FCStd"
+  },
+  "Fan_Parametric": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/fans/Fan_Parametric.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\33eb6124bf6ce419f038bbb441caef1f8011af76.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/fans/Fan_Parametric.fcstd"
+  },
+  "blower-50x50mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/fans/blower-50x50mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5fa07ca9b601c326e4a9d98b38040a2ea623fbca.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/fans/blower-50x50mm.fcstd"
+  },
+  "fan-50x50mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electrical Parts/fans/fan-50x50mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c03900cf0fafe9f9bc1d67afa3094dbafcbcd04c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electrical Parts/fans/fan-50x50mm.fcstd"
+  },
+  "DA-40-XXX-TCA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electro-pneumatic/Cylinders/Guss&Roch/DA-40-XXX-TCA.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\969d1f1f0e578b9b876b51173e50e97ac4b8637c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electro-pneumatic/Cylinders/Guss&Roch/DA-40-XXX-TCA.FCStd"
+  },
+  "DA-63-XXX-TCA": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electro-pneumatic/Cylinders/Guss&Roch/DA-63-XXX-TCA.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7966880d9010c718b4aaeb5a397fd9a42f90014d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electro-pneumatic/Cylinders/Guss&Roch/DA-63-XXX-TCA.FCStd"
+  },
+  "DA-XX-XXX-TCA show": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electro-pneumatic/Cylinders/Guss&Roch/DA-XX-XXX-TCA show.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5d27a5593346bde0dababab5aa3664de85a03c04.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electro-pneumatic/Cylinders/Guss&Roch/DA-XX-XXX-TCA show.FCStd"
+  },
+  "Foot": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electro-pneumatic/Fixings/Guss&Roch/Foot.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\94d3d2b6dfc9f8a69b0945ec9af7e28ba5cc3a5c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electro-pneumatic/Fixings/Guss&Roch/Foot.FCStd"
+  },
+  "Antenna-GNSS-STA-901A": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Antennas/Antenna-GNSS-STA-901A.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a23e5113b73230c6b6ee75cb80be62618a2d1131.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Antennas/Antenna-GNSS-STA-901A.FCStd"
+  },
+  "Baterry 9 volts": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Batteries/Baterry 9 volts.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b2f172991808db86af274ef7fbfa752aaff23361.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Batteries/Baterry 9 volts.FCStd"
+  },
+  "Parametric_LiPo": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Batteries/Parametric_LiPo.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3baec8614c8416e037395c064db009fc745c0e7d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Batteries/Parametric_LiPo.FCStd"
+  },
+  "arduinounopcb": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Arduino/Arduino UNO/arduinounopcb.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\815a2ecd89e1d6b3c73429f2c073af8c3942b686.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Arduino/Arduino UNO/arduinounopcb.FCStd"
+  },
+  "Nano-Rev3_0": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Arduino/Nano-Rev3_0.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3f67f65567551f7c16b88be0e60eb6d79451a9b5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Arduino/Nano-Rev3_0.fcstd"
+  },
+  "arduino-mega": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Arduino/arduino-mega.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c9eabef5bc3b99253702c5bfc5bc4e39a5cd5b32.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Arduino/arduino-mega.fcstd"
+  },
+  "freaduino-uno": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Arduino/freaduino-uno.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9f3f7362eaa5ae645a99c1d1a18b90a86aac6fb5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Arduino/freaduino-uno.fcstd",
+    "needs_download": true
+  },
+  "pololu-A500": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Reprap/pololu-A500.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\30b7175f37815c90259b1e7cacd75738ea67dde4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Reprap/pololu-A500.fcstd"
+  },
+  "ramps-1.4": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Reprap/ramps-1.4.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\23b3b7106149c64e16a50ea0093bc2dc28abafff.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Reprap/ramps-1.4.fcstd",
+    "needs_download": true
+  },
+  "bus_pirate": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Shields/bus_pirate.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7ac072c28bcbcd61d221334c7faf1fc1c555e082.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Shields/bus_pirate.fcstd"
+  },
+  "cubieboard2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Shields/cubieboard2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4bd6e4f06a9789f5888fdd0011dd0dfc7dfdd6f2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Shields/cubieboard2.fcstd",
+    "needs_download": true
+  },
+  "nano_expansion_shield": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Shields/nano_expansion_shield.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\00dd84fd43afb2f1b247b84e4bfb03554618ce8d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Shields/nano_expansion_shield.fcstd",
+    "needs_download": true
+  },
+  "Nordic NRF24L01_plus": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Shields/radio/Nordic NRF24L01_plus.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fe227421cdcc305be4462df56a71f448c99013fc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Shields/radio/Nordic NRF24L01_plus.fcstd",
+    "needs_download": true
+  },
+  "smart-lcd-ramps": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Boards/Shields/smart-lcd-ramps.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a83436b20492a13039579a266149a35d8254fa34.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Boards/Shields/smart-lcd-ramps.fcstd",
+    "needs_download": true
+  },
+  "SW_SPST_FSMSM": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/SMD/SW_SPST_FSMSM.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bd8bed297ec24a47bd562db015011eedc8d951d5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/SMD/SW_SPST_FSMSM.fcstd",
+    "needs_download": true
+  },
+  "sw_smd_6.0x3.8": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/SMD/sw_smd_6.0x3.8.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\db08ad3cd6c3ca0f5729aad5f49660a204964e5b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/SMD/sw_smd_6.0x3.8.fcstd",
+    "needs_download": true
+  },
+  "Electronic_Button": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/THT/Electronic_Button.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\be6c3fb0a9a08bc55e7d364db667a08640cddaa7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/THT/Electronic_Button.FCStd",
+    "needs_download": true
+  },
+  "PushButton-OnOff-Judco_40-4520-00": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/THT/PushButton-OnOff-Judco_40-4520-00.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\059515d1160b45659f49f1341aa0f08d92e76457.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/THT/PushButton-OnOff-Judco_40-4520-00.FCStd"
+  },
+  "cherry-mx-basic": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/THT/cherry-mx-basic.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\82bc65cca8e353b5aabcdc5dbbf79e2829cd1215.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/THT/cherry-mx-basic.FCStd"
+  },
+  "pushbutton-mini": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/THT/pushbutton-mini.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\000022ff56c33569a16c786c3078ed99da438aae.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/THT/pushbutton-mini.fcstd"
+  },
+  "pushbutton-right-angle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buttons/THT/pushbutton-right-angle.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bab220fe4a97cbc95eaf28d564d071d90f8b3770.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buttons/THT/pushbutton-right-angle.fcstd",
+    "needs_download": true
+  },
+  "Buzzer": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Buzzers/Buzzer.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\776a41b0147183dd6b7a0dd1b435a9d51dd38525.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Buzzers/Buzzer.FCStd",
+    "needs_download": true
+  },
+  "Wide-170-Angle-Raspi-Camera": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Cameras/Wide-170-Angle-Raspi-Camera.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6d42b75183ca74586aa1563c01f2fd84d4a574bf.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Cameras/Wide-170-Angle-Raspi-Camera.fcstd",
+    "needs_download": true
+  },
+  "603 cap on pad": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Capacitors/603 cap on pad/603 cap on pad.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\55f77a9f33c5dad2c6089e646da608bcb87440fe.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Capacitors/603 cap on pad/603 cap on pad.FCStd"
+  },
+  "C_0402": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Capacitors/SMD/C_0402.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b2e150674d05402634954c14119fc43b7ea00d61.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Capacitors/SMD/C_0402.fcstd",
+    "needs_download": true
+  },
+  "capsmd4x3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Capacitors/SMD/capsmd4x3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b89bab2b8bfbe26b8056b4f4c25ca0607e952525.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Capacitors/SMD/capsmd4x3.fcstd"
+  },
+  "capsmd6x7": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Capacitors/SMD/capsmd6x7.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\74946eaa4e7a973cbff636259aec5c2a3fba933d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Capacitors/SMD/capsmd6x7.fcstd"
+  },
+  "3-5mm-audio-jack": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/Audio-connectors/3-5mm-audio-jack.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\eb6c8e0f52aa2c77f4cde1c8d000636f3581b470.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/Audio-connectors/3-5mm-audio-jack.fcstd"
+  },
+  "rj45-ethernet-PCB-with-leds": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/Ethernet-connectors/rj45-ethernet-PCB-with-leds.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4a30c49d78e76314dbc51b95e262008e8259b744.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/Ethernet-connectors/rj45-ethernet-PCB-with-leds.fcstd",
+    "needs_download": true
+  },
+  "hdmi-connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/HDMI-connectors/hdmi-connector.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9665b2ce2aa5d3460176d4f91bcabe62c839f2e0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/HDMI-connectors/hdmi-connector.fcstd",
+    "needs_download": true
+  },
+  "sata-data": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/SATA-connectors/sata-data.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4feac260f97526626cc42590d182277e82cc5e43.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/SATA-connectors/sata-data.fcstd"
+  },
+  "rj11": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/Telephone connectors/rj11.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fb8128228d8a8e069ec319fdf6ca921bc16a313f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/Telephone connectors/rj11.fcstd",
+    "needs_download": true
+  },
+  "terminal block 2 pin": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/Terminal block/terminal block 2 pin.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\28897f651948d6db710c88f0e54f022c4cb14f90.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/Terminal block/terminal block 2 pin.FCStd"
+  },
+  "USB-2_0-type-A-Dual-Stacked-jack-PCB": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/USB-connectors/USB-2_0-type-A-Dual-Stacked-jack-PCB.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a08138372b65587bd2f6d6381f718c88fcd24947.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/USB-connectors/USB-2_0-type-A-Dual-Stacked-jack-PCB.fcstd",
+    "needs_download": true
+  },
+  "USB-2_0-type-B-jack-PCB": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/USB-connectors/USB-2_0-type-B-jack-PCB.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a355f46b5ccadcb8c36495a923c9b2272c9fdf28.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/USB-connectors/USB-2_0-type-B-jack-PCB.fcstd"
+  },
+  "mini-usb-b-female-smd": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/USB-connectors/mini-usb-b-female-smd.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3a997c4a2a2a8c1ba500cfd22b2d6f41ef644a0f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/USB-connectors/mini-usb-b-female-smd.fcstd"
+  },
+  "USB-micro-B": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/USB-connectors/smd/USB-micro-B.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0d49c83614200546b10c8e10dd8a422fa8fd115c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/USB-connectors/smd/USB-micro-B.fcstd"
+  },
+  "dupont-2_54mm-female-connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/dupont-connectors/dupont-2_54mm-female-connector.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fe9da5fcd8a4a959f0aa324663fb21715acb2a22.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/dupont-connectors/dupont-2_54mm-female-connector.fcstd",
+    "needs_download": true
+  },
+  "3pin-buckled-female-2.54mm-connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/female/3pin-buckled-female-2.54mm-connector.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\758792f7ebb70c281b20c6d349328570a2f74a8a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/female/3pin-buckled-female-2.54mm-connector.fcstd",
+    "needs_download": true
+  },
+  "3pin-female-2.54mm-connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/female/3pin-female-2.54mm-connector.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a6488b18be578d00cdc08ad3822edcdb93997df8.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/female/3pin-female-2.54mm-connector.fcstd",
+    "needs_download": true
+  },
+  "housing-2-54mm-2p": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/power-connectors/housing-2-54mm-2p.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b7f0e650a29b2e53abb2837f810d5d831d66dd2d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/power-connectors/housing-2-54mm-2p.fcstd"
+  },
+  "jack_DC_2.1mm_PCB": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/power-connectors/jack_DC_2.1mm_PCB.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\842181a10b91cbedccf4896aa717784c20ac468c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/power-connectors/jack_DC_2.1mm_PCB.fcstd"
+  },
+  "pcb-terminal-block-female-1x2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cae384caa063462e9c5cc85a29211777ed05cb73.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x2.fcstd"
+  },
+  "pcb-terminal-block-female-1x6": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x6.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d8268c2ca606334c05a8636bf05b6974cd363c59.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/power-connectors/pcb-terminal-block-female-1x6.fcstd"
+  },
+  "terminal-block-male-straight-4-ways": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Connectors/power-connectors/terminal-block-male-straight-4-ways.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\244be620391b82e12ef34c25e170ed7e756adf0a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Connectors/power-connectors/terminal-block-male-straight-4-ways.fcstd"
+  },
+  "xtal-smd-10x4x3mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Crystals/xtal-smd-10x4x3mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\479fe53ea2770697abd10d8321483fd18dae09cc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Crystals/xtal-smd-10x4x3mm.fcstd"
+  },
+  "xtal-through-hole": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Crystals/xtal-through-hole.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8e411d702ad4c269631d6beeed7b2fc9980bc71c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Crystals/xtal-through-hole.fcstd",
+    "needs_download": true
+  },
+  "DO-214AC": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Diodes/SMD/DO-214AC.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\464dfc916fd162ef93bc0dabb09b5f44738546f7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Diodes/SMD/DO-214AC.fcstd"
+  },
+  "SOD-323": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Diodes/SMD/SOD-323.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cafad4ecda648e7252b392f75b7941622def36c3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Diodes/SMD/SOD-323.fcstd"
+  },
+  "Display 7 segmentos": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Displays/Display 7 segmentos/Archivos/Display 7 segmentos.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c7444eba1ffdc578f24a15ff198c84238999b669.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Displays/Display 7 segmentos/Archivos/Display 7 segmentos.FCStd",
+    "needs_download": true
+  },
+  "lcd-4x20-backlight": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Displays/LCD/lcd-4x20-backlight.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\872a20011ebca38153e49faa78786e1897b9c419.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Displays/LCD/lcd-4x20-backlight.fcstd"
+  },
+  "2-4_tft_spi_240x320": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Displays/TFT/2-4_tft_spi_240x320.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3b762927cab4611995e66a5bf28bb6990cee6116.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Displays/TFT/2-4_tft_spi_240x320.fcstd"
+  },
+  "3.5_RPi_tft_display_spi_480x320": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Displays/TFT/3.5_RPi_tft_display_spi_480x320.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\adea31d98989b2b2a9d69c204ecc76d4040024f1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Displays/TFT/3.5_RPi_tft_display_spi_480x320.fcstd"
+  },
+  "Fan CoolMaster 70mmx70mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Fans/Fan CoolMaster 70mmx70mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ac08282df35fc22ba84b36e3c1b7eb12803b588f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Fans/Fan CoolMaster 70mmx70mm.FCStd"
+  },
+  "Support Fan CoolMaster 70mmx70mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Fans/Support Fan CoolMaster 70mmx70mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f877dab4506d5f64a0ae5caf87529f59ac6e2e5c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Fans/Support Fan CoolMaster 70mmx70mm.FCStd"
+  },
+  "Fiducial-1": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Fiducials/Fiducial-1.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\63dc604779ad277cd472d9792ffcfec8c5c66a04.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Fiducials/Fiducial-1.fcstd"
+  },
+  "f1812-505k": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Fuses/SMD/f1812-505k.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ec5984880c49100bed2b97207c9bb2cf435e5f9e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Fuses/SMD/f1812-505k.fcstd",
+    "needs_download": true
+  },
+  "fuse-MF-R1100": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Fuses/THT/fuse-MF-R1100.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c2b46cae550ee530ae034fcfb21d72eb291854d0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Fuses/THT/fuse-MF-R1100.fcstd"
+  },
+  "1x6-female-pin-header": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/female/1x6-female-pin-header.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e532010b1da13919dfc8755743850e9e68843f47.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/female/1x6-female-pin-header.fcstd"
+  },
+  "2x5-pin-box-header-male-right-angle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/male/box/2x5-pin-box-header-male-right-angle.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e2f3aefb2302426b19b6f8ffb76ee553fd7672d2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/male/box/2x5-pin-box-header-male-right-angle.fcstd"
+  },
+  "1x2-male-pin-header-right-angle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/1x2-male-pin-header-right-angle.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2f44bcd6889e919acbc90b698bb4e2ac0ceb2021.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/1x2-male-pin-header-right-angle.fcstd"
+  },
+  "1x3-male-pin-header-right-angle-type-II": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/1x3-male-pin-header-right-angle-type-II.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6c2aa4b2825528a09ca29d2bf229136ae0426573.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/1x3-male-pin-header-right-angle-type-II.fcstd"
+  },
+  "parametric_male-pin-right-angle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/parametric_male-pin-right-angle.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\59b98dd211bd270bf13a15d3defa4b0e893e18ad.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/male/right-angle/parametric_male-pin-right-angle.FCStd"
+  },
+  "1x10-male-pin-header": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/male/straight/1x10-male-pin-header.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\36bb71c6fc5fbaae619d3d407f78669a5a0bceac.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/1x10-male-pin-header.fcstd"
+  },
+  "2x1-male-pin-header": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x1-male-pin-header.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cb8407845b22e3387a9c9cbdbc9e9cdc606f3416.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2.54mm-pitch/male/straight/2x1-male-pin-header.fcstd"
+  },
+  "2x1-male-pin-header-2mm-pitch": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Headers/2mm-pitch/2x1-male-pin-header-2mm-pitch.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\768587ca66c35a2c35f0e217221ef4c523e1b39c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Headers/2mm-pitch/2x1-male-pin-header-2mm-pitch.fcstd"
+  },
+  "heat-sink-8x6x5mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Heatsinks/heat-sink-8x6x5mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c363404726d2364a93c87b88c59f8ed5e446945a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Heatsinks/heat-sink-8x6x5mm.fcstd"
+  },
+  "14SOIC-N": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/14SOIC-N.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8ddad2eb5e66b718597819f66ba8806631e1d12e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/14SOIC-N.fcstd"
+  },
+  "DFN-2523-6": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/DFN-2523-6.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5f0ce1aef59954a73b3a35e4ef78d33588f40b3c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/DFN-2523-6.fcstd"
+  },
+  "DFN-3030-8": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/DFN-3030-8.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\90b1febdd9faad794dfac004826acd32b9bf9244.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/DFN-3030-8.fcstd"
+  },
+  "FTDI-QFN-64": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/FTDI-QFN-64.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bede1d59a29c87ec81ef271f15c2480c90acc928.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/FTDI-QFN-64.fcstd",
+    "needs_download": true
+  },
+  "MSOP-8": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/MSOP-8.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\242a76ae226714de712c99c55bf8ddc69805f3f6.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/MSOP-8.fcstd",
+    "needs_download": true
+  },
+  "PQFP-32": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/PQFP-32.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6a6ac9d7c0565afd25a1aea75e494eda169d7885.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/PQFP-32.fcstd"
+  },
+  "PVQFN16": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/PVQFN16.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1f0b47fd5f9827a2cb8f327f40cbe171fd39d526.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/PVQFN16.fcstd",
+    "needs_download": true
+  },
+  "QFN16": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/QFN16.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2e55a6e4017e0716ab0b2b05dd49d01d79907a1d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/QFN16.fcstd"
+  },
+  "QFN20-5x4": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/QFN20-5x4.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0ce61a13e6317aa5db2c69eb72b6d547299187cc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/QFN20-5x4.fcstd",
+    "needs_download": true
+  },
+  "SOT-563": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/SOT-563.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7146e9311e32369a3baa172b1b23e2a12d1d3426.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/SOT-563.fcstd"
+  },
+  "TQFP-144-IPC-MD": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/TQFP-144-IPC-MD.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a3a54e7146c0c542b0b76fcc6ac25eb04e98140a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/TQFP-144-IPC-MD.fcstd"
+  },
+  "WSON-6": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/WSON-6.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\58d33678bc2de753e466e061ded685caf4d1df73.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/WSON-6.fcstd"
+  },
+  "xtal-2016": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/xtal-2016.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\925833c4aab01e247f24b25cc5aa0be1b0774634.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/xtal-2016.fcstd",
+    "needs_download": true
+  },
+  "xtal-3_2x2_5": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/IC/SMD/xtal-3_2x2_5.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\03e805bb827a08785697cd173aca825f20d4f26a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/IC/SMD/xtal-3_2x2_5.fcstd",
+    "needs_download": true
+  },
+  "Inductive-Proximity-Sensor": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Inductors/Inductive_sensor/Inductive-Proximity-Sensor.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3bb5ff133f01c20cd32738d9fc95c8709224b5c4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Inductors/Inductive_sensor/Inductive-Proximity-Sensor.fcstd",
+    "needs_download": true
+  },
+  "L_4040": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Inductors/SMD/L_4040.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\54a31d1d3d63fc55884777786f8c868b985f8b85.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Inductors/SMD/L_4040.fcstd"
+  },
+  "LED_0603": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/LED_0603.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3993ca155592179f857838c923ec4eeceb9ad3a1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/LED_0603.fcstd",
+    "needs_download": true
+  },
+  "Led chip": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/Led chip arduino/Led chip.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\663440207bea3a1d0ab2ce704f7e81501c6544b3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/Led chip arduino/Led chip.FCStd"
+  },
+  "Led module Support": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/Led module Support/Led module Support.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e162f6bc69f14c5150cbadb9e4c50f4254f1f580.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/Led module Support/Led module Support.FCStd"
+  },
+  "RGB-led-5mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/RGB-led-5mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7863485451c6a23b36dfc848717be41f1570a0f1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/RGB-led-5mm.fcstd",
+    "needs_download": true
+  },
+  "T1_34": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/T1_34.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\78582ddea8e4e09fc65e114d8acd22ecff1f3c49.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/T1_34.FCStd",
+    "needs_download": true
+  },
+  "bargraph": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/bargraph.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\363884e0ff5096c548a0a0f6e87369516ad0f207.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/bargraph.fcstd",
+    "needs_download": true
+  },
+  "led-3mm-long": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/led-3mm-long.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4daad9501d8f51419b40ff260b88ba93002eef69.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/led-3mm-long.fcstd"
+  },
+  "led-5mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/LEDs/led-5mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f17d108a23415933d92c39f9fd91619e94369c93.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/LEDs/led-5mm.fcstd",
+    "needs_download": true
+  },
+  "Microchip ATMEL328P": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Microcontroller/ATMEL/ATMEGA328P_PU/Microchip ATMEL328P.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e676db56f6872062a490723d146c6925aaa38e0f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Microcontroller/ATMEL/ATMEGA328P_PU/Microchip ATMEL328P.FCStd"
+  },
+  "FAULHABER_2342L-012CPR": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/FAULHABER 2342L-012CPR/FAULHABER_2342L-012CPR.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1833f02fdd9af5be219999f5b329831f1af50e4d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/FAULHABER 2342L-012CPR/FAULHABER_2342L-012CPR.FCStd"
+  },
+  "DC_Gear_Motor_37mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Gear-Motor-37mm/DC_Gear_Motor_37mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3d5e9b6d80a200ce6748a1d1ea129be0e49f78ca.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Gear-Motor-37mm/DC_Gear_Motor_37mm.fcstd",
+    "needs_download": true
+  },
+  "DCMotorMabuchi14": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\388dd241443f4e46f43e31ad4193871f4a6813f7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14.fcstd",
+    "needs_download": true
+  },
+  "DCMotorMabuchi14EncoderFull": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14EncoderFull.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\03263d10d6a213d43a019534fbdcad5f592a933b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14EncoderFull.fcstd",
+    "needs_download": true
+  },
+  "DCMotorMabuchi14WormEncoder": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14WormEncoder.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\80273978a9023e07ae377415889cf923b023f2c8.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14WormEncoder.fcstd",
+    "needs_download": true
+  },
+  "DCMotorMabuchi14withWorm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14withWorm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8159335b8f3fd760fbcb4cc1200c76e202420978.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/DCMotorMabuchi14withWorm.fcstd",
+    "needs_download": true
+  },
+  "EncoderCircuit": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/EncoderCircuit.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e566116e9a8792c554528f12b0be4aee7b2ecdc4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/EncoderCircuit.fcstd"
+  },
+  "PlasticWorm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/PlasticWorm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9ecddb6e8230161be55da37bb335984543f5ed52.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Mabuchi-Encoder/PlasticWorm.fcstd",
+    "needs_download": true
+  },
+  "Motor-CC-12V-MITSUMI": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Motors/Motor-CC-12V-MITSUMI.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7f9260b3aff3dc16b956293af126ed736379316e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Motors/Motor-CC-12V-MITSUMI.fcstd",
+    "needs_download": true
+  },
+  "Motor-CC-6V-Servo-2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Motors/Motor-CC-6V-Servo-2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a61d63b192da684c360662bf315f060bf9c36d7c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Motors/Motor-CC-6V-Servo-2.fcstd"
+  },
+  "Motor-CC-6V": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Motors/Motor-CC-6V.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\23d638bad3846fea2ac005c825034007940ec326.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Motors/Motor-CC-6V.FCStd"
+  },
+  "Pololu-298_1-6V": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Pololu-Micro/Pololu-298_1-6V.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\450d366c495959ae2f4bb122943f466e233face9.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Pololu-Micro/Pololu-298_1-6V.fcstd"
+  },
+  "Yellow_gearmotor_L": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Yellow_gearmotor/L_shape/Yellow_gearmotor_L.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\218b5fb4f782897d9adcf573967c6d09685db42d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Yellow_gearmotor/L_shape/Yellow_gearmotor_L.FCStd"
+  },
+  "Yellow_wheel_65mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/DC motor/Yellow_wheel_65mm/Yellow_wheel_65mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a0f73985365f96962d8151cc203439e5a2e3dbb4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/DC motor/Yellow_wheel_65mm/Yellow_wheel_65mm.FCStd"
+  },
+  "28BYJ-48": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/28BYJ-48/28BYJ-48.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fd3602bbc00a76820cb5fcea3de2fe35e09ec447.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/28BYJ-48/28BYJ-48.fcstd",
+    "needs_download": true
+  },
+  "28BYJ-48_2_arms_horn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/28BYJ-48/28BYJ-48_2_arms_horn.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\91d9366ac9bdb1ea866aa1744dac6e02c8e65cd2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/28BYJ-48/28BYJ-48_2_arms_horn.fcstd",
+    "needs_download": true
+  },
+  "28BYJ-48_gear_horn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/28BYJ-48/28BYJ-48_gear_horn.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\016d79d185d8419c99a875748b0c9356d5149516.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/28BYJ-48/28BYJ-48_gear_horn.fcstd",
+    "needs_download": true
+  },
+  "EM-286": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/EM-286/EM-286.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\24f87f6e906e9e5953d2b409a529ae3a03b5d31c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/EM-286/EM-286.FCStd"
+  },
+  "NEMA_17_with_connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/NEMA/NEMA_17_with_connector.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5970695669121cc412e9e90d80a5a7ca38b6e816.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/NEMA/NEMA_17_with_connector.FCStd"
+  },
+  "Nema-17_Mount_Bracket": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\df8d2b90a3e5e82723e28a5246f1cf1d6c0157ef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/NEMA/Nema-17_Mount_Bracket/Nema-17_Mount_Bracket.fcstd",
+    "needs_download": true
+  },
+  "NEMA-17_Stepper_Motor_26mm_with_connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_26mm_with_connector.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\837fab173a7ee2ce05647c8f0f57e97a48af8fb4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_26mm_with_connector.fcstd",
+    "needs_download": true
+  },
+  "NEMA-17_Stepper_Motor_40mm_with_connector": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_40mm_with_connector.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8c1a72622a3e4906949bd3dfd985020ccc04f9b6.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_40mm_with_connector.fcstd",
+    "needs_download": true
+  },
+  "NEMA-17_Stepper_Motor_47mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_47mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ec8bccb0f5b00d19e453268e674842a61f9a0a2b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-17_Stepper_Motor_47mm.fcstd"
+  },
+  "NEMA-23_Stepper_Motor": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-23_Stepper_Motor.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\20771db07629c46a250b3db184a57832db17d5d5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Stepper/NEMA/Old/NEMA-23_Stepper_Motor.fcstd",
+    "needs_download": true
+  },
+  "Mini vacuum pump": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Motors/Vacuum Pump/Mini vacuum pump.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3a55873e2de482f60dd9f407f4dbc30af4046c28.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Motors/Vacuum Pump/Mini vacuum pump.FCStd"
+  },
+  "LMV358IDGKR": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Op Amps/LMV358/LMV358IDGKR.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\04ef5b5d7e8e381f1cb09fed58993dfba0423884.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Op Amps/LMV358/LMV358IDGKR.FCStd"
+  },
+  "SHARP-0A41SK": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Optical/SHARP/0A41SK/SHARP-0A41SK.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ad25bf1cea959e2eb5619d258b5d380575cca55a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Optical/SHARP/0A41SK/SHARP-0A41SK.fcstd"
+  },
+  "SHARP-2Y0A02": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Optical/SHARP/2Y0A02/SHARP-2Y0A02.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\32345f0b1c16a12a94ead2cc88d80184c642b197.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Optical/SHARP/2Y0A02/SHARP-2Y0A02.fcstd"
+  },
+  "Photoresistor": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Photoresistor/Photoresistor.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\975f45b1988725acf85d9aa726513cd1181e095b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Photoresistor/Photoresistor.FCStd"
+  },
+  "Core": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Potentiometer/Piher/PT-10LH01/Core.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3f7125c734a48fdba81d760f8ea0b4eeadbc41ef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Potentiometer/Piher/PT-10LH01/Core.FCStd",
+    "needs_download": true
+  },
+  "Rotor": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Potentiometer/Piher/PT-10LH01/Rotor.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\740e9cfa3f83c4f4c8cce61d9d164d378dbd25a9.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Potentiometer/Piher/PT-10LH01/Rotor.FCStd",
+    "needs_download": true
+  },
+  "Wiper": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Potentiometer/Piher/PT-10LV10/Wiper.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9ee21a7cf890325a11e72950c6e5959595af2327.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Potentiometer/Piher/PT-10LV10/Wiper.FCStd",
+    "needs_download": true
+  },
+  "Final": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Potentiometer/Piher/PT-10LV10/Final.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ea986462e81c613d53a8e31184e658dacd1695ed.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Potentiometer/Piher/PT-10LV10/Final.FCStd"
+  },
+  "Potentiometer": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Potentiometer/Potentiometer.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3c868f8876be04b465072add07e2c3ad429bf239.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Potentiometer/Potentiometer.FCStd",
+    "needs_download": true
+  },
+  "R_0402": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Resistors/R_0402.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0760a1f2a0a144bfea7c119ae87297ccbef1601f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Resistors/R_0402.fcstd",
+    "needs_download": true
+  },
+  "R_Array_4x0603": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Resistors/R_Array_4x0603.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9b990eb827b09c4c341e09904a8f94c5e988d6d5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Resistors/R_Array_4x0603.fcstd",
+    "needs_download": true
+  },
+  "Array chip resistor 103": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Resistors/Resistor Array/Array chip resistor 103.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\acb51506915a85ee885a74aa58021ae0d4703c0f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Resistors/Resistor Array/Array chip resistor 103.FCStd"
+  },
+  "rotary-resistor-M64W103KB40": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Rotary resistors/rotary-resistor-M64W103KB40.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6aafc6752368b1080bfa94e934cb8af4dede3e25.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Rotary resistors/rotary-resistor-M64W103KB40.fcstd"
+  },
+  "DIP 28": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Sockets/DIP/DIP 28.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6446ca2fbdc43c57851d3b3f1acff7b585bdd87c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Sockets/DIP/DIP 28.FCStd"
+  },
+  "RLEIL RL3-4T125 55": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Box/RLEIL RL3-4T125 55.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3642a3d9e5b215a8285c7614055261a05ef28c7a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Box/RLEIL RL3-4T125 55.fcstd"
+  },
+  "RoundRockerSwitch": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Box/RoundRockerSwitch.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d43e7e01d42448753a55652448b112b1ca598258.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Box/RoundRockerSwitch.FCStd",
+    "needs_download": true
+  },
+  "Microswitch_SPDT_Horizontal_L": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Limit switch/Microswitch_SPDT_Horizontal_L.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2eb37b2e0366dc56a815a0466cb700c5a424defb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Limit switch/Microswitch_SPDT_Horizontal_L.FCStd"
+  },
+  "Mini Rocker Switch red led": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Mini Rocker Switch red led.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5a6278c6ba02d46717cb95e7b582e7953bb70f17.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Mini Rocker Switch red led.FCStd"
+  },
+  "Mini Rocker Switch": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Mini Rocker Switch.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\842f05968c2584aa59459e896da034d4e03e14f1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Mini Rocker Switch.FCStd"
+  },
+  "interruptor conmuntador 1P2T PCB ": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Mini toggle switch 1P2T/interruptor conmuntador 1P2T PCB .FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e439b39a68c00bac258e817d3452cd92051257ed.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Mini toggle switch 1P2T/interruptor conmuntador 1P2T PCB .FCStd",
+    "needs_download": true
+  },
+  "Sliding_switch": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/Sliding_switch.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1994a6f0f1095583c6c25b36d8c92d0514b9809a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/Sliding_switch.fcstd",
+    "needs_download": true
+  },
+  "slide-sw-spdt-right-angle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Switch/THT/slide-sw-spdt-right-angle.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2b9c91e75e3aa4b62b642c3497bd536a88c31afb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Switch/THT/slide-sw-spdt-right-angle.fcstd"
+  },
+  "SOT23-3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Transistors/Mosfet/SMD/SOT23-3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ed267c993d427b114a7725d28741505bc54699db.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Transistors/Mosfet/SMD/SOT23-3.fcstd"
+  },
+  "TO-92-2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Transistors/TO-92-2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a8df55570b441956a6aca132ab3b324d9a9e89a1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Transistors/TO-92-2.fcstd",
+    "needs_download": true
+  },
+  "mosfet-P55NF06L": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Transistors/mosfet-P55NF06L.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\34336e581170dbed122d9994d1288cc7dfced4f8.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Transistors/mosfet-P55NF06L.fcstd"
+  },
+  "HC-SR04": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Ultrasonic Sensors/HC-SR04.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e819eca1dc97ba9d6b83f9244650006c7c6ff13b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Ultrasonic Sensors/HC-SR04.FCStd",
+    "needs_download": true
+  },
+  "MaxSonar-MB1010": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Electronics Parts/Ultrasonic Sensors/MaxSonar/MB1010/MaxSonar-MB1010.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4a9f109b1567a0ad07f35dba6e26f9b5f92f973d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Electronics Parts/Ultrasonic Sensors/MaxSonar/MB1010/MaxSonar-MB1010.fcstd"
+  },
+  "EngineBlock": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "EngineBlock",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\LOCAL_EngineBlock.FCStd",
+    "origin": "local_example"
+  },
+  "FEMExample": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "FEMExample",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\LOCAL_FEMExample.FCStd",
+    "origin": "local_example"
+  },
+  "Button_Proudly_made_by_a_Maker": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Button_Proudly_made_by_a_Maker.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7507f2a680a14c10804e8a0efbc67542f75c1cb1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Button_Proudly_made_by_a_Maker.fcstd"
+  },
+  "Block_and_3_pile_assembly": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Foundation/Block_and_3_pile_assembly.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\842efb95a1b02220eeecd8ea537c3c5216284e76.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Foundation/Block_and_3_pile_assembly.FCStd"
+  },
+  "Footing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Foundation/Footing.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2a4a5d6440d74677156b79ad75ca48382b244e00.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Foundation/Footing.FCStd"
+  },
+  "Googly_eyes": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Googly_eyes/Googly_eyes.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5ab390cbd50b2360833f1e4274f309e046c05bc7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Googly_eyes/Googly_eyes.FCStd"
+  },
+  "Inserto tapa lboxx": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Inserto tapa lboxx.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4a8b4508907f94d82c31b3b677f70c0d0f67b68a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Inserto tapa lboxx.FCStd"
+  },
+  "Inkscape": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/KeyChains/FreeCADpart/Inkscape.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4f5801a8a01dad9ce85925592da887fc6308e29d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/KeyChains/FreeCADpart/Inkscape.fcstd"
+  },
+  "Manjaro1": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/KeyChains/FreeCADpart/Manjaro1.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8bb9314c5f63adbe49a2e1c603fb920daac55cfb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/KeyChains/FreeCADpart/Manjaro1.fcstd"
+  },
+  "Manjaro2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/KeyChains/FreeCADpart/Manjaro2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d9c81ecdbc05147db9ff786417301ff85150130b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/KeyChains/FreeCADpart/Manjaro2.fcstd"
+  },
+  "Qupzilla": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/KeyChains/FreeCADpart/Qupzilla.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d37b6a17e1cabf5b90428dfafb0fd9d05091d545.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/KeyChains/FreeCADpart/Qupzilla.fcstd"
+  },
+  "Lego basic Doll": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/LEGO Doll/Lego basic Doll.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c5ce4e983e31799e329bfe72cf71abb8ace61a31.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/LEGO Doll/Lego basic Doll.FCStd"
+  },
+  "lac-can-400ml": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Lac Cans/lac-can-400ml.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d7bd9d115cfda09e9eb38dd4369bce708adc1a1f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Lac Cans/lac-can-400ml.fcstd",
+    "needs_download": true
+  },
+  "button": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Bourjault ballpoint/Complex model/button.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\00f17fa2242abe1c3807d32030d2981dd796a16e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Bourjault ballpoint/Complex model/button.FCStd"
+  },
+  "cap": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Bourjault ballpoint/Complex model/cap.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\87db276753cb34db3aac0faafb70d37ea5c3ec1a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Bourjault ballpoint/Complex model/cap.FCStd"
+  },
+  "tire": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Cement mixer truck/tire.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8e80da047aadc8a312ae6ba396e9593080905bac.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Cement mixer truck/tire.FCStd"
+  },
+  "Dir_A": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Sol Expert/1_87/Dir_A.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8c6b35e4828a7a31b3229d800bef7d12b84efaba.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Sol Expert/1_87/Dir_A.fcstd"
+  },
+  "Dir_E": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Sol Expert/1_87/Dir_E.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4c008d19114e6ebe1e01d5b15e0d40da615f13d7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Sol Expert/1_87/Dir_E.fcstd"
+  },
+  "Jante-Arriere": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Sol Expert/1_87/Jante-Arriere.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\afdb158c4b48df4d37a2cb034a66b44eea3838fb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Sol Expert/1_87/Jante-Arriere.fcstd"
+  },
+  "Jante-Avant": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/Scale Models/Sol Expert/1_87/Jante-Avant.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e5d4e4e2c9e2f64d45d55e7cf8e1b837b230cdef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/Scale Models/Sol Expert/1_87/Jante-Avant.fcstd"
+  },
+  "beer_bottle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/beer_bottle.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f7521f0e76ffdec0d3c90515d6f0de3957aca6e2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/beer_bottle.FCStd"
+  },
+  "cup": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/cup.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7b5202f4d0232abc0412a6a65c82658c9cec1097.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/cup.FCStd"
+  },
+  "euro-coin": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/euro-coin.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1b50321788303bacc884eecfda25ec8775245b8c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/euro-coin.fcstd",
+    "needs_download": true
+  },
+  "key-model-1": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/key-model-1.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9e713e633a0780ae53bcbf5bb17b6b97e95b2e8e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/key-model-1.fcstd",
+    "needs_download": true
+  },
+  "lego_brick": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/lego_brick.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d42c3aae8c959c85ae4e8d604ed66414a6f2a4a9.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/lego_brick.fcstd",
+    "needs_download": true
+  },
+  "oven-aluminum-plate": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/oven-aluminum-plate.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2fae3acd684880086caec9778e20a1198e2a40fd.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/oven-aluminum-plate.fcstd",
+    "needs_download": true
+  },
+  "plastic_bottle": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/plastic_bottle.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0881bdc74112142e8caf5d71b7ce6a21b7c8cd01.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/plastic_bottle.FCStd",
+    "needs_download": true
+  },
+  "plastic_part_PcBox": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/plastic_part_PcBox.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d0fc906bf1bbfebe23e0505adde46762ff828419.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/plastic_part_PcBox.fcstd",
+    "needs_download": true
+  },
+  "drawing-pin-with-cover": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/pushpins/drawing-pin-with-cover.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3abc1b5aaca95f4f99774a512f3452c08ea46d37.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/pushpins/drawing-pin-with-cover.fcstd"
+  },
+  "raspberry-vesa-support": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/raspberry-vesa-support.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\82d7764fcb73a9d432ae1c3738a4be5b9fbdaa97.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/raspberry-vesa-support.fcstd",
+    "needs_download": true
+  },
+  "soft-drink-can": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Generic objects/soft-drink-can.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d1c52e9aae0c10b75733bda9f3b82462bb279e01.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Generic objects/soft-drink-can.fcstd"
+  },
+  "Circular_duct_reduction": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Circular/Circular_duct_reduction.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c18d063a3e3a85453d3c39285d3517f8548d179b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Circular/Circular_duct_reduction.FCStd"
+  },
+  "Circular_bend_reduction": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Circular/Conections/Circular_bend_reduction.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7ade0585d9fcce8d47a8400dff6df3fa2b711905.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Circular/Conections/Circular_bend_reduction.FCStd"
+  },
+  "Duct_curved_circular_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Circular/Duct_curved_circular_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\267ef274d7d73a7283dfa3de67b58fb165f57585.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Circular/Duct_curved_circular_complete.FCStd"
+  },
+  "Duct_linear_circular_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Circular/Duct_linear_circular_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2ef8f345efdaab190be2caca0ad4267ffd670354.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Circular/Duct_linear_circular_complete.FCStd"
+  },
+  "Duct_linear_circular_oval_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Circular_oval/Duct_linear_circular_oval_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3a8a5bea683ed3b7d0ba4e3b39c7df82b8c7b821.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Circular_oval/Duct_linear_circular_oval_complete.FCStd"
+  },
+  "Duct_flex_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Flex/Duct_flex_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3aa174c037deed340125fecdc580bb52420be1b8.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Flex/Duct_flex_complete.FCStd"
+  },
+  "Duct_linear_oval_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Oval/Duct_linear_oval_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\827a2cae3b7c95db24dabcbfe51120d053103d4c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Oval/Duct_linear_oval_complete.FCStd"
+  },
+  "Chamfered_rectangular_bend": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular/Conections/Chamfered_rectangular_bend.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\518c51fb8273491754781e0e97268efe52d9062d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular/Conections/Chamfered_rectangular_bend.FCStd"
+  },
+  "Extended_retangular_bend": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular/Conections/Extended_retangular_bend.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b43bfa31fc7211a836c4301d48ae9e503cafc8cb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular/Conections/Extended_retangular_bend.FCStd"
+  },
+  "Radius_elbow_transition": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular/Conections/Radius_elbow_transition.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\96d088d28ff04edd84517f42d541840490edfbea.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular/Conections/Radius_elbow_transition.FCStd"
+  },
+  "Duct_curved_rectangular_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular/Duct_curved_rectangular_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\374826cf78d412ad63ee1cecc11ada774c602d27.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular/Duct_curved_rectangular_complete.FCStd"
+  },
+  "Duct_curved_rectangular_circular_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular_circular/Duct_curved_rectangular_circular_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a68e58868ba8e66fdc9d380fdd88d4f47f697178.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular_circular/Duct_curved_rectangular_circular_complete.FCStd"
+  },
+  "Duct_linear_rectangular_circular_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular_circular/Duct_linear_rectangular_circular_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cd2663ff41fcc222d4fca80b832c2299e96c0c7f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular_circular/Duct_linear_rectangular_circular_complete.FCStd"
+  },
+  "Duct_curved_rectangular_oval_complete": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "HVAC/Ducts/Rectangular_oval/Duct_curved_rectangular_oval_complete.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a5497280e00a9a2c53d1f0e1d60286ceaf411906.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "HVAC/Ducts/Rectangular_oval/Duct_curved_rectangular_oval_complete.FCStd"
+  },
+  "ElectricStoveTop_900x600mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/ElectricStoveTop_900x600mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9487937f4ade81b6be503e57ecc910e471475abc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/ElectricStoveTop_900x600mm.FCStd"
+  },
+  "Fridge_600x600x2000mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/Fridge_600x600x2000mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\89d19bd289e2d336f603f56921691463372470db.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/Fridge_600x600x2000mm.FCStd"
+  },
+  "KitchenHood_900mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/KitchenHood_900mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5496103b968ee531f72264b6cb3524f3920d6396.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/KitchenHood_900mm.FCStd"
+  },
+  "LaundryMachine_600mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/LaundryMachine_600mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f2582bfc14ef675deeec1af9150f24f17afe0a58.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/LaundryMachine_600mm.FCStd"
+  },
+  "Microwave_builtIn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/Microwave_builtIn.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\983d3178e87d52e18e2dfafb6cf21735860c6884.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/Microwave_builtIn.FCStd"
+  },
+  "Oven_builtIn": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/Oven_builtIn.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\91b0df05bd3fe31ce6c0a2ceb425109c30a4c139.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/Oven_builtIn.FCStd"
+  },
+  "Refrigerator": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/Parametric/Refrigerator.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2075d4d5ac51e823f8b8c4418e05ca7feacd0b7e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/Parametric/Refrigerator.FCStd"
+  },
+  "Stove": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/Parametric/Stove.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\37d705246ab75e7d3463888f3def359e5f7d01f4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/Parametric/Stove.FCStd"
+  },
+  "Washing_machine": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/Parametric/Washing_machine.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0a3b3868effce9f819dc2deedf68c5b897971a70.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/Parametric/Washing_machine.FCStd"
+  },
+  "TV_50inches": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Appliances/TV_50inches.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\652b3bb9007d4fa1e1c103bf872f5a31f1972b50.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Appliances/TV_50inches.FCStd"
+  },
+  "SingleBed_900x2000mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Beds/SingleBed_900x2000mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\df98ef03861a81c4a31a8a685cd9065a0aefc0a8.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Beds/SingleBed_900x2000mm.FCStd"
+  },
+  "double bed 140x195cm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Beds/double bed 140x195cm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e1e3c5727f5cacd512369096272507af464969f1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Beds/double bed 140x195cm.FCStd",
+    "needs_download": true
+  },
+  "Adirondack Chair": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Chairs/Adirondack Chair.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a5257257f5bc5e273fc1877287d140c99a7a88ca.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Chairs/Adirondack Chair.FCStd"
+  },
+  "ModernChair (60 x 68 x 102 cm WDH)": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Chairs/ModernChair (60 x 68 x 102 cm WDH).FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\97f59df8d038dcfa3a0d70d31f8e7a036fdf075c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Chairs/ModernChair (60 x 68 x 102 cm WDH).FCStd"
+  },
+  "SimpleChair": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Chairs/SimpleChair.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d791a7389fd50a6212ef1a0e2ba07aabbce0aa93.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Chairs/SimpleChair.FCStd"
+  },
+  "Dolce_Gusto_type_capsule": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Coffee Capsules/Dolce_Gusto_type_capsule.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a3f36ac6167103eead7b7afb9be355d1380fe670.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Coffee Capsules/Dolce_Gusto_type_capsule.fcstd",
+    "needs_download": true
+  },
+  "IKEA_Lack_550_550_450": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Coffee Tables/IKEA_Lack_550_550_450.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7cdd06dc04f52911562aad2e9a6c0991390864d4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Coffee Tables/IKEA_Lack_550_550_450.FCStd",
+    "needs_download": true
+  },
+  "IKEA_Lack_900_550_450": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Coffee Tables/IKEA_Lack_900_550_450.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0ce5d4dece31b5227194917ba6dd2bc39fb614e5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Coffee Tables/IKEA_Lack_900_550_450.FCStd",
+    "needs_download": true
+  },
+  "Lumber_coffee_table": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Coffee Tables/Lumber_coffee_table/Lumber_coffee_table.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\01cfcf7e1f8bd42cbb2be8d5212badbcbfe83b7e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Coffee Tables/Lumber_coffee_table/Lumber_coffee_table.FCStd",
+    "needs_download": true
+  },
+  "Footer_Type_U_L70": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Connectors/Ironsmith Parts/Footer_Type_U_L70.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d60d6d40e252d95c2f3c55fcb0face257750447f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Connectors/Ironsmith Parts/Footer_Type_U_L70.fcstd"
+  },
+  "PPA100": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Connectors/Ironsmith Parts/PPA100.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cf701a2cc1be1df353cbfb4398154d4a5191499e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Connectors/Ironsmith Parts/PPA100.fcstd"
+  },
+  "SAE380_80_2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Connectors/Ironsmith Parts/SAE380_80_2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e303e00e8c399cf4d043487efdc748298c6a68ba.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Connectors/Ironsmith Parts/SAE380_80_2.fcstd"
+  },
+  "SAET200_L64_H83": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Connectors/Ironsmith Parts/SAET200_L64_H83.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\914858ad0ffdf94947005c2a30ece74decbe35bb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Connectors/Ironsmith Parts/SAET200_L64_H83.fcstd"
+  },
+  "Digital_caliper": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Hand tools/Measuring tools/Digital_caliper/Digital_caliper.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d45d0db33262e562b7d5bed1c9d93cea859af205.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Hand tools/Measuring tools/Digital_caliper/Digital_caliper.FCStd"
+  },
+  "Hinge_200": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Hinge/Rustic hinge/Hinge_200.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f5ecaca40fd2e848d45130b83384adf68fdf5c80.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Hinge/Rustic hinge/Hinge_200.FCStd",
+    "needs_download": true
+  },
+  "Diamond": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Jewelry/Diamond/Diamond.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\edd6bb636b13f5e021dc415abc8bfb02141878aa.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Jewelry/Diamond/Diamond.FCStd"
+  },
+  "cabinet_lock_40x42mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Locks/cabinet_lock_40x42mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4431f3d6728d3ddf47a633ad6dc06f80ce7ff8cc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Locks/cabinet_lock_40x42mm.fcstd",
+    "needs_download": true
+  },
+  "Cloud_shelf": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Shelf/Cloud_shelf.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5523e0d1a3dd4b34fee3d57e6cbc8d839dc3022c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Shelf/Cloud_shelf.FCStd"
+  },
+  "Generic Parametric Cabinet": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Storage/Generic Parametric Cabinet.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d5dd418f7939ded6836e01abec730a9a1498ab8b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Storage/Generic Parametric Cabinet.FCStd",
+    "needs_download": true
+  },
+  "Generic kitchenette cabinet": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Storage/Generic kitchenette cabinet.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2ba841e36511e5335b2c8a69120253e9c9a48f94.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Storage/Generic kitchenette cabinet.FCStd",
+    "needs_download": true
+  },
+  "Generic open cabinet": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Storage/Generic open cabinet.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bd8ef936b8946effc8c93eabb648e525d83401fc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Storage/Generic open cabinet.FCStd",
+    "needs_download": true
+  },
+  "GenericDrawers_1000x600x900mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Storage/GenericDrawers_1000x600x900mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b709cdfa7abbd8770b5a33a1c5278ba83098ab02.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Storage/GenericDrawers_1000x600x900mm.FCStd"
+  },
+  "GenericTable_1x2m": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Tables/GenericTable_1x2m.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bdb1936ca79038e06ba4861757bd1ba3c3359b6a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Tables/GenericTable_1x2m.FCStd"
+  },
+  "WoodArt Ejercicio 001": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Tables/WoodArt Ejercicio 001.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d90f915a5207910eef8c9baaedddd34da1bf560a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Tables/WoodArt Ejercicio 001.FCStd"
+  },
+  "WoodArt Ejercicio 002": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Tables/WoodArt Ejercicio 002.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\72a1868ea7dc648170db3730034b8fe2fb3aebf4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Tables/WoodArt Ejercicio 002.FCStd"
+  },
+  "WoodArt Ejercicio 003": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Tables/WoodArt Ejercicio 003.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ce8aa921d684e7547c3b1919d8244409dfa29789.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Tables/WoodArt Ejercicio 003.FCStd"
+  },
+  "Wooden Folding Table": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Industrial Design/Tables/Wooden Folding Table.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b58d87f057c07c7629457fdb90307b66a7ad0047.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Industrial Design/Tables/Wooden Folding Table.FCStd"
+  },
+  "back-member_bottom": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/back-member_bottom.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\51a91a0c36de6c0b832d7c9b8423ff07f9f5a7cd.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/back-member_bottom.FCStd"
+  },
+  "back-member_vertical-2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/back-member_vertical-2.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ceefa4bbd05e8cdc9cbeb35758c194020434fbb7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/back-member_vertical-2.FCStd"
+  },
+  "corner-block_front-bottom-left": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/corner-block_front-bottom-left.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\77b19abcc0c0f936bb346349bd8ccd7d44681eba.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/corner-block_front-bottom-left.FCStd"
+  },
+  "door-brasket-small": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-brasket-small.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\500bc3a10148c7e9874c17a387f8f7b74e7c12c7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-brasket-small.FCStd"
+  },
+  "door-cam-mir": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-cam-mir.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9253b0a658863bdc3eac3485bd4b0db71ff1246f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-cam-mir.FCStd"
+  },
+  "door-hinge-holder": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge-holder.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\01a9251a2e654d31783eac35def3d4551f14fad5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge-holder.FCStd"
+  },
+  "door-hinge": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\21f38ed50091b1dc7394a77332d9b2d51af53d6e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-hinge.FCStd"
+  },
+  "door-keeper": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-keeper.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\741fb3988a9e3cea08be2d875445db20238a7672.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-keeper.FCStd"
+  },
+  "door-lever-holder": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever-holder.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\31d984dfc4e4dcd14161933ee4938c4a79551def.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever-holder.FCStd"
+  },
+  "door-lever-lock": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever-lock.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\85bc3c7db09382f4fa94e2bbf3fa9f035fda4940.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever-lock.FCStd"
+  },
+  "door-lever": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bcba8774e4206651c5a012aa5790a539c99e5823.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-lever.FCStd"
+  },
+  "door-rod-holder-small": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-rod-holder-small.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5dd786148081cf47b7b7a9ac69b0cf5ad24ada54.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-rod-holder-small.FCStd"
+  },
+  "door-rod-ring": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-rod-ring.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c242666206f60bdd975fcfc09200b8c6f7d01762.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-rod-ring.FCStd"
+  },
+  "door-sealing-2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-sealing-2.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f2f33bde6cc7578855cebf05f5beea22b9fb8704.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-sealing-2.FCStd"
+  },
+  "door-tongue": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-tongue.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cd9e12b0ec6b1f118c80b625cba9e14c01bb6d5f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/door-tongue.FCStd"
+  },
+  "front-member_bottom": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-member_bottom.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b9e6ff5f3785df87dc4409a1cd3f3d8b451e9410.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-member_bottom.FCStd"
+  },
+  "front-member_vertical-2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-member_vertical-2.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\43507cbc7573d4361d505e252d570c282bc70580.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/front-member_vertical-2.FCStd"
+  },
+  "wall_side": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/wall_side.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3ecfda4b7d635ee9caf144865c6a7acebf0c9fa7.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/wall_side.FCStd"
+  },
+  "wall_top": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/20_Feet_ISO_Container/wall_top.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b1d34f560fc1f79cca6996f8c0f07daf53a907f4.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/20_Feet_ISO_Container/wall_top.FCStd"
+  },
+  "Pallet_EUR_1": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Logistics/Shipping Containers/Euro Palettes/Type 1/Pallet_EUR_1.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c66150bfea4ea3b1328e22b0e8092719604b7e65.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Logistics/Shipping Containers/Euro Palettes/Type 1/Pallet_EUR_1.FCStd",
+    "needs_download": true
+  },
+  "Trapezoidal_ thread": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/4-wire thread/Trapezoidal_ thread.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\18d41eada91f3c81b33e04008864c961178bfb55.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/4-wire thread/Trapezoidal_ thread.fcstd",
+    "needs_download": true
+  },
+  "CrankShaft": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Automotive/CrankShaft.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\50c1d2077a85f0ff1be6aa55aa134f098fee2db1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Automotive/CrankShaft.FCStd"
+  },
+  "608ZZ_Ball_Bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/608ZZ_Ball_Bearing.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f42343b770d9ecabf92729fd6c319e033410d811.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/608ZZ_Ball_Bearing.fcstd"
+  },
+  "623ZZ_Ball_Bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/623ZZ_Ball_Bearing.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a37508efcc5c037944be6550e40624e0f268ec1f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/623ZZ_Ball_Bearing.fcstd"
+  },
+  "624ZZ_Ball_Bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/624ZZ_Ball_Bearing.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\bcf395f5f7b1b2797297ad16208ab084a3dd49c0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/624ZZ_Ball_Bearing.fcstd",
+    "needs_download": true
+  },
+  "6201-2RS_Ball_Bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/Ball Bearings/6201-2RS_Ball_Bearing.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d4f11cf3ee7e9cea91c5ee6ac42fcc44fd4536ee.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/Ball Bearings/6201-2RS_Ball_Bearing.FCStd"
+  },
+  "F623ZZ_Ball_Bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/F623ZZ_Ball_Bearing.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1e3ac010944758ebf74d706b28d3deeb53b45826.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/F623ZZ_Ball_Bearing.fcstd"
+  },
+  "LMK10luu": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/linear_bearings/LMK10luu.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f4b68a1925febca9a3dc96e5e10400aff59251db.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/linear_bearings/LMK10luu.FCStd"
+  },
+  "LinearSlide-MGN12-Rail": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12-Rail.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\16e62f3c5070ff213cb6b005beaf4a109bbf8be5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12-Rail.FCStd"
+  },
+  "LinearSlide-MGN12C": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12C.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\be4aa9d9086dbc370f072e8633e6b5b6fead80b6.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN12C.FCStd"
+  },
+  "LinearSlide-MGN5-Block": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN5-Block.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b25d84810e1ab9d43251f056c0eefce01615fff3.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN5-Block.FCStd"
+  },
+  "LinearSlide-MGN7-12x-Block": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN7-12x-Block.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8f352d48fe6fd2e895a18a8d2a316102ef6c2339.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGN7-12x-Block.FCStd"
+  },
+  "LinearSlide-MGNx-XX-Rail": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGNx-XX-Rail.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f63eb9ed533ef418405f01b9bba3e1a8341e07af.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/linear_bearings/LinearSlide-MGNx-XX-Rail.FCStd"
+  },
+  "parametric_axial_bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/parametric_axial_bearing/parametric_axial_bearing.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0d3f09e8ca8b6fcf87a2bd2255eb6a834b3059cb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/parametric_axial_bearing/parametric_axial_bearing.fcstd",
+    "needs_download": true
+  },
+  "Parametric_Ball_Bearing": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Bearings/parametric_ball_bearing/Parametric_Ball_Bearing.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\8c973e0850c4742310aed2bf1c776b8da8ec6e97.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Bearings/parametric_ball_bearing/Parametric_Ball_Bearing.fcstd",
+    "needs_download": true
+  },
+  "Plate Wheel simplex 1 \u00bd x 1": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Chains/Plate Wheel/ISO 606/Simplex 1 \u00bd x 1/Plate Wheel simplex 1 \u00bd x 1.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1b95fa073a950a7194a0d24449a64a534ea3b7af.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Chains/Plate Wheel/ISO 606/Simplex 1 \u00bd x 1/Plate Wheel simplex 1 \u00bd x 1.FCStd"
+  },
+  "Sprocket ANSI duplex 1 \u00bcx\u00be": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Chains/Sprocket/ISO 606/Duplex 1 \u00bcx\u00be/Sprocket ANSI duplex 1 \u00bcx\u00be.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\873050cb05e2e7fd0753e76a8439ccb5024cc9de.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Chains/Sprocket/ISO 606/Duplex 1 \u00bcx\u00be/Sprocket ANSI duplex 1 \u00bcx\u00be.FCStd"
+  },
+  "Sprocket ANSI simplex 1\u00bdx1": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex  1\u00bdx1/Sprocket ANSI simplex 1\u00bdx1.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6c7f727ec2192e3c03fbd32243bd328dd0c3c29d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Chains/Sprocket/ISO 606/Simplex  1\u00bdx1/Sprocket ANSI simplex 1\u00bdx1.FCStd"
+  },
+  "Beam-coupling-5mm-5mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Coupling/Beam-coupling-5mm-5mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0a181fd5ab8390358ecaa71053736f8a449b86a1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Coupling/Beam-coupling-5mm-5mm.FCStd"
+  },
+  "Beam-coupling-8mm-5mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Coupling/Beam-coupling-8mm-5mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a1f9a114b1fcf254becb4ebaf13e8a0b1862364f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Coupling/Beam-coupling-8mm-5mm.FCStd"
+  },
+  "HBS": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/HBS/HBS.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5d91f1246bd1490370e40aa4ec4921bff26cbd98.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/HBS/HBS.FCStd",
+    "needs_download": true
+  },
+  "HBS_Tuerca": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/HBS_tuerca/HBS_Tuerca.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3eb0a049feed9b51ae046da1c49ef110d6b1c5ee.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/HBS_tuerca/HBS_Tuerca.FCStd",
+    "needs_download": true
+  },
+  "Body": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/HJC_040/Body.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fe7ac8572e4abcbbc4d9e7abfd6d10a0406fc05b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/HJC_040/Body.FCStd"
+  },
+  "PF15_body": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PF15/PF15_body.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\00255b495cea7933e01cf207ed19fd2c6354f122.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PF15/PF15_body.FCStd",
+    "needs_download": true
+  },
+  "PF15_dock": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PF15/PF15_dock.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\b763512cc56649c8630a19cdbfd68a1201b31518.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PF15/PF15_dock.FCStd"
+  },
+  "PF15_plug": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PF15/PF15_plug.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cebf1cbd5bda16f98430209a3ae239a07a39725c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PF15/PF15_plug.FCStd",
+    "needs_download": true
+  },
+  "PF15_sprat": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PF15/PF15_sprat.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\763f5db4062df3467763dbbf450bddbf07b29a69.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PF15/PF15_sprat.FCStd",
+    "needs_download": true
+  },
+  "PF15_sprat_ring": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PF15/PF15_sprat_ring.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d55f8b0591472cb32e206a28cb26dcec66b8abe0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PF15/PF15_sprat_ring.FCStd",
+    "needs_download": true
+  },
+  "LED_holder": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PL5/LED_holder.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ac37b866b4ef2ffb0114571e250bac83853429e0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PL5/LED_holder.FCStd"
+  },
+  "LED_holder_plug": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/PL5/LED_holder_plug.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\faa9ad0ae5893875555dd6c26d0ce14ba8f03cdb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/PL5/LED_holder_plug.FCStd",
+    "needs_download": true
+  },
+  "Wall anchor": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/Wall_anchor/Wall anchor.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\31869f0131a3e8a0f891eae3f843f34680ef7526.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/Wall_anchor/Wall anchor.FCStd"
+  },
+  "Cuerpo": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Enclosures/Waterproof_case/Cuerpo.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\73efd6a05d3c642833dc73ad22da2cfb7b8aa176.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Enclosures/Waterproof_case/Cuerpo.FCStd",
+    "needs_download": true
+  },
+  "ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x10": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x10.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\83f683cc98c7194dc6b6974c5a36dac0bf0fcdc2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x10.fcstd"
+  },
+  "ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x12": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x12.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\04d431570c2e9e5785c0b949a78409d7a1777141.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x12.fcstd"
+  },
+  "ISO4017_Hex_Head_Cap_Screw_M6x25": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4017_Hex_Head_Cap_Screw_M6x25.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9f22759bb00658a02e2457c1ae508ea0389dd0bf.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4017_Hex_Head_Cap_Screw_M6x25.fcstd"
+  },
+  "Screw M1,6x10 ISO4762 8,8 A2K": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M1,6x10 ISO4762 8,8 A2K.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\d05c16f0a35971a00e70ca9cd21877dcbed96ec8.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO4762 Hexagon socket head cap screws/Screw M1,6x10 ISO4762 8,8 A2K.FCStd"
+  },
+  "ISO7380_Hex_Socket_Button_Head_Screw_M5xXX": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO7380_Hex_Socket_Button_Head_Screw_M5xXX.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\73c509da79134462aef8ae787593bb3b577d44b2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO7380_Hex_Socket_Button_Head_Screw_M5xXX.fcstd"
+  },
+  "ISO7380_Hex_Socket_Button_Head_Screw_M6x12": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO7380_Hex_Socket_Button_Head_Screw_M6x12.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9e050439773cc75aacbe3abf09a767c3e4cc40a0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/ISO7380_Hex_Socket_Button_Head_Screw_M6x12.fcstd",
+    "needs_download": true
+  },
+  "Screw tornillo screwdriver flat  M3x12 ": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/Screw tornillo screwdriver flat  M3x12 .FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\da0743199d4bdff675fc962842f58caacd9b391b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Bolts & Screws/Metric/Screw tornillo screwdriver flat  M3x12 .FCStd",
+    "needs_download": true
+  },
+  "ISO4032_Hex_Nut_M10": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Nuts/Metric/ISO4032_Hex_Nut_M10.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\847c1a5b8a6b11f5f766caf3358779ad4b787493.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Nuts/Metric/ISO4032_Hex_Nut_M10.fcstd"
+  },
+  "ISO4032_Hex_Nut_M3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Nuts/Metric/ISO4032_Hex_Nut_M3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2bc3f6a0bdeffb299bd4f04c01d2f8dfa5fd72a5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Nuts/Metric/ISO4032_Hex_Nut_M3.fcstd"
+  },
+  "Nut Tuerca M3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Nuts/Metric/Nut Tuerca M3.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9ef5bc3548d9663ab3c04b8b82a0a5f499a59166.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Nuts/Metric/Nut Tuerca M3.FCStd"
+  },
+  "Nyloc-Nut_M3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Nuts/Metric/Nyloc-Nut_M3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5a26a1a67bb011422ae5440f522aac21324d9b91.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Nuts/Metric/Nyloc-Nut_M3.fcstd",
+    "needs_download": true
+  },
+  "T-slot_2020_round_roll-in_nut_M3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Nuts/Metric/T-slot_2020_round_roll-in_nut_M3.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a48f6e6c9794aa557156163114ebacea3910c094.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Nuts/Metric/T-slot_2020_round_roll-in_nut_M3.FCStd",
+    "needs_download": true
+  },
+  "DIN471_CLASS_A_M10RetainingRings": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M10RetainingRings.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\65b02888ae19959c12a229498dd0e38e659f507e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M10RetainingRings.fcstd",
+    "needs_download": true
+  },
+  "DIN471_CLASS_A_M16RetainingRings": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M16RetainingRings.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\39cbb02005559f1de307a3eb0b29170ec8fbe33b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M16RetainingRings.fcstd",
+    "needs_download": true
+  },
+  "DIN471_CLASS_A_M18RetainingRings": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M18RetainingRings.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\50d213fe54f215763a78941e76f6610a0c324d69.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M18RetainingRings.fcstd",
+    "needs_download": true
+  },
+  "DIN471_CLASS_A_M22RetainingRings": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M22RetainingRings.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\53af759afac1909228d42cc3951a234c0a1fdbcc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M22RetainingRings.fcstd",
+    "needs_download": true
+  },
+  "DIN471_CLASS_A_M24RetainingRings": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M24RetainingRings.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c018a2f648b2b2e01d22090509e13ade0bee435c.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/RetainingRings/Metric/DIN471_CLASS_A_M24RetainingRings.fcstd",
+    "needs_download": true
+  },
+  "SK8 SC8UU 8mm Linear Rail Shaft Support": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Rod/SK8 SC8UU 8mm Linear Rail Shaft Support.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\37c9ce8b3d3310c2286bb7646953b953e62abc4a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Rod/SK8 SC8UU 8mm Linear Rail Shaft Support.FCStd",
+    "needs_download": true
+  },
+  "SKxx Linear Rail Shaft Support": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Rod/SKxx Linear Rail Shaft Support.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\11eb30cfdd3bcdb7536d1f1865701b700aaf5d09.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Rod/SKxx Linear Rail Shaft Support.FCStd"
+  },
+  "DowelPin_4mm_L4mm_setscrew_M3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Shaft Couplers & Dowel Pins/DowelPin_4mm_L4mm_setscrew_M3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c326f96821a2ae795fcd9f58b8afe6ae303f7636.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Shaft Couplers & Dowel Pins/DowelPin_4mm_L4mm_setscrew_M3.fcstd",
+    "needs_download": true
+  },
+  "ShaftCoupler_4mm_to_3mm_setscrew_M3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Shaft Couplers & Dowel Pins/ShaftCoupler_4mm_to_3mm_setscrew_M3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c7043670dce5187e9248be759fbb4ac75da3132e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Shaft Couplers & Dowel Pins/ShaftCoupler_4mm_to_3mm_setscrew_M3.fcstd",
+    "needs_download": true
+  },
+  "Zaxis_coupling_5x8mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Shaft Couplers & Dowel Pins/Zaxis_coupling_5x8mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\de5c2d1f6b07f96f3dd99b11a80e11f92f742d05.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Shaft Couplers & Dowel Pins/Zaxis_coupling_5x8mm.FCStd"
+  },
+  "Hex-Standoff-M3-12mm-Male-Female": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Standoff/Hex-Standoff-M3-12mm-Male-Female.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\977fe720f1f5fe9aabe4cdeacc7d876f5ecdade6.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Standoff/Hex-Standoff-M3-12mm-Male-Female.fcstd"
+  },
+  "DIN463_M10TabWasher": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Washers/Metric/DIN463_M10TabWasher.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\eb2c51a2f320c9b62abd3f41a49a85b3daa7f138.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Washers/Metric/DIN463_M10TabWasher.fcstd",
+    "needs_download": true
+  },
+  "TR8x1,5_Zaxis_thread": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Fasteners/Z_Axis/TR8x1,5_Zaxis_thread.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4655968ca55e782a9120b86462363a87e660ad38.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Fasteners/Z_Axis/TR8x1,5_Zaxis_thread.FCStd"
+  },
+  "L-shape_brackets": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/Joining_plate/L-shape_brackets.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fb8de3e28432fe675d8dc0f09314ffb96d3ec4dc.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/Joining_plate/L-shape_brackets.FCStd"
+  },
+  "L_shaped_5_holes": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/Joining_plate/L_shaped_5_holes.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\14b336acfe1429ce1e9770b00b26219463cc7ce5.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/Joining_plate/L_shaped_5_holes.FCStd"
+  },
+  "Straight_brackets": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/Joining_plate/Straight_brackets.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\fff3bb2c4d8bc7b16b670ea72eaabfa74dc40144.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/Joining_plate/Straight_brackets.FCStd"
+  },
+  "KFL08": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/KFL08/KFL08.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f38decc969a8548cb0a50ee0be0da2f04f0cda91.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/KFL08/KFL08.FCStd"
+  },
+  "KP08": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/KP08/KP08.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\7278920876b1a238a5ef744113dc6ec6f892f524.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/KP08/KP08.FCStd"
+  },
+  "LM8UU": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/LM8UU/LM8UU.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\49517fc66076dbe03dbb1bd2326c7ef5e54f5c99.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/LM8UU/LM8UU.FCStd"
+  },
+  "LMXXXUU": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/LM8UU/LMXXXUU.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\a6cdf3319fd47543b0670ff81855e1b4b434e587.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/LM8UU/LMXXXUU.FCStd"
+  },
+  "SC8UU": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/SC8UU/SC8UU.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f0f1a5f5d00873c073ed2919c40afd7a0dac4e9f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/SC8UU/SC8UU.FCStd"
+  },
+  "SCXXXUU": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/SC8UU/SCXXXUU.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e2ec59c113c3aa6d5ae4a40d4021e694df432edb.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/SC8UU/SCXXXUU.FCStd"
+  },
+  "SHF08": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/SHF08/SHF08.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\860c356e8f230e95ad44b56eb9646d2c8c9839fd.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/SHF08/SHF08.FCStd"
+  },
+  "SK08": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/SK08/SK08.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\671a1ae0148e0c69001d420064f55c048c961a44.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/SK08/SK08.FCStd"
+  },
+  "SKXX": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/SK08/SKXX.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1cb6f79c6bb80431aa5999ceb54325225dd6ba72.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/SK08/SKXX.FCStd"
+  },
+  "T_type_square_nut": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/Slot_T_nuts/T_type_square_nut.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\e343c983e0b190759dacec47eacc4f03aff40047.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/Slot_T_nuts/T_type_square_nut.FCStd"
+  },
+  "T8_housing_bracket": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/T8_housing_bracket/T8_housing_bracket.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\15c09a3f33a1d2776036e15082cc6e49f4080bad.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/T8_housing_bracket/T8_housing_bracket.FCStd"
+  },
+  "T8_leadscrew_150mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/T8_leadscrew/T8_leadscrew_150mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3f8671f8e4d3d4eea7369fe7fa3e6e0c6ac1b04a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/T8_leadscrew/T8_leadscrew_150mm.FCStd"
+  },
+  "T8_antibacklash_nut": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/T8_screw_nut/Anti_backlash_nut/T8_antibacklash_nut.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2da70094a64b682e1523b65fce6562d28a68c87f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/T8_screw_nut/Anti_backlash_nut/T8_antibacklash_nut.FCStd"
+  },
+  "T8_Flange_nut": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Mountings/T8_screw_nut/Flange_nut/T8_Flange_nut.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\23d515d31a11d3ff2ee53188f97f939073926976.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Mountings/T8_screw_nut/Flange_nut/T8_Flange_nut.FCStd"
+  },
+  "Profile 20-4040": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/BOSCH/Profile 20-4040.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\99f8b19644d1c6179cb6f9c134ebbd6e72982eea.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/BOSCH/Profile 20-4040.FCStd"
+  },
+  "Profile Bosh 30x30mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/BOSCH/Profile Bosh 30x30mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f35c322ba2d21643162ffd87410d8e887cc7aa3f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/BOSCH/Profile Bosh 30x30mm.FCStd"
+  },
+  "Profile-20x20-B-Type_Slot6_A": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Generic/Profile-20x20-B-Type_Slot6_A.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\14df835af7ec333955b26c3e2450688cf85d5131.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Generic/Profile-20x20-B-Type_Slot6_A.fcstd"
+  },
+  "Profile-20x40-B-Type_Slot6": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Generic/Profile-20x40-B-Type_Slot6.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\cf7ee62c701fb84aa345a666e4a01104b6e9254e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Generic/Profile-20x40-B-Type_Slot6.fcstd"
+  },
+  "Profile-30x60-B-Type_Slot8": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Generic/Profile-30x60-B-Type_Slot8.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\44ce27e67784ed421836913d307eb22d11cf8c28.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Generic/Profile-30x60-B-Type_Slot8.fcstd"
+  },
+  "Profile-40x80L-I-Type_Slot8": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Generic/Profile-40x80L-I-Type_Slot8.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\49f3f6a82174db7b20cabae0cc04acbc592bd99d.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Generic/Profile-40x80L-I-Type_Slot8.FCStd"
+  },
+  "T-slot_20x20_90_joint": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Generic/T-slot_20x20_90_joint.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\5e8e840c48bfa91e95ea615d9f4d229f8178c827.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Generic/T-slot_20x20_90_joint.FCStd",
+    "needs_download": true
+  },
+  "makerbeam_bracket_corner": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Makerbeam/makerbeam_bracket_corner.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3a38a4c5548f5102e450ed613d11e93085ccba72.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Makerbeam/makerbeam_bracket_corner.FCStd"
+  },
+  "makerbeam_profile": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Makerbeam/makerbeam_profile.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\f884216ea6700ee88fcdadd2b9d859b3a91829ef.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Makerbeam/makerbeam_profile.FCStd"
+  },
+  "TS35": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Profiles EN/Symmetrical rail/TS35.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\0fc0ea372f076870fe853f0e83d63bb0d96e0f6a.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Profiles EN/Symmetrical rail/TS35.fcstd",
+    "needs_download": true
+  },
+  "GT2Pulley-V2": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/GT2Pulley-V2.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4a6c371422c1b45cf98367fd629bd0100885e5ae.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/GT2Pulley-V2.fcstd",
+    "needs_download": true
+  },
+  "GT2Pulley-V3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/GT2Pulley-V3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3e68452cb4a1b60d1a9ee71a78a80866318823da.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/GT2Pulley-V3.fcstd",
+    "needs_download": true
+  },
+  "GT2Pulley": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/GT2Pulley.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c14638a97861993ba79bc95054d57426dfcee9a2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/GT2Pulley.fcstd",
+    "needs_download": true
+  },
+  "GT2_16T": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/GT2_16T.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1e425906be625706b8a1b847fb5164bd77bde341.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/GT2_16T.FCStd"
+  },
+  "GT2_20T_Smooth_5mm_Bore": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/GT2_20T_Smooth_5mm_Bore.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2201ef85885adfd82ccfca2117b7d7379035a923.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/GT2_20T_Smooth_5mm_Bore.FCStd",
+    "needs_download": true
+  },
+  "M3X3": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/M3X3.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\132021a60367f19435e06f86e593452bf243547b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/M3X3.fcstd",
+    "needs_download": true
+  },
+  "feeder_pulley_9mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Pulleys/feeder_pulley_9mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\6c134d3fe279ba3af31ad47fbbe20acf8ac2e39b.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Pulleys/feeder_pulley_9mm.FCStd"
+  },
+  "Racor": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/Racor/Racor.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\aa9675e73ead73058f5e8f3c0c8700f08b8228e2.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/Racor/Racor.fcstd",
+    "needs_download": true
+  },
+  "cable-chain-link-25_5x16x12_5mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Mechanical Parts/cable-chain-links/cable-chain-link-25_5x16x12_5mm.fcstd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c3dcc3c94a960ed38f30c69af556e0ee12a7b316.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Mechanical Parts/cable-chain-links/cable-chain-link-25_5x16x12_5mm.fcstd",
+    "needs_download": true
+  },
+  "Base": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Medical Parts/01 Biomedical/OpenLung/Parts/Base.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\16233ee253ad0b19ae0f69c5b6aaf9469b25b1de.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Medical Parts/01 Biomedical/OpenLung/Parts/Base.FCStd"
+  },
+  "Flapper LHS": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Medical Parts/01 Biomedical/OpenLung/Parts/Flapper LHS.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\2c9f14d96dcc719d184227633bb84f9f255a36af.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Medical Parts/01 Biomedical/OpenLung/Parts/Flapper LHS.FCStd"
+  },
+  "rectangular_plate": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "hole_through": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "fillet": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "chamfer": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "counterbore_hole": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "countersink_hole": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "polar_pattern": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "grid_pattern": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "slot": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "revolve": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "loft": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "shell": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "mirror": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "sweep": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "emboss_text": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "polygon_prism": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "offset_sketch": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "spline_profile": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "rounded_plate": {
+    "source_kind": "build123d",
+    "source_file": "",
+    "origin": "build123d_record"
+  },
+  "mounting_plate_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "mounting_plate_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_007": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_008": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "IgnusNutMount": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Medical Parts/01 Biomedical/OpenLung/Parts/IgnusNutMount.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\9a1886672cf9327d2fb3b3c92a4de4ce90d33621.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Medical Parts/01 Biomedical/OpenLung/Parts/IgnusNutMount.FCStd"
+  },
+  "Rib AB": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Medical Parts/01 Biomedical/OpenLung/Parts/Rib AB.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\727f6aff0b527b3c034e95c90fd6cbc7b1f95e9f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Medical Parts/01 Biomedical/OpenLung/Parts/Rib AB.FCStd"
+  },
+  "PartDesignExample": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "PartDesignExample",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\LOCAL_PartDesignExample.FCStd",
+    "origin": "local_example"
+  },
+  "DN15_FIG_130": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Pipes and tubes/DN15_FIG_130.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\771b06c913c288f62fd8505bd373f67d19f8b07f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Pipes and tubes/DN15_FIG_130.FCStd",
+    "needs_download": true
+  },
+  "Generic siphoned box": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Pipes and tubes/Generic siphoned box.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\ee0f80ca134895b396bb5038269a0dbfeece2796.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Pipes and tubes/Generic siphoned box.FCStd"
+  },
+  "PVC 90d Elbow 32mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Pipes and tubes/PVC 90d Elbow 32mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\4d03784322329c5ee3d4f9b492e53ccbeaccafc1.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Pipes and tubes/PVC 90d Elbow 32mm.FCStd",
+    "needs_download": true
+  },
+  "PVC Tee 32mm": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Pipes and tubes/PVC Tee 32mm.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\19cf213c713445604130ce82739ad868db70197e.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Pipes and tubes/PVC Tee 32mm.FCStd",
+    "needs_download": true
+  },
+  "Water tank 500L flat": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Pipes and tubes/Water tank 500L flat.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\405f7ccb32efbcbf2b6d038e0f2413094bd7e3dd.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Pipes and tubes/Water tank 500L flat.FCStd"
+  },
+  "Water tank 500L": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Pipes and tubes/Water tank 500L.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\1d2d0c9d8ddb2c53649c48325735f04b6c97d7a0.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Pipes and tubes/Water tank 500L.FCStd"
+  },
+  "quad_robot_body_top": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Robots/Quadruped robot/Spider robot/01 FCStd/quad_robot_body_top.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\3486560c9f2109e58cc775a48b1635322d2cf430.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Robots/Quadruped robot/Spider robot/01 FCStd/quad_robot_body_top.FCStd",
+    "needs_download": true
+  },
+  "4mm Pole Nock and 3mm Pin Nock": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Sports/Archery/4mm Pole Nock and 3mm Pin Nock.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\c106d15f76ee2edb058b9ca98ed7d1bae4e1afce.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Sports/Archery/4mm Pole Nock and 3mm Pin Nock.FCStd"
+  },
+  "Parametric_terrain": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "Topography/Parametric_terrain.FCStd",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\070733fe0292f693585ed2210ca761210e99590f.FCStd",
+    "origin": "freecad_library",
+    "lib_path": "Topography/Parametric_terrain.FCStd"
+  },
+  "draft_test_objects": {
+    "source_kind": "freecad_fcstd",
+    "source_file": "draft_test_objects",
+    "file": "D:\\celidus\\data\\reparsed_fcstd\\LOCAL_draft_test_objects.FCStd",
+    "origin": "local_example"
+  },
+  "mounting_plate_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "flange_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "shaft_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "pipe_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "hollow_box_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "dumbbell_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "table_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "bracket_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "cone_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "washer_009": {
+    "source_kind": "synthetic",
+    "source_file": "",
+    "origin": "synthetic_parameters"
+  },
+  "user_build_1": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_2": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3192": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3194": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_6": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3185": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3189": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3190": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3196": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3198": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_5": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3186": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3201": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3208": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_35": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_57": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_211": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  },
+  "user_build_3207": {
+    "source_kind": "user_build",
+    "source_file": "",
+    "origin": "user_build_record"
+  }
+}

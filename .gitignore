@@ -9,3 +9,11 @@ __pycache__/
 
 # Local caches
 .freebuff/
+
+# Kaggle training outputs (large files)
+kaggle_output/
+training_data.jsonl
+training_data_openai.jsonl
+*.gguf
+*.bin
+*.safetensors

@@ -1,0 +1,219 @@
+{
+  "audit": "independent verification audit of the CelidusAI Text-to-CAD dataset pipeline",
+  "date": "2026-08-18",
+  "method": "all numbers recomputed from the actual repository and ~/.celidusai/memory.db; no prior report trusted; no training, no Kaggle GPU, no data modified",
+
+  "repository": {
+    "files_found": [
+      "repository_analysis.md",
+      "schemas/cad_schema.json",
+      "scripts/parsers/__init__.py",
+      "scripts/parsers/freecad_parser.py",
+      "scripts/parsers/build123d_parser.py",
+      "scripts/parsers/python_cad_parser.py",
+      "generators/freecad_generator.py",
+      "scripts/generate_dataset.py",
+      "scripts/validate_dataset.py",
+      "data/train.jsonl",
+      "data/validation.jsonl",
+      "data/test.jsonl",
+      "data/expanded/train.jsonl",
+      "data/expanded/validation.jsonl",
+      "data/expanded/test.jsonl",
+      "reports/dataset_report.json",
+      "reports/dataset_report.md",
+      "reports/dataset_expansion_report.json",
+      "reports/dataset_expansion_report.md"
+    ],
+    "files_missing": [],
+    "scaffolding_unused": [
+      "data/raw (empty)",
+      "data/processed (empty)",
+      "data_sources/freecad (README only)",
+      "data_sources/build123d (README only)",
+      "data_sources/custom (README only)"
+    ]
+  },
+
+  "dataset_100": {
+    "total": 100,
+    "train": 70,
+    "validation": 20,
+    "test": 10,
+    "malformed": 0,
+    "missing_fields": 0,
+    "duplicate_exact_records": 0,
+    "duplicate_instructions": 0,
+    "duplicate_parameter_sets": 0,
+    "duplicate_expected_geometry": 0,
+    "identical_op_param_sequences": 0,
+    "families": 10,
+    "family_counts": {"mounting_plate": 10, "flange": 10, "shaft": 10, "pipe": 10, "hollow_box": 10, "dumbbell": 10, "table": 10, "bracket": 10, "cone": 10, "washer": 10},
+    "source_distribution": {"synthetic": 100},
+    "reproducible": true,
+    "reproducibility_note": "regeneration with seed 42 is byte-identical for all three splits"
+  },
+
+  "leakage": {
+    "benchmark_100": {
+      "exact_instruction_overlap_train_test": 0,
+      "exact_param_overlap_train_test": 0,
+      "exact_geometry_overlap_train_test": 0,
+      "op_signature_overlap_test_in_train": "10/10 (by design: same family, different dimensions; test measures dimension generalization, not unseen tasks)"
+    },
+    "expanded_677": {
+      "confirmed_exact_leak": [
+        {"test": "user_build_368", "instruction": "Create a round table", "train_twins": ["user_build_7", "user_build_29"]}
+      ],
+      "op_signature_overlap_test_in_train": "9/19 (includes 10 synthetic family tests by design)",
+      "part_name_collisions_across_splits": 0
+    },
+    "previous_zero_leak_claim": "FALSE for the expanded dataset"
+  },
+
+  "freecad_validation": {
+    "engine": "real headless FreeCAD 1.1.1 (OCC 7.8.1)",
+    "criteria": "script executes, shape valid, volume within 1%, bbox within 0.5 mm",
+    "executed": 100,
+    "pass": 100,
+    "fail": 0,
+    "error": 0,
+    "test_examples": {
+      "mounting_plate_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "167.0x98.0x6.0 exact", "result": "PASS"},
+      "flange_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "144.0x144.0x20.0 exact", "result": "PASS"},
+      "shaft_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "24.0x24.0x121.0 exact", "result": "PASS"},
+      "pipe_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "80.0x80.0x69.0 exact", "result": "PASS"},
+      "hollow_box_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "131.0x73.0x60.0 exact", "result": "PASS"},
+      "dumbbell_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "126.0x40.0x40.0 exact", "result": "PASS"},
+      "table_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "169.0x385.0x122.0 exact", "result": "PASS"},
+      "bracket_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "65.0x26.0x123.0 exact", "result": "PASS"},
+      "cone_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "20.0x20.0x48.0 exact", "result": "PASS"},
+      "washer_009": {"exec": "OK", "valid": true, "vol_pct_err": 0.0, "bbox": "34.0x34.0x2.0 exact", "result": "PASS"}
+    },
+    "result_files": ["reports/independent_validation.json", "reports/independent_validation.md"]
+  },
+
+  "cad_ir": {
+    "schema_open": true,
+    "op_type_field": "unconstrained string",
+    "additional_properties": true,
+    "representable_in_ir": ["primitives", "cut", "fuse", "common", "holes", "patterns", "transformations", "sketches", "constraints", "extrude", "revolution", "fillet", "chamfer", "loft", "sweep", "dependencies", "feature_order"],
+    "representability_note": "nominal only - schema does not enumerate the op vocabulary",
+    "executed_by_generator": ["create_box", "create_cylinder", "create_sphere", "create_cone", "create_torus", "cut", "fuse", "fuse_many"],
+    "unsupported_by_generator": ["common", "common_many", "add_pad", "add_hole", "add_pocket", "add_revolve", "add_fillet", "add_chamfer", "add_loft", "add_sweep", "add_polar_pattern", "add_linear_pattern", "mirror_object", "sketch"],
+    "ops_used_in_dataset_100": ["create_box", "create_cone", "create_cylinder", "create_sphere", "cut", "fuse_many"]
+  },
+
+  "generator": {
+    "deterministic": true,
+    "raises_on_unsupported": true,
+    "executable_in_freecad": "100/100",
+    "hardcoded_assumptions": ["primitives only", "axis-angle rotation only", "+Z default axis", "expected_geometry analytic only for primitive-only records"],
+    "missing_error_handling": "n/a - unsupported ops raise, never silently dropped"
+  },
+
+  "library_parts": {
+    "claimed": 3120,
+    "verified_rows": 3120,
+    "categories": 19,
+    "distinct_recipes": 545,
+    "recipe_duplicate_rows": 2575,
+    "rows_with_dims": 2090,
+    "pct_with_dims": 67.0,
+    "sample_50_with_dims": 37,
+    "code_generatable_distinct_recipes": 29,
+    "code_generatable_rows": 446,
+    "contains": ["file path", "feature history (recipe)", "partial dims", "category", "keywords"],
+    "not_stored": ["placements", "sketch geometry", "constraints", "full dimension sets"],
+    "training_class": "B (trainable after transformation)"
+  },
+
+  "build_sequences": {
+    "claimed": 3209,
+    "verified_rows": 3209,
+    "library_learned_rows": 3113,
+    "user_prompt_rows": 96,
+    "distinct_user_prompts": 39,
+    "seq_length_min_median_max": [1, 3, 266],
+    "contains": ["operation order", "parameters (resolved)", "natural-language prompt (user rows)"],
+    "not_stored": ["dependencies", "placements"],
+    "note": "build sequence != training example; only the 96 user-prompt rows are direct text-to-CAD seeds"
+  },
+
+  "composite_tools": {
+    "claimed": 40,
+    "verified_rows": 40,
+    "content": "parameterized reusable op sequences (name, definition JSON, times_used)",
+    "representable_in_ir": true,
+    "training_value": "knowledge only - derived from build sequences, no new geometry"
+  },
+
+  "build123d": {
+    "claimed_concepts": 21,
+    "verified_rows": 21,
+    "parser_tested_snippets": 8,
+    "parser_works": true,
+    "parser_quirk": "fillet emitted before box for one snippet (order not source-relative)",
+    "training_class": "C (knowledge only, freecad_code unknown)",
+    "expanded_records": 19
+  },
+
+  "data_quality_audit": {
+    "benchmark_100": {"A_directly_trainable": 100, "B_transformable": 0, "C_knowledge_only": 0, "D_invalid": 0},
+    "expanded_677": {"A_directly_trainable": 116, "B_transformable": 542, "C_knowledge_only": 19, "D_invalid": 0},
+    "report_files": ["reports/data_quality_audit.json", "reports/data_quality_audit.md"]
+  },
+
+  "qlora_readiness": {
+    "expanded_train": 599,
+    "expanded_validation": 49,
+    "expanded_test": 29,
+    "instruction_chars_mean_max": [118, 219],
+    "output_chars_mean_max": [108, 3956],
+    "max_combined_seq_tokens_est": 1043,
+    "train_with_executable_code": "83/599 (13.9%)",
+    "difficulty_train": {"1": 25, "2": 31, "3": 29, "4": 68, "5": 192, "6": 254},
+    "train_sources": {"freecad_fcstd": 504, "synthetic": 70, "build123d": 19, "user_build": 6},
+    "appropriate_for_first_qlora": false
+  },
+
+  "test_suite": {
+    "claimed": "74/74",
+    "verified": {"passed": 74, "failed": 0, "skipped": 0, "errored": 0},
+    "runtime_s": 23.49
+  },
+
+  "engineering_validity": {
+    "validated": ["code validity", "FreeCAD execution", "geometry validity", "dimensional validity"],
+    "not_claimed": ["engineering validity", "manufacturability", "structural/DFM/FEA/CFD"],
+    "overclaiming_found": false
+  },
+
+  "decision": {
+    "go_no_go": "NO-GO",
+    "scope": "first QLoRA experiment on the current expanded (677) dataset",
+    "blockers": [
+      "train/test leakage: user_build_368 (test) instruction-identical to user_build_7/user_build_29 (train) in data/expanded",
+      "test set not genuinely unseen: 9/19 expanded test recipes (and all 10 benchmark test recipes) appear in train",
+      "only 17.1% of expanded examples (13.9% of train) carry executable FreeCAD code",
+      "generator cannot emit sketch-based ops (pad/pocket/revolve/hole/fillet/patterns), blocking 542 B-class library examples from becoming validated code examples"
+    ],
+    "note": "the 100-example benchmark alone is technically clean (reproducible, 100/100 FreeCAD-validated, no exact leakage) and could support a strictly-scoped code-generation proof-of-concept, but it is not the dataset prepared for training"
+  },
+
+  "summary": {
+    "TOTAL_DATA": "100 benchmark + 677 expanded (677 = 116 A + 542 B + 19 C + 0 D)",
+    "DIRECTLY_TRAINABLE": "100/100 benchmark; 116/677 expanded",
+    "TRANSFORMABLE": "0 benchmark; 542 expanded",
+    "UNUSABLE": "0",
+    "TRAIN": "70 benchmark; 599 expanded",
+    "VALIDATION": "20 benchmark; 49 expanded",
+    "TEST": "10 benchmark; 29 expanded",
+    "DUPLICATES": "0 exact duplicates in benchmark; 2,575 recipe-duplicate library rows",
+    "LEAKAGE": "0 exact in benchmark; 1 confirmed exact leak in expanded (round table)",
+    "FREECAD_VALIDATION": "100/100 PASS (test set 0.0% volume error)",
+    "TEST_SUITE": "74 passed / 0 failed / 0 skipped / 0 errored",
+    "QLORA_READY": "NO",
+    "GO_NO_GO": "NO-GO (expanded set); benchmark-100 alone is PoC-clean"
+  }
+}

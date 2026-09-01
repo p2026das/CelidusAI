@@ -185,9 +185,53 @@ launcher server instead of the in-FreeCAD dock:
    Clicking **Fix** rebuilds the model with the corrected dimension.
 4. The driver macro runs in the FreeCAD GUI and measures your geometry after every batch.
 
+**Modify the same design:** after a build completes, the launcher switches to
+**Modify ▸** mode — type a follow-up like *"make it bigger"*, *"change the color to
+red"*, *"drill a 12 mm hole through it"*, or *"move it up 20 mm"* and CelidusAI edits
+**the existing model in place** (no document reset, no rebuild-from-scratch). The
+model is told exactly which objects are in the document, so it targets them with
+`edit_existing` / `move_by` / `add_hole` / `add_fillet` / `set_color` / … instead of
+recreating the part. You can chain as many modifications as you like, or click
+**New design** to start over.
+
 > The server locates FreeCAD via the `FREECAD_EXE` env var (or a default path) and
 > launches it so the driver macro can build models. Flags: `--provider mock|openai|
 > openrouter|anthropic|mistral`, `--port 8123`, `--no-launch`.
+
+**Learns from FreeCAD's example library.** On startup the server mines every
+`.FCStd` in FreeCAD's `data/examples` folder (zip + `Document.xml`, no FreeCAD
+needed) and stores each one's feature recipe, real dimensions and design
+signature in `~/.celidusai/memory.db`. That knowledge is used three ways: a
+**DESIGN PRIMER** (feature idioms + dimension percentiles per tool
+— min/median/max with sample counts, aggregated across every learned part) is
+injected into the model's system prompt so new builds start from real-world
+proportions;
+future builds that match an example's feature signature get a
+`PATTERN_KNOWN_ISSUE` warning naming the example; and the example recipes feed
+the self-authoring composite-tool miner alongside your own builds. Learning is
+idempotent (per-file content hash) and bounded
+(`CELIDUSAI_MAX_LEARNED_TOOLS`, `CELIDUSAI_EXAMPLE_TOOL_CAP`); point it
+elsewhere with `CELIDUSAI_EXAMPLES_DIR` and inspect what it learned via
+`GET /api/insights` or re-run the scan with `POST /api/learn/examples`.
+
+**Learns from the FreeCAD community parts library.** Beyond the built-in
+examples, the server continuously trains on the 3,200+ parts of the
+[FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library) repo — in the
+background, without ever cloning it. A one-time GitHub API snapshot of the
+repo's file tree (`fclib_tree.json`) lists every part; they download one at a
+time from `raw.githubusercontent.com`, are parsed with the same .FCStd
+miner, and are stored with their **category + keywords** derived from the
+path (e.g. `Architectural Parts/Bathroom/Cabinet_sink.FCStd` → category
+*Architectural Parts*, keywords *bathroom, cabinet, sink*). That knowledge
+feeds the same DESIGN PRIMER, so a request like *"kitchen sink cabinet"*
+also gets a **RELATED DESIGNS** section naming the similar parts already
+learned — with their proportions — and the shared idioms join the
+self-authoring tool library. Learning is resumable (git blob hashes make
+every part idempotent — restarts never re-download), polite (batched,
+paced rounds), and capped per run (`CELIDUSAI_LIBRARY_PARTS_MAX`, default
+150 new parts per server run; `POST /api/library/learn` continues).
+Progress shows in the launcher and via `GET /api/library/status`; tune with
+`CELIDUSAI_LIBRARY_TREE`, `CELIDUSAI_LIBRARY_DIR`, `CELIDUSAI_LIBRARY_BATCH`.
 
 ## ⚙️ Configuration
 

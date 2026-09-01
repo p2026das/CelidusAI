@@ -1,0 +1,529 @@
+{"part": "mounting_plate_000", "split": "train", "status": "pass_execution_only", "error": "volume_mismatch: "}
+{"part": "mounting_plate_002", "split": "train", "status": "pass_execution_only", "error": "volume_mismatch: "}
+{"part": "mounting_plate_003", "split": "train", "status": "pass_execution_only", "error": "volume_mismatch: "}
+{"part": "flange_001", "split": "train", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "flange_003", "split": "train", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "flange_005", "split": "train", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "flange_006", "split": "train", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "shaft_001", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "shaft_002", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "shaft_004", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "shaft_005", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "shaft_006", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "pipe_000", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "pipe_003", "split": "train", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "dumbbell_000", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_001", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_002", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_003", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_004", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_005", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_006", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: "}
+{"part": "table_000", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_001", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_002", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_003", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_004", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_005", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_006", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "bracket_000", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "bracket_001", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "bracket_002", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR"}
+{"part": "bracket_003", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "bracket_004", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "bracket_005", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "bracket_006", "split": "train", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "washer_003", "split": "train", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "user_build_4", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; volume_mismatch: "}
+{"part": "user_build_30", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: ; volume_mismatch: "}
+{"part": "user_build_33", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; volume_mismatch: "}
+{"part": "ArchDetail", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Bathroom_cabinet_sink", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Precast_Beam_for_Slabs_BIM_Parametric", "split": "train", "status": "pass", "error": ""}
+{"part": "Profile HEA", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Bedroom_closet", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Beds", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "FCBL_bed_double", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "FCBL_nightstand_wall_hung", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Canal block", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Simple door", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Double glass doors with handles and transom", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Simple glass door with handles and transom", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Double doors with shutters and trim", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Single door with shutters and trims", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Single door with shutters, transom and trim", "split": "train", "status": "pass", "error": ""}
+{"part": "Double doors with transom and trims", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Doors_windows", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Doors_windows_module_01", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Air conditionning", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Fountain", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "80x80x8cm shower box", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "ShowerPad1x1m", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "ShowerPad2x1.2m", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Wall-Hung-Toilets", "split": "train", "status": "pass", "error": ""}
+{"part": "WallHungBidet", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "WallHungToilet", "split": "train", "status": "pass", "error": ""}
+{"part": "Kitchen_cabinet_base", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Kitchen_cabinet_sink", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Kitchen_cabinet_superior", "split": "train", "status": "pass", "error": ""}
+{"part": "Kitchen_cabinet_vertical", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "FCBL_light_pendant_TM", "split": "train", "status": "pass", "error": ""}
+{"part": "FCBL_chair", "split": "train", "status": "pass", "error": ""}
+{"part": "FCBL_chair_upholstered", "split": "train", "status": "pass", "error": ""}
+{"part": "Rectangular_center_table", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Sofa_Armchair", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "FCBL_street_lamp_post", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "steel-sheets-2000mm", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "SolarTubes", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Window_casement_parametric", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Editable_structural_glazing", "split": "train", "status": "pass", "error": ""}
+{"part": "BIMExample", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "2-5inch-Disk-Drive-7mm-SATA", "split": "train", "status": "pass", "error": ""}
+{"part": "3-5inch-Disk-Drive-SATA", "split": "train", "status": "pass", "error": ""}
+{"part": "Generic_MICRO_SD_CARD", "split": "train", "status": "pass", "error": ""}
+{"part": "Generic_SD_card", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "SD_card", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "USB & SD Holder", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "soporte webcam", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "battery-holder-4-AAA", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "battery-holder-6F22", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; radius_mismatch: no cylinder/edge/bbox radius matches; radius_mismatch: no cylinder/edge/bbox radius matches; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "battery-holder-8-AAA", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "EmergencyButton_LAY37", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "Metal_Box_Aliexpress_170x130x80", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "RND_455_00135", "split": "train", "status": "pass", "error": ""}
+{"part": "RND_455_00194", "split": "train", "status": "pass", "error": ""}
+{"part": "endstop-v1-2-makerbot", "split": "train", "status": "pass", "error": ""}
+{"part": "endstop", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "endstopsmall", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "microswitch-ESS05-EGE", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "CatNozzle", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Hotend-3d-printer", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=2)"}
+{"part": "Lerge_V5_heatblock", "split": "train", "status": "pass", "error": ""}
+{"part": "MK8", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "j-head", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "motor-dfrobot-GB37Y3530-45.8EN", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "IRM-60 ST power supply", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "servo_rod_100mm", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Emax-es08A", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "servo-screw-1.7x6.2mm", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: "}
+{"part": "Futaba3003-bottom-bolt", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "Futaba3003-horn-bolt-short-version", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Futaba3003-rounded-horn", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Futaba3003-shaft-bolt", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Futaba3003", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Servo sg90", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: ; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "SM-S4303R-2-arms-big-horn", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "SM-S4303R-2-arms-small-horn", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "SM-S4303R-bottom-screws", "split": "train", "status": "pass", "error": ""}
+{"part": "SM-S4303R-horn-screw", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "SM-S4303R-shaft-screw", "split": "train", "status": "pass", "error": ""}
+{"part": "SM-S4303R", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Winch-Model1-Cable-Guide", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Winch-Model1-Horizontal-roll", "split": "train", "status": "pass", "error": ""}
+{"part": "Winch-Model1-Mounting-Plate", "split": "train", "status": "pass", "error": ""}
+{"part": "Winch-Roll-Metal-Cable", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Fan_Parametric", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "blower-50x50mm", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "fan-50x50mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "DA-40-XXX-TCA", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "DA-63-XXX-TCA", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "DA-XX-XXX-TCA show", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Foot", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Antenna-GNSS-STA-901A", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "Baterry 9 volts", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "Parametric_LiPo", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "arduinounopcb", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Nano-Rev3_0", "split": "train", "status": "pass", "error": ""}
+{"part": "arduino-mega", "split": "train", "status": "pass", "error": ""}
+{"part": "freaduino-uno", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "pololu-A500", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "ramps-1.4", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "bus_pirate", "split": "train", "status": "pass", "error": ""}
+{"part": "cubieboard2", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "nano_expansion_shield", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Nordic NRF24L01_plus", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: ; angle_mismatch: max cylindrical arc span; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "smart-lcd-ramps", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "SW_SPST_FSMSM", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "sw_smd_6.0x3.8", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Electronic_Button", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "PushButton-OnOff-Judco_40-4520-00", "split": "train", "status": "pass", "error": ""}
+{"part": "cherry-mx-basic", "split": "train", "status": "pass", "error": ""}
+{"part": "pushbutton-mini", "split": "train", "status": "pass", "error": ""}
+{"part": "pushbutton-right-angle", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Buzzer", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Wide-170-Angle-Raspi-Camera", "split": "train", "status": "execution_failed", "error": "execution_error: OCCDomainError: creation of cylinder failed"}
+{"part": "603 cap on pad", "split": "train", "status": "pass", "error": ""}
+{"part": "C_0402", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "capsmd4x3", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: "}
+{"part": "capsmd6x7", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "3-5mm-audio-jack", "split": "train", "status": "pass", "error": ""}
+{"part": "rj45-ethernet-PCB-with-leds", "split": "train", "status": "pass", "error": ""}
+{"part": "hdmi-connector", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "sata-data", "split": "train", "status": "pass", "error": ""}
+{"part": "rj11", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "terminal block 2 pin", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "USB-2_0-type-A-Dual-Stacked-jack-PCB", "split": "train", "status": "pass", "error": ""}
+{"part": "USB-2_0-type-B-jack-PCB", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "mini-usb-b-female-smd", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "USB-micro-B", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dupont-2_54mm-female-connector", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "3pin-buckled-female-2.54mm-connector", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "3pin-female-2.54mm-connector", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "housing-2-54mm-2p", "split": "train", "status": "pass", "error": ""}
+{"part": "jack_DC_2.1mm_PCB", "split": "train", "status": "pass", "error": ""}
+{"part": "pcb-terminal-block-female-1x2", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "pcb-terminal-block-female-1x6", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "terminal-block-male-straight-4-ways", "split": "train", "status": "pass", "error": ""}
+{"part": "xtal-smd-10x4x3mm", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "xtal-through-hole", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "DO-214AC", "split": "train", "status": "pass", "error": ""}
+{"part": "SOD-323", "split": "train", "status": "pass", "error": ""}
+{"part": "Display 7 segmentos", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "lcd-4x20-backlight", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "2-4_tft_spi_240x320", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "3.5_RPi_tft_display_spi_480x320", "split": "train", "status": "pass", "error": ""}
+{"part": "Fan CoolMaster 70mmx70mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "Support Fan CoolMaster 70mmx70mm", "split": "train", "status": "pass", "error": ""}
+{"part": "Fiducial-1", "split": "train", "status": "pass", "error": ""}
+{"part": "f1812-505k", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; volume_mismatch: "}
+{"part": "fuse-MF-R1100", "split": "train", "status": "pass", "error": ""}
+{"part": "1x6-female-pin-header", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "2x5-pin-box-header-male-right-angle", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "1x2-male-pin-header-right-angle", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "1x3-male-pin-header-right-angle-type-II", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "parametric_male-pin-right-angle", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "1x10-male-pin-header", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "2x1-male-pin-header", "split": "train", "status": "pass", "error": ""}
+{"part": "2x1-male-pin-header-2mm-pitch", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "heat-sink-8x6x5mm", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "14SOIC-N", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "DFN-2523-6", "split": "train", "status": "pass", "error": ""}
+{"part": "DFN-3030-8", "split": "train", "status": "pass", "error": ""}
+{"part": "FTDI-QFN-64", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "MSOP-8", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "PQFP-32", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "PVQFN16", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "QFN16", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "QFN20-5x4", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "SOT-563", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "TQFP-144-IPC-MD", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "WSON-6", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "xtal-2016", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "xtal-3_2x2_5", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Inductive-Proximity-Sensor", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "L_4040", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "LED_0603", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Led chip", "split": "train", "status": "pass", "error": ""}
+{"part": "Led module Support", "split": "train", "status": "pass", "error": ""}
+{"part": "RGB-led-5mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "T1_34", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: ; radius_mismatch: no cylinder/edge/bbox radius matches; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "bargraph", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "led-3mm-long", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "led-5mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Microchip ATMEL328P", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "FAULHABER_2342L-012CPR", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "DC_Gear_Motor_37mm", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "DCMotorMabuchi14", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "DCMotorMabuchi14EncoderFull", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "DCMotorMabuchi14WormEncoder", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "DCMotorMabuchi14withWorm", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: ; volume_mismatch: "}
+{"part": "EncoderCircuit", "split": "train", "status": "pass", "error": ""}
+{"part": "PlasticWorm", "split": "train", "status": "pass", "error": ""}
+{"part": "Motor-CC-6V-Servo-2", "split": "train", "status": "pass", "error": ""}
+{"part": "Motor-CC-6V", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "Pololu-298_1-6V", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "Yellow_gearmotor_L", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Yellow_wheel_65mm", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "28BYJ-48", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: "}
+{"part": "28BYJ-48_2_arms_horn", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "28BYJ-48_gear_horn", "split": "train", "status": "pass", "error": ""}
+{"part": "EM-286", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "NEMA_17_with_connector", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Nema-17_Mount_Bracket", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "NEMA-17_Stepper_Motor_26mm_with_connector", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "NEMA-17_Stepper_Motor_40mm_with_connector", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "NEMA-17_Stepper_Motor_47mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "NEMA-23_Stepper_Motor", "split": "train", "status": "pass", "error": ""}
+{"part": "Mini vacuum pump", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "LMV358IDGKR", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "SHARP-0A41SK", "split": "train", "status": "pass", "error": ""}
+{"part": "SHARP-2Y0A02", "split": "train", "status": "pass", "error": ""}
+{"part": "Photoresistor", "split": "train", "status": "pass", "error": ""}
+{"part": "Core", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Rotor", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Wiper", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Final", "split": "train", "status": "pass", "error": ""}
+{"part": "Wiper", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Potentiometer", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "R_0402", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; volume_mismatch: "}
+{"part": "R_Array_4x0603", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Array chip resistor 103", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "rotary-resistor-M64W103KB40", "split": "train", "status": "pass", "error": ""}
+{"part": "DIP 28", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "RLEIL RL3-4T125 55", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "RoundRockerSwitch", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Microswitch_SPDT_Horizontal_L", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Mini Rocker Switch red led", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Mini Rocker Switch", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "interruptor conmuntador 1P2T PCB ", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Sliding_switch", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "slide-sw-spdt-right-angle", "split": "train", "status": "pass", "error": ""}
+{"part": "SOT23-3", "split": "train", "status": "pass", "error": ""}
+{"part": "TO-92-2", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; volume_mismatch: "}
+{"part": "mosfet-P55NF06L", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "HC-SR04", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; angle_mismatch: max cylindrical arc span; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "MaxSonar-MB1010", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "EngineBlock", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Button_Proudly_made_by_a_Maker", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Block_and_3_pile_assembly", "split": "train", "status": "pass", "error": ""}
+{"part": "Footing", "split": "train", "status": "pass", "error": ""}
+{"part": "Googly_eyes", "split": "train", "status": "pass", "error": ""}
+{"part": "Inserto tapa lboxx", "split": "train", "status": "pass", "error": ""}
+{"part": "Inkscape", "split": "train", "status": "pass", "error": ""}
+{"part": "Manjaro1", "split": "train", "status": "pass", "error": ""}
+{"part": "Manjaro2", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Qupzilla", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Lego basic Doll", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "lac-can-400ml", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "button", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "cap", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "tire", "split": "train", "status": "pass", "error": ""}
+{"part": "Dir_A", "split": "train", "status": "pass", "error": ""}
+{"part": "Dir_E", "split": "train", "status": "pass", "error": ""}
+{"part": "Jante-Arriere", "split": "train", "status": "pass", "error": ""}
+{"part": "Jante-Avant", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "beer_bottle", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "cup", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; volume_mismatch: "}
+{"part": "euro-coin", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "key-model-1", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "lego_brick", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "oven-aluminum-plate", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "plastic_bottle", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "plastic_part_PcBox", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "drawing-pin-with-cover", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "raspberry-vesa-support", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "soft-drink-can", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: "}
+{"part": "Circular_duct_reduction", "split": "train", "status": "pass", "error": ""}
+{"part": "Circular_bend_reduction", "split": "train", "status": "pass", "error": ""}
+{"part": "Duct_curved_circular_complete", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Duct_linear_circular_complete", "split": "train", "status": "pass", "error": ""}
+{"part": "Duct_linear_circular_oval_complete", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Duct_flex_complete", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Duct_linear_oval_complete", "split": "train", "status": "pass", "error": ""}
+{"part": "Chamfered_rectangular_bend", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Extended_retangular_bend", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Radius_elbow_transition", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Duct_curved_rectangular_complete", "split": "train", "status": "pass", "error": ""}
+{"part": "Duct_curved_rectangular_circular_complete", "split": "train", "status": "pass", "error": ""}
+{"part": "Duct_linear_rectangular_circular_complete", "split": "train", "status": "pass", "error": ""}
+{"part": "Duct_curved_rectangular_oval_complete", "split": "train", "status": "pass", "error": ""}
+{"part": "ElectricStoveTop_900x600mm", "split": "train", "status": "pass", "error": ""}
+{"part": "Fridge_600x600x2000mm", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "KitchenHood_900mm", "split": "train", "status": "pass", "error": ""}
+{"part": "LaundryMachine_600mm", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "Microwave_builtIn", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Oven_builtIn", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Refrigerator", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Stove", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Washing_machine", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "TV_50inches", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "SingleBed_900x2000mm", "split": "train", "status": "pass", "error": ""}
+{"part": "double bed 140x195cm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Adirondack Chair", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "ModernChair (60 x 68 x 102 cm WDH)", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "SimpleChair", "split": "train", "status": "pass", "error": ""}
+{"part": "Dolce_Gusto_type_capsule", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "IKEA_Lack_550_550_450", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "IKEA_Lack_900_550_450", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Lumber_coffee_table", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "Footer_Type_U_L70", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "PPA100", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "SAE380_80_2", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "SAET200_L64_H83", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Digital_caliper", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "Hinge_200", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Diamond", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "cabinet_lock_40x42mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Cloud_shelf", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Generic kitchenette cabinet", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Generic open cabinet", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: ; volume_mismatch: "}
+{"part": "GenericDrawers_1000x600x900mm", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=2)"}
+{"part": "GenericTable_1x2m", "split": "train", "status": "pass", "error": ""}
+{"part": "WoodArt Ejercicio 001", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "WoodArt Ejercicio 002", "split": "train", "status": "pass", "error": ""}
+{"part": "WoodArt Ejercicio 003", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Wooden Folding Table", "split": "train", "status": "pass", "error": ""}
+{"part": "back-member_bottom", "split": "train", "status": "pass", "error": ""}
+{"part": "back-member_vertical-2", "split": "train", "status": "pass", "error": ""}
+{"part": "corner-block_front-bottom-left", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: Line through identical points"}
+{"part": "door-brasket-small", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "door-cam-mir", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "door-hinge-holder", "split": "train", "status": "pass", "error": ""}
+{"part": "door-hinge", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "door-keeper", "split": "train", "status": "pass", "error": ""}
+{"part": "door-lever-holder", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "door-lever-lock", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "door-lever", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "door-rod-holder-small", "split": "train", "status": "pass", "error": ""}
+{"part": "door-rod-ring", "split": "train", "status": "pass", "error": ""}
+{"part": "door-sealing-2", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "door-tongue", "split": "train", "status": "pass", "error": ""}
+{"part": "front-member_bottom", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "front-member_vertical-2", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "wall_side", "split": "train", "status": "pass", "error": ""}
+{"part": "wall_top", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Pallet_EUR_1", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Trapezoidal_ thread", "split": "train", "status": "pass", "error": ""}
+{"part": "CrankShaft", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "608ZZ_Ball_Bearing", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "623ZZ_Ball_Bearing", "split": "train", "status": "pass", "error": ""}
+{"part": "624ZZ_Ball_Bearing", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "6201-2RS_Ball_Bearing", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "F623ZZ_Ball_Bearing", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: "}
+{"part": "LMK10luu", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "LinearSlide-MGN12-Rail", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "LinearSlide-MGN12C", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "LinearSlide-MGN5-Block", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "LinearSlide-MGN7-12x-Block", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "LinearSlide-MGNx-XX-Rail", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "parametric_axial_bearing", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Parametric_Ball_Bearing", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Plate Wheel simplex 1 ½ x 1", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Sprocket ANSI duplex 1 ¼x¾", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Sprocket ANSI simplex 1½x1", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Beam-coupling-5mm-5mm", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "Beam-coupling-8mm-5mm", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "HBS", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "HBS_Tuerca", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "Body", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "PF15_body", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "PF15_dock", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "PF15_plug", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "PF15_sprat", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "PF15_sprat_ring", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "LED_holder", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; dimension_mismatch: "}
+{"part": "LED_holder_plug", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Wall anchor", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Cuerpo", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x10", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "ISO10642_Hex_Socket_Countersunk_Head_Screw_M3x12", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "ISO4017_Hex_Head_Cap_Screw_M6x25", "split": "train", "status": "execution_failed", "error": "execution_error: OCCError: BRep_API: command not done"}
+{"part": "Screw M1,6x10 ISO4762 8,8 A2K", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "ISO7380_Hex_Socket_Button_Head_Screw_M5xXX", "split": "train", "status": "pass", "error": ""}
+{"part": "ISO7380_Hex_Socket_Button_Head_Screw_M6x12", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "Screw tornillo screwdriver flat  M3x12 ", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "ISO4032_Hex_Nut_M10", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "ISO4032_Hex_Nut_M3", "split": "train", "status": "pass", "error": ""}
+{"part": "Nut Tuerca M3", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "Nyloc-Nut_M3", "split": "train", "status": "execution_failed", "error": "execution_error: ValueError: Null shape"}
+{"part": "T-slot_2020_round_roll-in_nut_M3", "split": "train", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "DIN471_CLASS_A_M10RetainingRings", "split": "train", "status": "pass", "error": ""}
+{"part": "DIN471_CLASS_A_M16RetainingRings", "split": "train", "status": "pass", "error": ""}
+{"part": "DIN471_CLASS_A_M18RetainingRings", "split": "train", "status": "pass", "error": ""}
+{"part": "DIN471_CLASS_A_M22RetainingRings", "split": "train", "status": "pass", "error": ""}
+{"part": "DIN471_CLASS_A_M24RetainingRings", "split": "train", "status": "pass", "error": ""}
+{"part": "SK8 SC8UU 8mm Linear Rail Shaft Support", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "SKxx Linear Rail Shaft Support", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "DowelPin_4mm_L4mm_setscrew_M3", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "ShaftCoupler_4mm_to_3mm_setscrew_M3", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Zaxis_coupling_5x8mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Hex-Standoff-M3-12mm-Male-Female", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "DIN463_M10TabWasher", "split": "train", "status": "pass", "error": ""}
+{"part": "TR8x1,5_Zaxis_thread", "split": "train", "status": "pass", "error": ""}
+{"part": "L-shape_brackets", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "L_shaped_5_holes", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Straight_brackets", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "KFL08", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "KP08", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "LM8UU", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "LMXXXUU", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement; angle_mismatch: max cylindrical arc span"}
+{"part": "SC8UU", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement; angle_mismatch: max cylindrical arc span"}
+{"part": "SCXXXUU", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement; angle_mismatch: max cylindrical arc span"}
+{"part": "SHF08", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "SK08", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=1)"}
+{"part": "SKXX", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "T_type_square_nut", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "T8_housing_bracket", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "T8_leadscrew_150mm", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "T8_antibacklash_nut", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "T8_Flange_nut", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span; unverified: no axis measurement"}
+{"part": "Profile 20-4040", "split": "train", "status": "pass_execution_only", "error": "angle_mismatch: max cylindrical arc span"}
+{"part": "Profile Bosh 30x30mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Profile-20x20-B-Type_Slot6_A", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "Profile-20x40-B-Type_Slot6", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "Profile-30x60-B-Type_Slot8", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Profile-40x80L-I-Type_Slot8", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "T-slot_20x20_90_joint", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; dimension_mismatch: "}
+{"part": "makerbeam_bracket_corner", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "makerbeam_profile", "split": "train", "status": "pass", "error": ""}
+{"part": "TS35", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "GT2Pulley-V2", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "GT2Pulley-V3", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "GT2Pulley", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "GT2_16T", "split": "train", "status": "pass", "error": ""}
+{"part": "M3X3", "split": "train", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "feeder_pulley_9mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Racor", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "cable-chain-link-25_5x16x12_5mm", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; radius_mismatch: no cylinder/edge/bbox radius matches"}
+{"part": "Base", "split": "train", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Flapper LHS", "split": "train", "status": "pass_execution_only", "error": "unverified: no axis measurement; angle_mismatch: max cylindrical arc span"}
+{"part": "hole_through", "split": "train", "status": "pass", "error": ""}
+{"part": "fillet", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "chamfer", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "counterbore_hole", "split": "train", "status": "pass", "error": ""}
+{"part": "countersink_hole", "split": "train", "status": "pass", "error": ""}
+{"part": "polar_pattern", "split": "train", "status": "pass", "error": ""}
+{"part": "grid_pattern", "split": "train", "status": "pass", "error": ""}
+{"part": "slot", "split": "train", "status": "pass", "error": ""}
+{"part": "revolve", "split": "train", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "loft", "split": "train", "status": "pass", "error": ""}
+{"part": "shell", "split": "train", "status": "pass", "error": ""}
+{"part": "sweep", "split": "train", "status": "pass", "error": ""}
+{"part": "emboss_text", "split": "train", "status": "pass", "error": ""}
+{"part": "polygon_prism", "split": "train", "status": "pass", "error": ""}
+{"part": "offset_sketch", "split": "train", "status": "pass", "error": ""}
+{"part": "spline_profile", "split": "train", "status": "pass", "error": ""}
+{"part": "rounded_plate", "split": "train", "status": "pass", "error": ""}
+{"part": "flange_007", "split": "validation", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "shaft_008", "split": "validation", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "pipe_007", "split": "validation", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "dumbbell_007", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "dumbbell_008", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "table_007", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "table_008", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "bracket_007", "split": "validation", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR"}
+{"part": "bracket_008", "split": "validation", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR; count_mismatch: measured bore count"}
+{"part": "washer_008", "split": "validation", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "IgnusNutMount", "split": "validation", "status": "invalid_shape", "error": "shape not valid or no solids (count=2)"}
+{"part": "Rib AB", "split": "validation", "status": "pass_execution_only", "error": "unverified: no axis measurement"}
+{"part": "PartDesignExample", "split": "validation", "status": "pass", "error": ""}
+{"part": "Generic siphoned box", "split": "validation", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "PVC 90d Elbow 32mm", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "PVC Tee 32mm", "split": "validation", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: "}
+{"part": "Water tank 500L flat", "split": "validation", "status": "invalid_shape", "error": "shape not valid or no solids (count=0)"}
+{"part": "Water tank 500L", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: ; angle_mismatch: max cylindrical arc span"}
+{"part": "quad_robot_body_top", "split": "validation", "status": "execution_failed", "error": "no_shape: no shape"}
+{"part": "4mm Pole Nock and 3mm Pin Nock", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "Parametric_terrain", "split": "validation", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "mounting_plate_009", "split": "test", "status": "pass_execution_only", "error": "volume_mismatch: "}
+{"part": "flange_009", "split": "test", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "pipe_009", "split": "test", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "dumbbell_009", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: "}
+{"part": "table_009", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "bracket_009", "split": "test", "status": "pass_execution_only", "error": "unverified: no measurable path in IR; unverified: no measurable path in IR; dimension_mismatch: ; unverified: no measurable path in IR"}
+{"part": "washer_009", "split": "test", "status": "pass_execution_only", "error": "count_mismatch: measured bore count"}
+{"part": "user_build_1", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; count_mismatch: feature/occurrence count"}
+{"part": "user_build_2", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; count_mismatch: feature/occurrence count"}
+{"part": "user_build_3192", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: ; count_mismatch: feature/occurrence count"}
+{"part": "user_build_3194", "split": "test", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; dimension_mismatch: ; dimension_mismatch: ; volume_mismatch: "}
+{"part": "user_build_6", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; volume_mismatch: "}
+{"part": "user_build_3185", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "user_build_3189", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; volume_mismatch: "}
+{"part": "user_build_3190", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; volume_mismatch: "}
+{"part": "user_build_3196", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "user_build_3198", "split": "test", "status": "pass_execution_only", "error": "dimension_mismatch: ; dimension_mismatch: "}
+{"part": "user_build_3208", "split": "test", "status": "pass_execution_only", "error": "hole_diameter_mismatch: bore(s) with diameter within tolerance; volume_mismatch: "}
+{"part": "user_build_35", "split": "test", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; count_mismatch: feature/occurrence count"}
+{"part": "user_build_57", "split": "test", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; count_mismatch: feature/occurrence count"}
+{"part": "user_build_211", "split": "test", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; count_mismatch: feature/occurrence count"}
+{"part": "user_build_3207", "split": "test", "status": "pass_execution_only", "error": "radius_mismatch: no cylinder/edge/bbox radius matches; count_mismatch: feature/occurrence count"}

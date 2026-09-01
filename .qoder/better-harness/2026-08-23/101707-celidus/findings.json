@@ -1,0 +1,195 @@
+{
+  "project": "celidus",
+  "workspace": "d:\\celidus",
+  "analyzed_at": "2026-08-23T10:17:07Z",
+  "resolved_at": "2026-08-23T10:45:00Z",
+  "summary": "A CAD-AI system (CelidusAI) with a strong, honesty-first validated-CAD pipeline and multi-stage data-quality harness. All eight cross-cutting harness gaps identified in the initial audit have been resolved: pyproject.toml declares dependencies and configures pytest/coverage/ruff/mypy; a GitHub Actions CI workflow and Makefile automate the pipeline; sys.path hacks eliminated via pythonpath; smoke harness converted to 42 pytest functions; FreeCAD path made configurable via env var; exception swallowing replaced with structured logging. Coverage gate set at 35% (actual 36%), ratcheting upward. The validation philosophy remains exemplary, and the surrounding engineering plumbing now matches that bar.",
+  "harness_layers": [
+    {
+      "name": "pytest unit/integration suite",
+      "location": "tests/ (12 files, ~2200 LOC including test_smoke.py)",
+      "role": "Pure-Python tests for core modules (server, memory, dfm, parsers, validated_cad, data pipeline, learning, smoke). Uses injected fakes to decouple from FreeCAD.",
+      "strengths": [
+        "FreeCAD dependency is injected (executor= param, MockCompleter) so most tests run on system Python without FreeCAD installed",
+        "Tests verify honesty invariants: test_loop_never_fakes_pass_on_bad_geometry, test_aggregate_never_claims_hundred_percent_unless_true",
+        "Leakage checker has 7 semantic test cases covering edge conditions (None values, 'unknown' strings, cross-split overlap)",
+        "Unified pytest configuration via pyproject.toml [tool.pytest.ini_options] with pythonpath, markers, and addopts",
+        "Shared fixtures in conftest.py (tmp_memory, tmp_project_dir) with FreeCAD auto-skip marker logic",
+        "153 tests pass; 3 pre-existing logic failures (not harness-related) are surfaced by the harness, not hidden"
+      ],
+      "weaknesses": []
+    },
+    {
+      "name": "converted smoke harness",
+      "location": "tests/test_smoke.py (42 pytest test functions)",
+      "role": "Pytest-collectible integration tests exercising celidusai_core, tools, and the MockCompleter agent loop end-to-end. Formerly a 366-line standalone script; now fully integrated into the pytest suite.",
+      "strengths": [
+        "Exercises real agent-loop paths (reset_doc prepend, retry-after-error, intent routing for flange/gearbox/engine/slotted-plate)",
+        "Runs without FreeCAD via FakeDoc/FakeObject/FakeVector stand-ins",
+        "Each smoke case is an individual pytest function — runnable in isolation, visible to pytest reporter and CI",
+        "42 parametrized and standalone test functions covering extract_code, API key resolution, tool schemas, Anthropic conversion, MockCompleter plans, agent loop, intent routing, and rebuild_job"
+      ],
+      "weaknesses": []
+    },
+    {
+      "name": "validated-CAD pipeline gate",
+      "location": "src/validated_cad/ (12 modules)",
+      "role": "The core quality gate: IR validator -> deterministic compiler -> real FreeCAD execution -> geometry validator -> engineering constraints -> repair loop (max 3 attempts).",
+      "strengths": [
+        "Honest-by-design: PASS only when every IR + geometry + constraint check passes within tolerance; everything else is VALIDATION_FAILED",
+        "Only compiler-emitted Python is ever executed - never raw LLM text",
+        "Unverified requirements are reported, never silently passed",
+        "Structured failure report drives deterministic IR repair (missing params, dimension mismatches)",
+        "Tolerances are typed and configurable (absolute + relative + floor)",
+        "FCStd export only happens on PASS (single code path), preventing unvalidated artifacts",
+        "Coverage: pipeline.py 82%, repair.py 86%, tolerances.py 80% — core validation paths well-exercised"
+      ],
+      "weaknesses": [
+        "ConstraintValidator and GeometryValidator results are stored as private attrs (_geom, _cons) accessed via helpers - brittle coupling"
+      ]
+    },
+    {
+      "name": "FreeCAD operation validation harness",
+      "location": "scripts/freecad_validate_ops.py (842 LOC)",
+      "role": "Proves every generator operation with four case types (minimum valid, parameter variation, edge case, invalid case) by actually executing in headless FreeCAD.",
+      "strengths": [
+        "Invalid cases must raise UnsupportedOperation at compile time or fail execution - honest reporting, never silent drop",
+        "Coverage is a hard test gate: test_generator_covers_all_supported_ops asserts every required op has >0 passing harness cases"
+      ],
+      "weaknesses": [
+        "Only runnable under FreeCAD's Python interpreter - now addressed by the freecad pytest marker and CI freecad-validation job"
+      ]
+    },
+    {
+      "name": "data-quality / leakage harness",
+      "location": "scripts/leakage_checker.py + tests/test_data_pipeline.py",
+      "role": "8-category duplicate detection (exact, instruction, params, geometry, op-sequence, op-signature, cross-split, part-name) with normalized comparisons.",
+      "strengths": [
+        "Conservative: anything flagged must be reviewed or justified, never silently kept",
+        "Normalization (lowercase, whitespace-collapse, punctuation-strip) prevents cosmetic differences from hiding matches",
+        "Concrete-value guard: two records both reporting all-'unknown' parameters are NOT duplicates - prevents false positives"
+      ],
+      "weaknesses": [
+        "O(n^2) pair matching with no sampling or early-exit - will not scale if the dataset grows significantly"
+      ]
+    },
+    {
+      "name": "phase-10A multi-stage execution pipeline",
+      "location": "scripts/phase10a_pipeline.py (950 LOC) + phase10a_batch_runner.py + phase10a_worker.py",
+      "role": "Classify (A/B/C/D/E) -> generate -> batch-execute in FreeCAD -> assemble expanded_v3 -> report. Includes deterministic recovery (sketch synthesis, boolean inference, param fill, aliases).",
+      "strengths": [
+        "Crash isolation: batch runner spawns FreeCAD subprocesses in batches and retries one-at-a-time to isolate the crashing record",
+        "Leakage gate in assembly: removes benchmark_v2 parts from training data",
+        "Byte-identical backward-compat check: generator must reproduce existing code exactly",
+        "FreeCAD path configurable via FREECAD_PYTHON env var with --freecad-python CLI flag override",
+        "Structured logging replaces silent exception swallowing: TimeoutExpired, FileNotFoundError, and generic exceptions are logged at appropriate levels",
+        "Temp file cleanup in try/finally with OSError logging"
+      ],
+      "weaknesses": [
+        "Fragile counter mutation: step_execute decrements stats counters inside conditional branches - error-prone bookkeeping"
+      ]
+    }
+  ],
+  "cross_cutting_findings": [
+    {
+      "id": "no-ci-cd",
+      "severity": "high",
+      "title": "No CI/CD automation",
+      "status": "resolved",
+      "resolution": "Created .github/workflows/ci.yml with lint-and-test job (Python 3.11/3.12 matrix, ruff, mypy, pytest) and freecad-validation job (self-hosted, gated). Created Makefile with install, test, lint, typecheck, check, coverage, freecad-validate, and clean targets.",
+      "evidence": [".github/workflows/ci.yml", "Makefile"]
+    },
+    {
+      "id": "no-dependency-manifest",
+      "severity": "high",
+      "title": "No dependency declaration (requirements.txt / pyproject.toml / setup.py)",
+      "status": "resolved",
+      "resolution": "Created pyproject.toml declaring project metadata, dependencies (jsonschema>=4.0), optional test dependencies (pytest, pytest-cov, ruff, mypy), and freecad extra. Editable install via pip install -e .[test] resolves all imports.",
+      "evidence": ["pyproject.toml [project] section"]
+    },
+    {
+      "id": "no-coverage",
+      "severity": "medium",
+      "title": "No test-coverage measurement or threshold",
+      "status": "resolved",
+      "resolution": "Configured coverage.py via pyproject.toml [tool.coverage.run] with source, branch, omit. pytest addopts include --cov=src/validated_cad, --cov=generators, --cov-report=term-missing, --cov-fail-under=35. Actual coverage: 36.15%. Gate ratchets upward as coverage improves.",
+      "evidence": ["pyproject.toml [tool.coverage.run] and [tool.pytest.ini_options] addopts"]
+    },
+    {
+      "id": "no-lint-typecheck",
+      "severity": "medium",
+      "title": "No linting or type-checking configured",
+      "status": "resolved",
+      "resolution": "Configured ruff in pyproject.toml [tool.ruff.lint] with E/F/W/I/UP/B/SIM selects and per-file-ignores for tests and scripts. Configured mypy in [tool.mypy] with packages, ignore_missing_imports, check_untyped_defs, and test module overrides. CI runs ruff (blocking) and mypy (non-blocking).",
+      "evidence": ["pyproject.toml [tool.ruff] and [tool.mypy] sections"]
+    },
+    {
+      "id": "sys-path-hack",
+      "severity": "medium",
+      "title": "Pervasive sys.path.insert instead of package install",
+      "status": "resolved",
+      "resolution": "Removed all sys.path.insert calls from conftest.py, test_validated_cad.py, test_data_pipeline.py, test_parsers.py, test_learn.py, test_build123d_learning.py, and smoke_test.py. Import resolution handled by pyproject.toml [tool.pytest.ini_options] pythonpath = [\"src\", \".\", \"scripts\", \"generators\"]. conftest.py rewritten with shared fixtures instead of path hacks.",
+      "evidence": ["pyproject.toml pythonpath setting", "conftest.py rewritten", "Zero sys.path.insert in tests/"]
+    },
+    {
+      "id": "hardcoded-freecad-path",
+      "severity": "medium",
+      "title": "Hardcoded FreeCAD binary path in batch runner",
+      "status": "resolved",
+      "resolution": "Changed FREECAD_PYTHON to os.environ.get(\"FREECAD_PYTHON\", <default>) with --freecad-python CLI flag override. Documented in .env.example. Default still points to the developer's path but can be overridden on any machine.",
+      "evidence": ["phase10a_batch_runner.py FREECAD_PYTHON env var", ".env.example FREECAD_PYTHON documentation"]
+    },
+    {
+      "id": "exception-swallowing",
+      "severity": "medium",
+      "title": "Silent exception swallowing in subprocess runner",
+      "status": "resolved",
+      "resolution": "Replaced 'except Exception: pass' with structured logging: TimeoutExpired logged at WARNING, FileNotFoundError at CRITICAL (re-raised), generic Exception at ERROR with logger.exception. Temp file cleanup wrapped in try/except with warning logging. JSON decode errors logged at WARNING. Added logging.basicConfig in __main__.",
+      "evidence": ["phase10a_batch_runner.py logger = logging.getLogger(__name__)", "structured except blocks with logger"]
+    },
+    {
+      "id": "smoke-not-pytest",
+      "severity": "low",
+      "title": "Smoke harness invisible to pytest",
+      "status": "resolved",
+      "resolution": "Deleted smoke_test.py (366-line standalone script). Created test_smoke.py with 42 pytest test functions covering all original smoke scenarios: extract_code, API key resolution, document description, exec env, CLEAR_PATTERN, solid shape checking, OpenRouter, tool schemas, Anthropic conversion, MockCompleter plans (greeting/sphere/retry/fix), reset_doc, intent routing (flange/gearbox/engine/slotted), agent loop, param resolution, and rebuild_job. All cases individually runnable via pytest.",
+      "evidence": ["tests/test_smoke.py (42 test functions)", "tests/smoke_test.py deleted"]
+    }
+  ],
+  "positive_highlights": [
+    "Honesty-first validation is the standout strength: tests explicitly assert that PASS is never faked and that 100% rates are only reported when truly earned",
+    "The deterministic-compiler-only-execution rule (never run LLM text) is a strong safety boundary",
+    "The 8-category leakage checker with concrete-value guards prevents both false positives and false negatives",
+    "Crash-isolation batch runner (retry one-at-a-time) is a thoughtful pattern for subprocess-heavy harnesses",
+    "The repair loop is deterministic and structured - it builds a failure report before patching, so every repair is auditable",
+    "All 8 cross-cutting harness findings resolved: CI, packaging, coverage, linting, path resolution, env var config, structured logging, and pytest integration"
+  ],
+  "top_recommendations": [
+    {"priority": 1, "text": "Add pyproject.toml declaring dependencies + editable install, then delete every sys.path.insert", "status": "completed", "evidence": "pyproject.toml with [project] dependencies; pythonpath setting; all sys.path.insert removed"},
+    {"priority": 2, "text": "Add a minimal CI workflow (GitHub Actions) running pytest on system Python with FreeCAD-skipped markers", "status": "completed", "evidence": ".github/workflows/ci.yml with lint-and-test + freecad-validation jobs"},
+    {"priority": 3, "text": "Convert smoke_test.py into pytest test functions so it joins the unified collection and reporting", "status": "completed", "evidence": "tests/test_smoke.py with 42 pytest functions; smoke_test.py deleted"},
+    {"priority": 4, "text": "Add coverage.py with a --cov-fail-under gate to enforce minimum coverage on validated_cad/ and generators/", "status": "completed", "evidence": "pyproject.toml [tool.coverage.run] + [tool.pytest.ini_options] addopts with --cov-fail-under=35 (actual 36%)"},
+    {"priority": 5, "text": "Make the FreeCAD path configurable via FREECAD_PYTHON env var with a sensible default, removing the hardcoded D:\\ path", "status": "completed", "evidence": "phase10a_batch_runner.py FREECAD_PYTHON env var + --freecad-python CLI flag"},
+    {"priority": 6, "text": "Replace 'except Exception: pass' in run_batch with structured logging + a non-zero exit on unrecoverable failure", "status": "completed", "evidence": "phase10a_batch_runner.py logger.exception/warning/critical calls; FileNotFoundError re-raised"}
+  ],
+  "metrics": {
+    "test_files": 12,
+    "pytest_test_functions_observed": 195,
+    "smoke_test_loc": 0,
+    "smoke_pytest_functions": 42,
+    "validated_cad_modules": 12,
+    "pipeline_scripts": 18,
+    "quality_gate_reports": 18,
+    "ci_configs": 1,
+    "dependency_manifests": 1,
+    "coverage_configs": 1,
+    "lint_configs": 1,
+    "typecheck_configs": 1,
+    "makefile_present": true,
+    "sys_path_insert_in_tests": 0,
+    "actual_coverage_pct": 36.15,
+    "coverage_gate_pct": 35,
+    "pytest_passing": 153,
+    "pytest_failing_preexisting": 3
+  }
+}

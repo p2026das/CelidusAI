@@ -60,6 +60,13 @@
   }
   .buildbtn:hover:not(:disabled) { background: #0077ee; }
   .buildbtn:disabled { background: #335577; cursor: default; }
+  .buildbtn.modify { background: #7a5a00; color: #ffe8b0; }
+  .buildbtn.modify:hover:not(:disabled) { background: #8f6a00; }
+  .newbtn {
+    border: none; border-radius: 8px; padding: 8px 14px; margin-left: 8px;
+    background: #333; color: #cfcfcf; font-size: 13px; cursor: pointer;
+  }
+  .newbtn:hover { background: #444; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 2px; }
   .chip {
@@ -159,11 +166,14 @@
   </div>
 
   <div class="prompt">
-    <div class="label">Describe the CAD model to build in FreeCAD:</div>
+    <div class="label" id="promptLabel">Describe the CAD model to build in FreeCAD:</div>
     <form id="promptForm" autocomplete="off">
       <input id="prompt" placeholder="e.g. a 100x50x15 mm plate with four 10 mm corner holes…" list="history">
       <datalist id="history"></datalist>
       <button class="buildbtn" id="buildBtn" type="submit">Build ▸</button>
+      <button class="newbtn" id="newDesignBtn" type="button" style="display:none;">New design</button>
+      <button class="newbtn" id="undoBtn" type="button" style="display:none;" title="Undo the last change in FreeCAD" disabled>↶ Undo</button>
+      <button class="newbtn" id="redoBtn" type="button" style="display:none;" title="Redo the last change in FreeCAD" disabled>↷ Redo</button>
     </form>
     <div style="padding: 8px 0 2px;">
       <label class="chip" style="cursor:pointer; display:inline-block; margin:0; opacity:.45; cursor:default;"
@@ -195,6 +205,15 @@
     <span class="chip" data-p="Retry demo">retry demo</span>
   </div>
 
+  <div class="chips" id="modChips" style="display:none;">
+    <span class="chip" data-mp="make it bigger">bigger</span>
+    <span class="chip" data-mp="make it smaller">smaller</span>
+    <span class="chip" data-mp="change the color to red">red</span>
+    <span class="chip" data-mp="drill a 12 mm hole through the middle">add hole</span>
+    <span class="chip" data-mp="round the sharp edges">fillet</span>
+    <span class="chip" data-mp="move it up 20 mm">move up</span>
+  </div>
+
   <div class="log-wrap" id="log"><div class="empty"><div class="big">🛠️</div>
     Describe a part in plain English, then press <b>Build</b>. Watch it appear
     in FreeCAD. Built-in chips above are pre-tested demo plans.</div>
@@ -219,10 +238,43 @@
 
   var pollTimer = null;
   var currentJob = null;
+  var lastJob = null;   // last snapshot (for re-rendering the review panel)
+  var decided = {};     // issue_type -> 'fix' | 'ignore' | 'approve'
   var cached = {};      // job_id -> snapshot (for design panel)
+  var mode = "build";  // "build" | "modify" (edit the last design in place)
+  var baseJob = null;  // job_id whose model a modify build edits
+  var undoDepth = 0;   // completed model states that can be undone
+  var redoDepth = 0;   // undone states that can be redone
+  var undoing = false; // true while an undo job is being polled
+  var redoing = false; // true while a redo job is being polled
   var inputEl = document.getElementById("prompt");
   var logEl = document.getElementById("log");
   var statusEl = document.getElementById("status");
+
+  function updateUndoRedo() {
+    document.getElementById("undoBtn").disabled = undoDepth <= 0;
+    document.getElementById("redoBtn").disabled = redoDepth <= 0;
+  }
+
+  function showUndoRedo() {
+    document.getElementById("undoBtn").style.display = "";
+    document.getElementById("redoBtn").style.display = "";
+    updateUndoRedo();
+  }
+
+  function docAction(which) {
+    if (which === "undo") undoing = true; else redoing = true;
+    fetch("/api/" + which, { method: "POST" })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.job_id) { startPoll(data.job_id); }
+        else {
+          undoing = redoing = false;
+          if (data.error) addLine("info", data.error);
+        }
+      })
+      .catch(function () { undoing = redoing = false; });
+  }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -244,6 +296,7 @@
     var d = document.getElementById("designBody");
     d.innerHTML = "";
     document.getElementById("designPanel").style.display = "none";
+    decided = {};  // fresh build -> fresh decisions
   }
 
   function setStatus(text, cls) {
@@ -268,6 +321,8 @@
     cached[id] = null;
     setStatus("Building…", "building");
     addLine("info", "job " + id + " submitted — building in FreeCAD…");
+    document.getElementById("undoBtn").disabled = true;
+    document.getElementById("redoBtn").disabled = true;
     pollTimer = setInterval(pollJob, 400);
   }
 
@@ -278,16 +333,24 @@
       .then(function (job) {
         if (!job) { clearInterval(pollTimer); pollTimer = null; return; }
         cached[job.id] = job;
+        lastJob = job;
         renderLog(job);
         if (job.status === "done") {
           clearInterval(pollTimer); pollTimer = null;
           setStatus("Done", "done");
           renderDesign(job);
           renderReview(job);
+          if (undoing) { undoing = false; undoDepth--; redoDepth++; }
+          else if (redoing) { redoing = false; redoDepth--; undoDepth++; }
+          else { undoDepth++; redoDepth = 0; }
+          updateUndoRedo();
+          building = false; document.getElementById("buildBtn").disabled = false;
+          enterModify(job);
         } else if (job.status === "failed") {
           clearInterval(pollTimer); pollTimer = null;
           setStatus("Failed", "failed");
           if (job.error) addLine("error", job.error);
+          building = false; document.getElementById("buildBtn").disabled = false;
         }
       })
       .catch(function () {});
@@ -356,14 +419,31 @@
     }
   }
 
+  var reviewHidden = false;  // sticky Hide/Show toggle, survives re-renders
+
   function renderReview(job) {
     var panel = document.getElementById("reviewPanel");
     var body = document.getElementById("reviewBody");
     var crit = (job.critique || []);
     if (!crit.length) { panel.style.display = "none"; return; }
     panel.style.display = "block";
+    body.style.display = reviewHidden ? "none" : "block";
+    document.getElementById("reviewMin").textContent = reviewHidden ? "Show ▸" : "Hide ▾";
     body.innerHTML = crit.map(function (i) {
       var sev = { critical: "#c0392b", warning: "#e67e22", info: "#2980b9" }[i.severity] || "#666";
+      var d = decided[i.issue_type];
+      var actions = "";
+      if (d) {
+        // Already decided: show a confirmation badge instead of the buttons.
+        var label = d === "fix" ? "Fixed — rebuilding" : (d === "ignore" ? "Ignored" : "Approved");
+        var dcol = d === "ignore" ? "#8a8a8a" : "#63b35f";
+        actions = "<span style=\"color:" + dcol + "; font-weight:600;\">\u2713 " + esc(label) + "</span>";
+      } else {
+        actions =
+          "<button class=\"chip\" data-act=\"fix\" data-issue=\"" + esc(i.issue_type) + "\">Fix</button> " +
+          "<button class=\"chip\" data-act=\"ignore\" data-issue=\"" + esc(i.issue_type) + "\">Ignore</button> " +
+          "<button class=\"chip\" data-act=\"approve\" data-issue=\"" + esc(i.issue_type) + "\">Approve</button>";
+      }
       return "<div class=\"issue\" style=\"border:1px solid " + sev +
         "; border-radius:6px; padding:8px; margin:6px 0;\">" +
         "<div><b style=\"color:" + sev + "\">" + esc(i.severity.toUpperCase()) +
@@ -371,11 +451,7 @@
         "<div style=\"color:#dde6f0;\">" + esc(i.finding) + "</div>" +
         (i.suggestion ? "<div style=\"color:#8fa3c0; font-size:11px;\">suggestion: " +
           esc(i.suggestion) + "</div>" : "") +
-        "<div style=\"margin-top:6px;\">" +
-        "<button class=\"chip\" data-act=\"fix\" data-issue=\"" + esc(i.issue_type) + "\">Fix</button> " +
-        "<button class=\"chip\" data-act=\"ignore\" data-issue=\"" + esc(i.issue_type) + "\">Ignore</button> " +
-        "<button class=\"chip\" data-act=\"approve\" data-issue=\"" + esc(i.issue_type) + "\">Approve</button>" +
-        "</div></div>";
+        "<div style=\"margin-top:6px;\">" + actions + "</div></div>";
     }).join("");
     return true;
   }
@@ -394,21 +470,63 @@
     window.open("D:\\FreeCAD_1.1.1-Windows-x86_64-py311\\FreeCAD_1.1.1-Windows-x86_64-py311\\bin\\FreeCAD.exe", "_blank");
   }
 
+  function enterModify(job) {
+    // The design is built - switch the prompt box to 'modify the same
+    // design' mode so follow-up edits happen in place, not from scratch.
+    mode = "modify";
+    baseJob = job.id;
+    document.getElementById("promptLabel").textContent =
+      "Modify the existing design in FreeCAD:";
+    var b = document.getElementById("buildBtn");
+    b.textContent = "Modify ▸";
+    b.className = "buildbtn modify";
+    document.getElementById("newDesignBtn").style.display = "";
+    showUndoRedo();
+    document.getElementById("chips").style.display = "none";
+    document.getElementById("modChips").style.display = "";
+    inputEl.placeholder = "e.g. make it bigger, change color to red, add a hole…";
+    addLine("info", "design done - you can now modify this same design");
+  }
+
+  function exitModify() {
+    mode = "build";
+    baseJob = null;
+    document.getElementById("promptLabel").textContent =
+      "Describe the CAD model to build in FreeCAD:";
+    var b = document.getElementById("buildBtn");
+    b.textContent = "Build ▸";
+    b.className = "buildbtn";
+    document.getElementById("newDesignBtn").style.display = "none";
+    document.getElementById("chips").style.display = "";
+    document.getElementById("modChips").style.display = "none";
+    inputEl.placeholder = "e.g. a 100x50x15 mm plate with four 10 mm corner holes…";
+  }
+
+  var building = false;  // debounce guard — prevents double-click double-launch
+
   function attemptBuild(text) {
+    if (building) return;  // already submitting
+    building = true;
+    document.getElementById("buildBtn").disabled = true;
     // Submit directly - the server launches FreeCAD automatically if the
-    // driver is not connected yet.
+    // driver is not connected yet. In modify mode we pass the finished
+    // job so the follow-up edits the same model instead of a new one.
+    reviewHidden = false;  // a fresh build shows the new review
+    document.getElementById("reviewMin").textContent = "Hide ▾";
     clearLog();
     addLine("info", "submitting…");
     setStatus("Planning…", "building");
+    var payload = { prompt: text };
+    if (mode === "modify" && baseJob) payload.base_job_id = baseJob;
     fetch("/api/build", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: text })
+      body: JSON.stringify(payload)
     }).then(function (r) { return r.json(); }).then(function (data) {
-      if (data.error) { fail(data.error); return; }
+      if (data.error) { fail(data.error); building = false; document.getElementById("buildBtn").disabled = false; return; }
       startPoll(data.job_id);
       hideDriverBanner();
-    }).catch(function (err) { fail("Build failed: " + err); });
+    }).catch(function (err) { fail("Build failed: " + err); building = false; document.getElementById("buildBtn").disabled = false; });
   }
 
   document.getElementById("promptForm").addEventListener("submit", function (e) {
@@ -426,9 +544,17 @@
       body: JSON.stringify({ job_id: currentJob, issue_type: issueType, action: act })
     }).then(function (r) { return r.json(); }).then(function (data) {
       if (data.job_id) {
+        // Fix: the server started a rebuild - poll the new job.
+        decided[issueType] = act;
+        addLine("ok", "fixing " + issueType + " - rebuilding…");
         currentJob = data.job_id;
         setStatus("Rebuilding…", "building");
         pollTimer = setInterval(pollJob, 400);
+      } else if (data.ok) {
+        // Ignore / Approve: record the decision and show it on the issue.
+        decided[issueType] = act;
+        addLine("ok", (act === "ignore" ? "ignored " : "approved ") + issueType);
+        if (lastJob) renderReview(lastJob);
       }
     }).catch(function () {});
   }
@@ -441,14 +567,35 @@
     }
   });
 
+  document.getElementById("modChips").addEventListener("click", function (e) {
+    var chip = e.target.closest("[data-mp]");
+    if (chip) {
+      inputEl.value = chip.dataset.mp;
+      document.getElementById("promptForm").dispatchEvent(new Event("submit"));
+    }
+  });
+
+  document.getElementById("newDesignBtn").addEventListener("click", function () {
+    exitModify();
+  });
+
+  document.getElementById("undoBtn").addEventListener("click", function () {
+    docAction("undo");
+  });
+  document.getElementById("redoBtn").addEventListener("click", function () {
+    docAction("redo");
+  });
+
   document.getElementById("reviewBody").addEventListener("click", function (e) {
     var b = e.target.closest("[data-act]");
     if (b) decide(b.dataset.act, b.dataset.issue);
   });
 
   document.getElementById("reviewMin").addEventListener("click", function () {
-    var p = document.getElementById("reviewPanel");
-    p.style.display = p.style.display === "none" ? "block" : "none";
+    reviewHidden = !reviewHidden;
+    var body = document.getElementById("reviewBody");
+    body.style.display = reviewHidden ? "none" : "block";
+    document.getElementById("reviewMin").textContent = reviewHidden ? "Show ▸" : "Hide ▾";
   });
 
   document.getElementById("imageInput").addEventListener("change", function (e) {
@@ -464,6 +611,54 @@
     };
     r.readAsDataURL(f);
   });
+
+  // Show what CelidusAI has learned from FreeCAD's example library
+  fetch("/api/insights").then(function (r) { return r.json(); }).then(function (d) {
+    if (d.examples > 0) {
+      addLine("info", "learned from " + d.examples + " FreeCAD example" +
+        (d.examples === 1 ? "" : "s") + (d.tools > 0 ? " — " + d.tools +
+        " shared design idiom" + (d.tools === 1 ? "" : "s") + " packaged as tools" : ""));
+    }
+    if (d.build123d > 0) {
+      addLine("info", "learned " + d.build123d + " CAD concept" +
+        (d.build123d === 1 ? "" : "s") +
+        " from the build123d docs (parametric modeling idioms)");
+    }
+    if (d.library && d.library.parts_total > 0) {
+      showLibraryLearning(d.library);
+    }
+  }).catch(function () {});
+
+  // Show FreeCAD community library learning progress (background job).
+  // One log line, updated in place, polled while learning continues.
+  var libraryLine = null, libraryPoll = null;
+  function showLibraryLearning(lib) {
+    var line;
+    if (lib.status === "done" || lib.parts_learned >= lib.parts_total) {
+      line = "learned from FreeCAD-library: " + lib.parts_learned + "/" +
+        lib.parts_total + " community parts" + (lib.errors ? " (" + lib.errors + " skipped)" : "");
+      clearTimeout(libraryPoll); libraryPoll = null;
+    } else {
+      if (lib.status === "paused") {
+        line = "learning from FreeCAD-library: " + lib.parts_learned + "/" +
+          lib.parts_total + " parts (paused — resumes on next server start)";
+      } else {
+        line = "learning from FreeCAD-library: " + lib.parts_learned + "/" +
+          lib.parts_total + " parts...";
+        if (lib.current) { line += " (" + lib.current + ")"; }
+      }
+      if (libraryPoll == null && lib.running) {
+        libraryPoll = setTimeout(function () {
+          libraryPoll = null;
+          fetch("/api/library/status").then(function (r) { return r.json(); })
+            .then(function (l) { showLibraryLearning(l); })
+            .catch(function () {});
+        }, 4000);
+      }
+    }
+    if (libraryLine) { libraryLine.textContent = ""; libraryLine.innerHTML = "<span class=\"tick\">▸</span> " + esc(line); }
+    else { libraryLine = addLine("info", line); }
+  }
 
   // Status polling for the driver dot
   function pollStatus() {

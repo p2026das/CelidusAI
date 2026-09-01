@@ -1,0 +1,426 @@
+Training examples: 415
+generated mounting_plate_001 with 6 operations
+generated mounting_plate_004 with 6 operations
+generated mounting_plate_005 with 6 operations
+generated mounting_plate_006 with 6 operations
+generated flange_000 with 8 operations
+generated flange_002 with 6 operations
+generated flange_004 with 8 operations
+generated shaft_000 with 1 operations
+generated shaft_003 with 1 operations
+generated pipe_001 with 3 operations
+generated pipe_002 with 3 operations
+generated pipe_004 with 3 operations
+generated pipe_005 with 3 operations
+generated pipe_006 with 3 operations
+generated hollow_box_000 with 3 operations
+generated hollow_box_001 with 3 operations
+generated hollow_box_002 with 3 operations
+generated hollow_box_003 with 3 operations
+generated hollow_box_004 with 3 operations
+generated hollow_box_005 with 3 operations
+generated hollow_box_006 with 3 operations
+generated dumbbell_000 with 4 operations
+generated dumbbell_001 with 4 operations
+generated dumbbell_002 with 4 operations
+generated dumbbell_003 with 4 operations
+generated dumbbell_004 with 4 operations
+generated dumbbell_005 with 4 operations
+generated table_000 with 6 operations
+generated table_001 with 6 operations
+generated table_002 with 6 operations
+generated table_003 with 6 operations
+generated table_004 with 6 operations
+generated table_005 with 6 operations
+generated table_006 with 6 operations
+generated bracket_002 with 5 operations
+generated cone_000 with 1 operations
+generated cone_001 with 1 operations
+generated cone_002 with 1 operations
+generated cone_003 with 1 operations
+generated cone_004 with 1 operations
+generated cone_005 with 1 operations
+generated cone_006 with 1 operations
+generated washer_000 with 3 operations
+generated washer_001 with 3 operations
+generated washer_002 with 3 operations
+generated washer_004 with 3 operations
+generated washer_005 with 3 operations
+generated washer_006 with 3 operations
+generated user_build_31 with 3 operations
+generated Bathroom_cabinet_sink with 84 operations
+generated Precast_Beam_for_Slabs_BIM_Parametric with 18 operations
+generated Profile HEA with 3 operations
+generated Bedroom_closet with 109 operations
+generated Beds with 19 operations
+generated FCBL_bed_double with 10 operations
+generated FCBL_nightstand_wall_hung with 12 operations
+generated Canal block with 5 operations
+generated Double doors with shutters and trim with 12 operations
+generated Single door with shutters and trims with 8 operations
+generated Single door with shutters, transom and trim with 10 operations
+generated Double doors with transom and trims with 4 operations
+generated Doors_windows (fallback)
+generated Doors_windows_module_01 (fallback)
+generated Air conditionning with 11 operations
+generated Fountain with 35 operations
+generated 80x80x8cm shower box with 9 operations
+generated ShowerPad1x1m with 10 operations
+generated ShowerPad2x1.2m with 10 operations
+generated Wall-Hung-Toilets with 41 operations
+generated WallHungBidet with 9 operations
+generated WallHungToilet (fallback)
+generated Kitchen_cabinet_base with 91 operations
+generated Kitchen_cabinet_sink with 109 operations
+generated Kitchen_cabinet_superior with 48 operations
+generated Kitchen_cabinet_vertical with 110 operations
+generated FCBL_light_pendant_TM with 7 operations
+generated FCBL_chair with 4 operations
+generated FCBL_chair_upholstered with 4 operations
+generated Rectangular_center_table with 15 operations
+generated Sofa_Armchair with 14 operations
+generated FCBL_street_lamp_post with 11 operations
+generated SolarTubes with 5 operations
+generated Window_casement_parametric (fallback)
+generated Editable_structural_glazing with 8 operations
+generated BIMExample with 60 operations
+generated 2-5inch-Disk-Drive-7mm-SATA with 13 operations
+generated 3-5inch-Disk-Drive-SATA with 11 operations
+generated Generic_MICRO_SD_CARD with 15 operations
+generated Generic_SD_card with 27 operations
+generated USB & SD Holder with 15 operations
+generated soporte webcam (fallback)
+generated battery-holder-6F22 with 44 operations
+generated Metal_Box_Aliexpress_170x130x80 with 45 operations
+generated RND_455_00135 with 71 operations
+generated endstop-v1-2-makerbot with 17 operations
+generated endstop with 24 operations
+generated endstopsmall with 19 operations
+generated microswitch-ESS05-EGE with 32 operations
+generated CatNozzle with 41 operations
+generated Lerge_V5_heatblock with 17 operations
+  [100/415] pass=100
+generated IRM-60 ST power supply with 24 operations
+generated Servo sg90 with 22 operations
+generated SM-S4303R-2-arms-big-horn with 19 operations
+generated SM-S4303R-2-arms-small-horn with 21 operations
+generated SM-S4303R-bottom-screws with 7 operations
+generated SM-S4303R-horn-screw with 10 operations
+generated SM-S4303R-shaft-screw with 10 operations
+generated Winch-Model1-Cable-Guide with 16 operations
+generated Winch-Model1-Horizontal-roll with 6 operations
+generated Winch-Model1-Mounting-Plate with 4 operations
+generated Fan_Parametric with 32 operations
+generated blower-50x50mm with 21 operations
+generated fan-50x50mm with 17 operations
+generated DA-40-XXX-TCA with 34 operations
+generated DA-63-XXX-TCA with 34 operations
+generated Foot with 11 operations
+generated Antenna-GNSS-STA-901A with 7 operations
+generated Baterry 9 volts with 25 operations
+generated Parametric_LiPo with 16 operations
+generated arduinounopcb with 18 operations
+generated Nano-Rev3_0 with 35 operations
+generated arduino-mega with 27 operations
+generated freaduino-uno with 34 operations
+generated pololu-A500 with 13 operations
+generated ramps-1.4 with 32 operations
+generated bus_pirate with 3 operations
+generated cubieboard2 with 10 operations
+generated Nordic NRF24L01_plus with 55 operations
+generated SW_SPST_FSMSM with 14 operations
+generated sw_smd_6.0x3.8 with 21 operations
+generated Electronic_Button with 97 operations
+generated PushButton-OnOff-Judco_40-4520-00 with 17 operations
+generated cherry-mx-basic with 40 operations
+generated pushbutton-mini with 12 operations
+generated pushbutton-right-angle with 28 operations
+generated Buzzer with 17 operations
+generated 603 cap on pad with 16 operations
+generated capsmd4x3 with 10 operations
+generated capsmd6x7 with 10 operations
+generated 3-5mm-audio-jack with 9 operations
+generated rj45-ethernet-PCB-with-leds with 17 operations
+generated hdmi-connector with 28 operations
+generated sata-data with 22 operations
+generated rj11 with 22 operations
+generated terminal block 2 pin with 55 operations
+generated USB-2_0-type-A-Dual-Stacked-jack-PCB with 20 operations
+generated USB-2_0-type-B-jack-PCB with 22 operations
+generated mini-usb-b-female-smd with 53 operations
+generated USB-micro-B with 63 operations
+generated dupont-2_54mm-female-connector with 11 operations
+generated 3pin-buckled-female-2.54mm-connector with 42 operations
+generated housing-2-54mm-2p with 11 operations
+generated jack_DC_2.1mm_PCB with 15 operations
+generated pcb-terminal-block-female-1x2 with 33 operations
+generated pcb-terminal-block-female-1x6 with 31 operations
+generated terminal-block-male-straight-4-ways with 19 operations
+generated xtal-smd-10x4x3mm with 12 operations
+generated DO-214AC with 10 operations
+generated SOD-323 with 8 operations
+generated lcd-4x20-backlight with 31 operations
+generated 2-4_tft_spi_240x320 (fallback)
+generated 3.5_RPi_tft_display_spi_480x320 with 24 operations
+generated Fan CoolMaster 70mmx70mm with 13 operations
+generated Support Fan CoolMaster 70mmx70mm with 16 operations
+generated Fiducial-1 with 2 operations
+generated f1812-505k with 4 operations
+generated fuse-MF-R1100 with 10 operations
+generated 1x6-female-pin-header with 14 operations
+generated 2x5-pin-box-header-male-right-angle with 20 operations
+generated 1x2-male-pin-header-right-angle with 11 operations
+generated 1x3-male-pin-header-right-angle-type-II with 17 operations
+generated parametric_male-pin-right-angle with 10 operations
+generated 1x10-male-pin-header with 11 operations
+generated 2x1-male-pin-header with 12 operations
+generated 2x1-male-pin-header-2mm-pitch with 10 operations
+generated heat-sink-8x6x5mm with 4 operations
+generated 14SOIC-N with 7 operations
+generated DFN-2523-6 with 6 operations
+generated DFN-3030-8 with 9 operations
+generated FTDI-QFN-64 with 9 operations
+generated MSOP-8 with 11 operations
+generated PQFP-32 with 6 operations
+generated PVQFN16 with 8 operations
+generated QFN16 with 11 operations
+generated QFN20-5x4 with 7 operations
+generated SOT-563 with 7 operations
+generated TQFP-144-IPC-MD with 12 operations
+generated WSON-6 with 7 operations
+generated xtal-3_2x2_5 with 5 operations
+generated Inductive-Proximity-Sensor with 12 operations
+generated L_4040 with 9 operations
+generated LED_0603 with 14 operations
+generated Led chip with 22 operations
+generated Led module Support with 24 operations
+generated RGB-led-5mm with 18 operations
+generated bargraph with 9 operations
+generated led-3mm-long with 6 operations
+generated led-5mm with 8 operations
+generated Microchip ATMEL328P (fallback)
+generated DC_Gear_Motor_37mm with 9 operations
+  [200/415] pass=200
+generated DCMotorMabuchi14EncoderFull with 16 operations
+generated DCMotorMabuchi14WormEncoder with 10 operations
+generated EncoderCircuit with 4 operations
+generated PlasticWorm with 2 operations
+generated Motor-CC-12V-MITSUMI with 6 operations
+generated Motor-CC-6V-Servo-2 with 10 operations
+generated Yellow_gearmotor_L with 38 operations
+generated 28BYJ-48 with 28 operations
+generated 28BYJ-48_gear_horn with 3 operations
+generated EM-286 with 60 operations
+generated Nema-17_Mount_Bracket with 15 operations
+generated NEMA-17_Stepper_Motor_26mm_with_connector with 23 operations
+generated NEMA-17_Stepper_Motor_40mm_with_connector with 27 operations
+generated NEMA-17_Stepper_Motor_47mm with 25 operations
+generated NEMA-23_Stepper_Motor with 11 operations
+generated LMV358IDGKR with 18 operations
+generated SHARP-0A41SK with 15 operations
+generated SHARP-2Y0A02 with 13 operations
+generated Photoresistor with 10 operations
+generated Rotor with 8 operations
+generated Final with 5 operations
+generated Potentiometer with 40 operations
+generated R_0402 with 6 operations
+generated R_Array_4x0603 with 10 operations
+generated Array chip resistor 103 (fallback)
+generated rotary-resistor-M64W103KB40 with 8 operations
+generated RLEIL RL3-4T125 55 with 12 operations
+generated Microswitch_SPDT_Horizontal_L with 53 operations
+generated Mini Rocker Switch red led with 52 operations
+generated interruptor conmuntador 1P2T PCB  with 22 operations
+generated Sliding_switch with 27 operations
+generated slide-sw-spdt-right-angle with 9 operations
+generated SOT23-3 with 6 operations
+generated TO-92-2 with 6 operations
+generated mosfet-P55NF06L with 10 operations
+generated HC-SR04 with 60 operations
+generated MaxSonar-MB1010 with 9 operations
+generated FEMExample with 1 operations
+generated Block_and_3_pile_assembly with 4 operations
+generated Footing with 5 operations
+generated Inserto tapa lboxx with 6 operations
+generated Inkscape with 2 operations
+generated Manjaro2 (fallback)
+generated tire with 7 operations
+generated Dir_A with 10 operations
+generated Dir_E with 10 operations
+generated Jante-Arriere with 13 operations
+generated cup (fallback)
+generated plastic_bottle with 10 operations
+generated plastic_part_PcBox with 24 operations
+generated soft-drink-can (fallback)
+generated Circular_duct_reduction with 13 operations
+generated Circular_bend_reduction with 8 operations
+generated Duct_linear_circular_complete with 14 operations
+generated Duct_linear_oval_complete with 14 operations
+generated Duct_curved_rectangular_complete with 14 operations
+generated Duct_curved_rectangular_circular_complete with 12 operations
+generated Duct_linear_rectangular_circular_complete with 16 operations
+generated Duct_curved_rectangular_oval_complete with 12 operations
+generated ElectricStoveTop_900x600mm with 16 operations
+generated KitchenHood_900mm with 8 operations
+generated Microwave_builtIn with 14 operations
+generated Oven_builtIn with 22 operations
+generated Refrigerator with 13 operations
+generated Stove with 33 operations
+generated TV_50inches with 6 operations
+generated SingleBed_900x2000mm with 18 operations
+generated Adirondack Chair with 88 operations
+generated ModernChair (60 x 68 x 102 cm WDH) with 9 operations
+generated SimpleChair (fallback)
+generated IKEA_Lack_550_550_450 with 6 operations
+generated IKEA_Lack_900_550_450 with 8 operations
+generated Footer_Type_U_L70 with 8 operations
+generated PPA100 with 11 operations
+generated SAE380_80_2 with 16 operations
+generated SAET200_L64_H83 with 8 operations
+generated Hinge_200 with 18 operations
+generated Diamond with 28 operations
+generated cabinet_lock_40x42mm with 9 operations
+generated Cloud_shelf with 4 operations
+generated Generic Parametric Cabinet with 5 operations
+generated Generic kitchenette cabinet with 6 operations
+generated Generic open cabinet with 9 operations
+generated GenericTable_1x2m with 12 operations
+generated WoodArt Ejercicio 001 with 21 operations
+generated WoodArt Ejercicio 002 with 40 operations
+generated WoodArt Ejercicio 003 with 23 operations
+generated Wooden Folding Table with 50 operations
+generated back-member_bottom with 5 operations
+generated back-member_vertical-2 with 7 operations
+generated door-brasket-small with 9 operations
+generated door-cam-mir with 8 operations
+generated door-hinge-holder with 4 operations
+generated door-hinge with 11 operations
+generated door-keeper with 13 operations
+generated door-lever-lock with 13 operations
+generated door-rod-holder-small with 3 operations
+generated door-rod-ring with 5 operations
+generated door-tongue with 6 operations
+generated front-member_bottom with 10 operations
+  [300/415] pass=300
+generated front-member_vertical-2 with 13 operations
+generated wall_side with 8 operations
+generated wall_top with 21 operations
+generated Pallet_EUR_1 with 14 operations
+generated Trapezoidal_ thread with 3 operations
+generated CrankShaft with 24 operations
+generated 623ZZ_Ball_Bearing with 7 operations
+generated 624ZZ_Ball_Bearing with 13 operations
+generated LMK10luu with 9 operations
+generated LinearSlide-MGN12-Rail with 9 operations
+generated LinearSlide-MGN12C with 6 operations
+generated LinearSlide-MGN5-Block with 17 operations
+generated LinearSlide-MGN7-12x-Block with 28 operations
+generated LinearSlide-MGNx-XX-Rail with 9 operations
+generated parametric_axial_bearing with 7 operations
+generated Parametric_Ball_Bearing with 12 operations
+generated Plate Wheel simplex 1 ╜ x 1 (fallback)
+generated Sprocket ANSI duplex 1 ╝x╛ (fallback)
+generated Sprocket ANSI simplex 1╜x1 (fallback)
+generated Body with 20 operations
+generated Cuerpo with 34 operations
+generated ISO7380_Hex_Socket_Button_Head_Screw_M5xXX with 13 operations
+generated Screw tornillo screwdriver flat  M3x12  with 11 operations
+generated T-slot_2020_round_roll-in_nut_M3 with 9 operations
+generated DIN471_CLASS_A_M10RetainingRings with 3 operations
+generated DIN471_CLASS_A_M16RetainingRings with 5 operations
+generated DIN471_CLASS_A_M18RetainingRings with 4 operations
+generated DIN471_CLASS_A_M22RetainingRings with 5 operations
+generated DIN471_CLASS_A_M24RetainingRings with 4 operations
+generated SK8 SC8UU 8mm Linear Rail Shaft Support with 21 operations
+generated Zaxis_coupling_5x8mm with 30 operations
+generated Hex-Standoff-M3-12mm-Male-Female (fallback)
+generated DIN463_M10TabWasher with 4 operations
+generated TR8x1,5_Zaxis_thread with 5 operations
+generated L-shape_brackets with 8 operations
+generated L_shaped_5_holes with 4 operations
+generated KFL08 with 64 operations
+generated KP08 with 74 operations
+generated LMXXXUU with 13 operations
+generated SC8UU with 15 operations
+generated SCXXXUU with 22 operations
+generated SHF08 with 11 operations
+generated SKXX with 15 operations
+generated T_type_square_nut with 7 operations
+generated T8_housing_bracket with 11 operations
+generated T8_leadscrew_150mm with 8 operations
+generated Profile 20-4040 with 11 operations
+generated Profile Bosh 30x30mm (fallback)
+generated Profile-20x20-B-Type_Slot6_A with 5 operations
+generated Profile-20x40-B-Type_Slot6 with 14 operations
+generated Profile-30x60-B-Type_Slot8 with 19 operations
+generated Profile-40x80L-I-Type_Slot8 (fallback)
+generated T-slot_20x20_90_joint with 22 operations
+generated makerbeam_bracket_corner with 7 operations
+generated makerbeam_profile with 7 operations
+generated GT2Pulley with 13 operations
+generated GT2_16T with 15 operations
+generated GT2_20T_Smooth_5mm_Bore with 16 operations
+generated feeder_pulley_9mm with 11 operations
+generated Racor with 23 operations
+generated cable-chain-link-25_5x16x12_5mm with 42 operations
+generated Base with 12 operations
+generated Flapper LHS with 12 operations
+generated hole_through (fallback)
+generated counterbore_hole (fallback)
+generated countersink_hole (fallback)
+generated polar_pattern (fallback)
+generated grid_pattern (fallback)
+generated slot (fallback)
+generated loft (fallback)
+generated shell with 2 operations
+generated mirror with 2 operations
+generated sweep (fallback)
+generated emboss_text with 2 operations
+generated polygon_prism (fallback)
+generated offset_sketch (fallback)
+generated spline_profile (fallback)
+generated rounded_plate with 2 operations
+generated mounting_plate_007 with 6 operations
+generated mounting_plate_008 with 6 operations
+generated flange_008 with 6 operations
+generated shaft_007 with 1 operations
+generated pipe_008 with 3 operations
+generated hollow_box_007 with 3 operations
+generated hollow_box_008 with 3 operations
+generated dumbbell_007 with 4 operations
+generated dumbbell_008 with 4 operations
+generated table_007 with 6 operations
+generated table_008 with 6 operations
+generated bracket_007 with 5 operations
+generated cone_007 with 1 operations
+generated cone_008 with 1 operations
+generated washer_007 with 3 operations
+generated Rib AB with 10 operations
+generated PartDesignExample with 9 operations
+generated DN15_FIG_130 with 2 operations
+generated PVC 90d Elbow 32mm with 23 operations
+generated PVC Tee 32mm with 25 operations
+generated 4mm Pole Nock and 3mm Pin Nock with 27 operations
+generated Parametric_terrain (fallback)
+  [400/415] pass=400
+generated draft_test_objects with 4 operations
+generated shaft_009 with 1 operations
+generated hollow_box_009 with 3 operations
+generated dumbbell_009 with 4 operations
+generated table_009 with 6 operations
+generated bracket_009 with 5 operations
+generated cone_009 with 1 operations
+generated user_build_1 (fallback)
+generated user_build_3192 (fallback)
+generated user_build_6 with 7 operations
+generated user_build_3185 with 5 operations
+generated user_build_5 with 5 operations
+generated user_build_3186 with 3 operations
+generated user_build_3208 (fallback)
+generated user_build_35 (fallback)
+
+============================================================
+SFT END-TO-END AUDIT
+============================================================
+pass             415
+PASS: 415 / 415 (100.00%)

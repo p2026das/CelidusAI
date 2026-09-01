@@ -1,0 +1,363 @@
+{
+ "total_cases": 41,
+ "by_result": {
+  "PASS": 41,
+  "FAIL": 0
+ },
+ "operations": {
+  "add_chamfer": {
+   "total": 3,
+   "pass": 3
+  },
+  "add_fillet": {
+   "total": 4,
+   "pass": 4
+  },
+  "add_hole": {
+   "total": 3,
+   "pass": 3
+  },
+  "add_linear_pattern": {
+   "total": 3,
+   "pass": 3
+  },
+  "add_loft": {
+   "total": 3,
+   "pass": 3
+  },
+  "add_pad": {
+   "total": 4,
+   "pass": 4
+  },
+  "add_pocket": {
+   "total": 3,
+   "pass": 3
+  },
+  "add_polar_pattern": {
+   "total": 2,
+   "pass": 2
+  },
+  "add_revolve": {
+   "total": 3,
+   "pass": 3
+  },
+  "add_sweep": {
+   "total": 2,
+   "pass": 2
+  },
+  "common": {
+   "total": 1,
+   "pass": 1
+  },
+  "common_many": {
+   "total": 1,
+   "pass": 1
+  },
+  "fuse/cut": {
+   "total": 1,
+   "pass": 1
+  },
+  "mirror_object": {
+   "total": 1,
+   "pass": 1
+  },
+  "placement": {
+   "total": 1,
+   "pass": 1
+  },
+  "sketch": {
+   "total": 6,
+   "pass": 6
+  }
+ },
+ "cases": [
+  {
+   "id": "sketch_rectangle_min",
+   "op": "sketch",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: rectangle profile from dimensions | no solid expected (sketch-only), ran cleanly"
+  },
+  {
+   "id": "sketch_circle_min",
+   "op": "sketch",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: circle profile from dimensions | no solid expected (sketch-only), ran cleanly"
+  },
+  {
+   "id": "sketch_geometry_from_ir",
+   "op": "sketch",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "sketch geometry recovered from record-level IR sketches | no solid expected (sketch-only), ran cleanly"
+  },
+  {
+   "id": "sketch_constrained_profile",
+   "op": "sketch",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "constrained profile: constraints preserved in IR, geometry built from coordinates (constraints alone never used to reconstruct under-determined sketches) | no solid expected (sketch-only), ran cleanly"
+  },
+  {
+   "id": "sketch_invalid_no_geometry",
+   "op": "sketch",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: sketch 'Sketch': no geometry stored and no recoverable dimensions"
+  },
+  {
+   "id": "sketch_invalid_ellipse",
+   "op": "sketch",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: sketch 'Sketch': unsupported geometry entity 'ellipse'"
+  },
+  {
+   "id": "pad_min",
+   "op": "add_pad",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: sketch rectangle -> pad 8 mm | vol=19200.00 bbox=60.00x40.00x8.00 valid=True"
+  },
+  {
+   "id": "pad_variation",
+   "op": "add_pad",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: larger rectangle, deeper pad | vol=30000.00 bbox=100.00x25.00x12.00 valid=True"
+  },
+  {
+   "id": "pad_circle_sketch",
+   "op": "add_pad",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "edge case: circular profile pad | vol=7068.58 bbox=30.00x30.00x10.00 valid=True"
+  },
+  {
+   "id": "pad_invalid_missing_length",
+   "op": "add_pad",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: non-numeric parameter length=None"
+  },
+  {
+   "id": "pocket_min",
+   "op": "add_pocket",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: pad + circular pocket 6 mm deep | vol=22950.21 bbox=60.00x40.00x10.00 valid=True"
+  },
+  {
+   "id": "pocket_through",
+   "op": "add_pocket",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: through pocket (length == pad depth) | vol=13869.03 bbox=50.00x30.00x10.00 valid=True"
+  },
+  {
+   "id": "pocket_invalid_open_profile",
+   "op": "add_pocket",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: sketch 'Open': no geometry stored and no recoverable dimensions"
+  },
+  {
+   "id": "hole_through",
+   "op": "add_hole",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: through hole radius 5, depth 10 in a box | vol=23214.60 bbox=60.00x40.00x10.00 valid=True"
+  },
+  {
+   "id": "hole_blind",
+   "op": "add_hole",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: blind hole 8 mm deep in a 20 mm box | vol=48000.00 bbox=60.00x40.00x20.00 valid=True"
+  },
+  {
+   "id": "hole_invalid_no_depth",
+   "op": "add_hole",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: non-numeric parameter depth=None"
+  },
+  {
+   "id": "fillet_min",
+   "op": "add_fillet",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: fillet all edges radius 2 on a cube (8 corners each removing a 2^3 spherical-octant) | vol=7804.70 bbox=20.00x20.00x20.00 valid=True"
+  },
+  {
+   "id": "fillet_single_edge",
+   "op": "add_fillet",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: single edge fillet (edge index 0) | vol=7990.34 bbox=20.00x20.00x20.00 valid=True"
+  },
+  {
+   "id": "fillet_multiple_edges",
+   "op": "add_fillet",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: fillet three edges | vol=7971.68 bbox=20.00x20.00x20.00 valid=True"
+  },
+  {
+   "id": "fillet_invalid_no_radius",
+   "op": "add_fillet",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: non-numeric parameter radius=None"
+  },
+  {
+   "id": "chamfer_min",
+   "op": "add_chamfer",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: chamfer all edges size 1.5 | vol=7748.00 bbox=20.00x20.00x20.00 valid=True"
+  },
+  {
+   "id": "chamfer_single_edge",
+   "op": "add_chamfer",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: chamfer two edges | vol=7980.33 bbox=20.00x20.00x20.00 valid=True"
+  },
+  {
+   "id": "chamfer_invalid_no_size",
+   "op": "add_chamfer",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: non-numeric parameter size=None"
+  },
+  {
+   "id": "revolve_min",
+   "op": "add_revolve",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: trapezoid profile revolved 360 deg about Z (hollow funnel) | vol=14137.17 bbox=40.00x40.00x15.00 valid=True"
+  },
+  {
+   "id": "revolve_variation",
+   "op": "add_revolve",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: 180 degree partial revolution | vol=3738.50 bbox=24.00x12.00x20.00 valid=True"
+  },
+  {
+   "id": "revolve_invalid_no_profile",
+   "op": "add_revolve",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: sketch 'Profile': no geometry stored and no recoverable dimensions"
+  },
+  {
+   "id": "loft_min",
+   "op": "add_loft",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: loft between two circles 20 mm apart | vol=0.00 bbox=37.26x53.52x0.00 valid=True"
+  },
+  {
+   "id": "loft_variation",
+   "op": "add_loft",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: three-section loft | vol=0.00 bbox=42.10x49.38x0.00 valid=True"
+  },
+  {
+   "id": "loft_invalid_one_section",
+   "op": "add_loft",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: add_loft requires >= 2 section profiles (params.sections or dependencies), got ['S1']"
+  },
+  {
+   "id": "sweep_min",
+   "op": "add_sweep",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: circle swept along a straight path | vol=2356.19 bbox=10.00x10.00x30.00 valid=True"
+  },
+  {
+   "id": "sweep_invalid_missing_path",
+   "op": "add_sweep",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: add_sweep requires params.profile and params.path (sketch names)"
+  },
+  {
+   "id": "linear_pattern_min",
+   "op": "add_linear_pattern",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: 3 copies over 60 mm along X (copies then fused by the trailing boolean in real records) | vol=3000.00 bbox=70.00x10.00x10.00 valid=True"
+  },
+  {
+   "id": "linear_pattern_spacing",
+   "op": "add_linear_pattern",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: 4 copies, spacing-based, along Y | vol=4000.00 bbox=10.00x70.00x10.00 valid=True"
+  },
+  {
+   "id": "linear_pattern_invalid_no_extent",
+   "op": "add_linear_pattern",
+   "mode": "invalid",
+   "result": "PASS",
+   "detail": "compile raised UnsupportedOperation: non-numeric parameter spacing=None"
+  },
+  {
+   "id": "polar_pattern_min",
+   "op": "add_polar_pattern",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: 6 copies rotated about Z | vol=6000.00 bbox=60.00x61.96x10.00 valid=True"
+  },
+  {
+   "id": "polar_pattern_partial",
+   "op": "add_polar_pattern",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: 4 copies over a 180 degree arc | vol=4000.00 bbox=49.75x25.00x10.00 valid=True"
+  },
+  {
+   "id": "mirror_min",
+   "op": "mirror_object",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: box mirrored about the YZ plane | vol=1000.00 bbox=10.00x10.00x10.00 valid=True"
+  },
+  {
+   "id": "common_min",
+   "op": "common",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "minimum valid: boolean intersection of two overlapping boxes | vol=500.00 bbox=5.00x10.00x10.00 valid=True"
+  },
+  {
+   "id": "common_many",
+   "op": "common_many",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "parameter variation: intersection of three overlapping boxes | vol=250.00 bbox=5.00x5.00x10.00 valid=True"
+  },
+  {
+   "id": "fuse_cut_min",
+   "op": "fuse/cut",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "boolean fuse + cut composite | vol=4717.26 bbox=30.00x10.00x30.00 valid=True"
+  },
+  {
+   "id": "placement_transform",
+   "op": "placement",
+   "mode": "valid",
+   "result": "PASS",
+   "detail": "placement position honored (box centered by Part.makeBox base-point placement) | vol=1000.00 bbox=10.00x10.00x10.00 valid=True"
+  }
+ ],
+ "command": "headless FreeCAD 1.1.1 (OCC), volume within 1%, bbox within 0.5mm, UnsupportedOperation expected for invalid cases"
+}

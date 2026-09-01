@@ -1,0 +1,66 @@
+==============================================================================
+REPARSE RECONSTRUCTOR VERIFICATION  (sample n=30)
+==============================================================================
+generated slide-sw-spdt-right-angle with 9 operations
+slide-sw-spdt-right-angle                  FAIL vol=20.6; ref=1.12e+03; match=False; guessed_bool=1  (6.9s)
+generated LinearSlide-MGN12C with 5 operations
+LinearSlide-MGN12C                         FAIL vol=7.35e+03; ref=2.9e+04; match=False  (0.2s)
+generated mini-usb-b-female-smd with 53 operations
+mini-usb-b-female-smd                      FAIL vol=3.84; ref=3.85e+03; match=False; guessed_bool=4  (0.2s)
+generated SAE380_80_2 with 16 operations
+SAE380_80_2                                FAIL vol=6.27e+04; ref=5.04e+05; match=False  (0.0s)
+generated Zaxis_coupling_5x8mm with 30 operations
+Zaxis_coupling_5x8mm                       FAIL vol=170; ref=8.63e+04; match=False; guessed_bool=2  (0.3s)
+generated Footing with 4 operations
+Footing                                    FAIL vol=2.55e+09; ref=1.32e+10; match=False; dropped_bool=1  (0.0s)
+generated Window_casement_parametric (fallback)
+Window_casement_parametric                 FAIL vol=3e+03; ref=7.54e+09; match=False; dropped_bool=4; guessed_bool=1  (0.0s)
+generated makerbeam_bracket_corner with 6 operations
+makerbeam_bracket_corner                   FAIL vol=927; ref=3.67e+03; match=False  (0.0s)
+generated L_4040 with 9 operations
+L_4040                                     FAIL vol=0.00739; ref=205; match=False; guessed_bool=1  (0.0s)
+generated LinearSlide-MGNx-XX-Rail with 8 operations
+LinearSlide-MGNx-XX-Rail                   FAIL vol=7.55e+03; ref=1.43e+04; match=False  (0.1s)
+generated door-lever with 8 operations
+door-lever                                 FAIL invalid_shape:invalid_shape; ref=1.04e+06; match=False  (0.2s)
+generated Extended_retangular_bend with 8 operations
+Extended_retangular_bend                   FAIL invalid_shape:invalid_shape; ref=6.6e+08; match=False; guessed_bool=2  (0.0s)
+generated Parametric_terrain (fallback)
+Parametric_terrain                         FAIL vol=2.4e+06; ref=8.41e+12; match=False  (0.0s)
+generated Winch-Model1-Mounting-Plate with 4 operations
+Winch-Model1-Mounting-Plate                FAIL vol=2.18e+04; ref=1.96e+05; match=False  (0.0s)
+generated Qupzilla with 11 operations
+Qupzilla                                   FAIL invalid_shape:invalid_shape; ref=1.04e+04; match=False; guessed_bool=3  (0.2s)
+generated WallHungToilet (fallback)
+WallHungToilet                             FAIL vol=1.8e+04; ref=3.43e+08; match=False  (0.0s)
+generated TQFP-144-IPC-MD with 12 operations
+TQFP-144-IPC-MD                            FAIL vol=0.00275; ref=2.82e+03; match=False; guessed_bool=2  (0.0s)
+generated Winch-Model1-Horizontal-roll with 6 operations
+Winch-Model1-Horizontal-roll               FAIL vol=402; ref=2.78e+04; match=False  (0.0s)
+generated Button_Proudly_made_by_a_Maker with 115 operations
+Button_Proudly_made_by_a_Maker             FAIL invalid_shape:invalid_shape; ref=5.68e+04; match=False; guessed_bool=12  (0.1s)
+generated Manjaro1 with 4 operations
+Manjaro1                                   FAIL vol=1.89e+03; ref=8.8e+04; match=False  (0.0s)
+generated Profile Bosh 30x30mm (fallback)
+Profile Bosh 30x30mm                       FAIL vol=6e+04; ref=1.91e+05; match=False  (0.0s)
+generated mosfet-P55NF06L with 10 operations
+mosfet-P55NF06L                            FAIL vol=6.03; ref=3.14e+03; match=False  (0.0s)
+generated Profile 20-4040 with 7 operations
+Profile 20-4040                            FAIL vol=6.08e+04; ref=8.98e+04; match=False  (2.1s)
+generated pcb-terminal-block-female-1x2 with 33 operations
+pcb-terminal-block-female-1x2              FAIL vol=30.5; ref=2.46e+04; match=False; guessed_bool=2  (0.0s)
+generated ModernChair (60 x 68 x 102 cm WDH) with 8 operations
+ModernChair (60 x 68 x 102 cm WDH)         FAIL vol=1.95e+06; ref=2.25e+08; match=False  (0.1s)
+generated SKXX with 13 operations
+SKXX                                       FAIL vol=5.77e+05; ref=4.97e+06; match=False  (0.5s)
+Adirondack Chair                           FAIL invalid_shape:execution_error; ref=5.72e+07; match=False  (0.1s)
+generated KitchenHood_900mm with 7 operations
+KitchenHood_900mm                          FAIL vol=1.17e+08; ref=9.53e+08; match=False  (0.1s)
+generated Straight_brackets with 5 operations
+Straight_brackets                          FAIL vol=1.05e+04; ref=3.08e+04; match=False  (0.0s)
+generated Final with 5 operations
+Final                                      FAIL vol=10.2; ref=56.1; match=False; guessed_bool=1  (0.0s)
+------------------------------------------------------------------------------
+valid_shape rate : 25/30  (83.3%)
+geometry-match   : 0/25  (0.0%)  [vs original FCStd volume]
+==============================================================================

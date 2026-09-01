@@ -1,0 +1,123 @@
+{
+ "splits": {
+  "train": {
+   "count": 527,
+   "instruction_tokens": {
+    "mean": 30,
+    "max": 54
+   },
+   "output_tokens": {
+    "mean": 103,
+    "max": 1597
+   },
+   "combined_tokens": {
+    "mean": 133,
+    "max": 1623
+   },
+   "code_coverage": {
+    "with_code": 92,
+    "fraction": 0.175
+   },
+   "class_counts": {
+    "A": 91,
+    "B": 369,
+    "C": 67
+   },
+   "difficulty": {
+    "0": 2,
+    "1": 26,
+    "2": 30,
+    "3": 7,
+    "4": 72,
+    "5": 178,
+    "6": 212
+   },
+   "sources": {
+    "synthetic": 70,
+    "user_build": 4,
+    "freecad_fcstd": 434,
+    "build123d": 19
+   }
+  },
+  "validation": {
+   "count": 33,
+   "instruction_tokens": {
+    "mean": 26,
+    "max": 48
+   },
+   "output_tokens": {
+    "mean": 139,
+    "max": 989
+   },
+   "combined_tokens": {
+    "mean": 166,
+    "max": 1037
+   },
+   "code_coverage": {
+    "with_code": 23,
+    "fraction": 0.697
+   },
+   "class_counts": {
+    "A": 23,
+    "B": 6,
+    "C": 4
+   },
+   "difficulty": {
+    "1": 6,
+    "2": 8,
+    "4": 1,
+    "5": 13,
+    "6": 5
+   },
+   "sources": {
+    "synthetic": 20,
+    "freecad_fcstd": 13
+   }
+  },
+  "test": {
+   "count": 28,
+   "instruction_tokens": {
+    "mean": 12,
+    "max": 35
+   },
+   "output_tokens": {
+    "mean": 150,
+    "max": 670
+   },
+   "combined_tokens": {
+    "mean": 163,
+    "max": 674
+   },
+   "code_coverage": {
+    "with_code": 17,
+    "fraction": 0.607
+   },
+   "class_counts": {
+    "A": 17,
+    "B": 3,
+    "C": 8
+   },
+   "difficulty": {
+    "1": 2,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 10,
+    "6": 4
+   },
+   "sources": {
+    "synthetic": 10,
+    "user_build": 18
+   }
+  }
+ },
+ "seq_length": 2048,
+ "max_combined_tokens_any_split": 1623,
+ "fits_in_2048": true,
+ "margin_tokens": 425,
+ "notes": [
+  "characters/4 used as the token budget",
+  "no bf16 on the P100 - use fp16 4-bit QLoRA",
+  "train-with-code A-class is the validation-positive subset; B/C remain IR-planning / knowledge until transformed"
+ ]
+}

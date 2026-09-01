@@ -1,0 +1,6 @@
+Phase 10A Execution starting at 2026-08-21 23:46:11
+FreeCAD imported OK: version 1.1.1
+executor imported
+validator imported OK
+Total: 588, Compilable: 363
+  [50/588] pass=18 exec_only=32 fail=0 crash=0 (5.1s)

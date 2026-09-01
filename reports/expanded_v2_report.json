@@ -1,0 +1,71 @@
+{
+ "splits": {
+  "train": {
+   "source": 599,
+   "leak_dropped": 72,
+   "kept": 527,
+   "class": {
+    "A": 91,
+    "B": 369,
+    "C": 67
+   },
+   "difficulty": {
+    "5": 178,
+    "1": 26,
+    "2": 30,
+    "4": 72,
+    "6": 212,
+    "3": 7,
+    "0": 2
+   },
+   "with_code": 92
+  },
+  "validation": {
+   "source": 49,
+   "leak_dropped": 16,
+   "kept": 33,
+   "class": {
+    "A": 23,
+    "B": 6,
+    "C": 4
+   },
+   "difficulty": {
+    "5": 13,
+    "1": 6,
+    "2": 8,
+    "6": 5,
+    "4": 1
+   },
+   "with_code": 23
+  },
+  "test": {
+   "source": 29,
+   "leak_dropped": 1,
+   "kept": 28,
+   "class": {
+    "A": 17,
+    "C": 8,
+    "B": 3
+   },
+   "difficulty": {
+    "5": 10,
+    "1": 2,
+    "2": 4,
+    "6": 4,
+    "4": 4,
+    "3": 4
+   },
+   "with_code": 17
+  }
+ },
+ "total_kept": 588,
+ "leak_drop_total": 89,
+ "residual_duplicates_after_drop": [],
+ "schema_nonconforming": 0,
+ "class_counts_overall": {
+  "A": 131,
+  "B": 378,
+  "C": 79,
+  "D": 0
+ }
+}

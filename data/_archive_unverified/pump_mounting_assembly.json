@@ -1,0 +1,344 @@
+{
+  "part": "pump_mounting_assembly",
+  "source": {"kind": "custom", "category": "Mechanical Parts"},
+  "instruction": "Design a parametrically structured pump mounting assembly consisting of a rectangular base plate, cylindrical pump-support boss, four mounting pillars, reinforcing ribs, and a central fluid passage.",
+  "parameters": {
+    "base_length": 220,
+    "base_width": 160,
+    "base_height": 15,
+    "boss_od": 100,
+    "boss_id": 60,
+    "boss_height": 35,
+    "bolt_circle_dia": 140,
+    "hole_dia": 12,
+    "counterbore_dia": 20,
+    "counterbore_depth": 3,
+    "rib_thickness": 8,
+    "rib_radial_distance": 65,
+    "fillet_radius": 3,
+    "pillar_height": 50,
+    "pillar_dia": 20
+  },
+  "operations": [
+    {
+      "type": "create_box",
+      "name": "BasePlate",
+      "parameters": {
+        "length": 220,
+        "width": 160,
+        "height": 15
+      },
+      "placement": {
+        "position": [-110, -80, 0],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "BossOuter",
+      "parameters": {
+        "radius": 50,
+        "height": 35
+      },
+      "placement": {
+        "position": [0, 0, 15],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "fuse",
+      "name": "BaseWithBoss",
+      "parameters": {},
+      "booleans": ["BasePlate", "BossOuter"]
+    },
+    {
+      "type": "create_cylinder",
+      "name": "BossInnerBore",
+      "parameters": {
+        "radius": 30,
+        "height": 55
+      },
+      "placement": {
+        "position": [0, 0, -2],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "cut",
+      "name": "BaseWithBore",
+      "parameters": {},
+      "booleans": ["BaseWithBoss", "BossInnerBore"]
+    },
+    {
+      "type": "create_box",
+      "name": "Rib_X_Pos",
+      "parameters": {
+        "length": 40,
+        "width": 8,
+        "height": 35
+      },
+      "placement": {
+        "position": [25, -4, 15],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_box",
+      "name": "Rib_X_Neg",
+      "parameters": {
+        "length": 40,
+        "width": 8,
+        "height": 35
+      },
+      "placement": {
+        "position": [-65, -4, 15],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_box",
+      "name": "Rib_Y_Pos",
+      "parameters": {
+        "length": 8,
+        "width": 40,
+        "height": 35
+      },
+      "placement": {
+        "position": [-4, 25, 15],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_box",
+      "name": "Rib_Y_Neg",
+      "parameters": {
+        "length": 8,
+        "width": 40,
+        "height": 35
+      },
+      "placement": {
+        "position": [-4, -65, 15],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "fuse_many",
+      "name": "AssemblyBody",
+      "parameters": {},
+      "booleans": ["BaseWithBore", "Rib_X_Pos", "Rib_X_Neg", "Rib_Y_Pos", "Rib_Y_Neg"]
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Pillar_1",
+      "parameters": {
+        "radius": 10,
+        "height": 50
+      },
+      "placement": {
+        "position": [70, 0, 0],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Pillar_2",
+      "parameters": {
+        "radius": 10,
+        "height": 50
+      },
+      "placement": {
+        "position": [0, 70, 0],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Pillar_3",
+      "parameters": {
+        "radius": 10,
+        "height": 50
+      },
+      "placement": {
+        "position": [-70, 0, 0],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Pillar_4",
+      "parameters": {
+        "radius": 10,
+        "height": 50
+      },
+      "placement": {
+        "position": [0, -70, 0],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "fuse_many",
+      "name": "BodyWithPillars",
+      "parameters": {},
+      "booleans": ["AssemblyBody", "Pillar_1", "Pillar_2", "Pillar_3", "Pillar_4"]
+    },
+    {
+      "type": "create_cylinder",
+      "name": "MountHole_1",
+      "parameters": {
+        "radius": 6,
+        "height": 55
+      },
+      "placement": {
+        "position": [70, 0, -2],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "MountHole_2",
+      "parameters": {
+        "radius": 6,
+        "height": 55
+      },
+      "placement": {
+        "position": [0, 70, -2],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "MountHole_3",
+      "parameters": {
+        "radius": 6,
+        "height": 55
+      },
+      "placement": {
+        "position": [-70, 0, -2],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "MountHole_4",
+      "parameters": {
+        "radius": 6,
+        "height": 55
+      },
+      "placement": {
+        "position": [0, -70, -2],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Counterbore_1",
+      "parameters": {
+        "radius": 10,
+        "height": 3
+      },
+      "placement": {
+        "position": [70, 0, 12],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Counterbore_2",
+      "parameters": {
+        "radius": 10,
+        "height": 3
+      },
+      "placement": {
+        "position": [0, 70, 12],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Counterbore_3",
+      "parameters": {
+        "radius": 10,
+        "height": 3
+      },
+      "placement": {
+        "position": [-70, 0, 12],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "Counterbore_4",
+      "parameters": {
+        "radius": 10,
+        "height": 3
+      },
+      "placement": {
+        "position": [0, -70, 12],
+        "rotation": [0, 0, 0, 1]
+      }
+    },
+    {
+      "type": "cut",
+      "name": "WithHoles1",
+      "parameters": {},
+      "booleans": ["BodyWithPillars", "MountHole_1"]
+    },
+    {
+      "type": "cut",
+      "name": "WithHoles2",
+      "parameters": {},
+      "booleans": ["WithHoles1", "MountHole_2"]
+    },
+    {
+      "type": "cut",
+      "name": "WithHoles3",
+      "parameters": {},
+      "booleans": ["WithHoles2", "MountHole_3"]
+    },
+    {
+      "type": "cut",
+      "name": "WithHoles4",
+      "parameters": {},
+      "booleans": ["WithHoles3", "MountHole_4"]
+    },
+    {
+      "type": "cut",
+      "name": "WithCB1",
+      "parameters": {},
+      "booleans": ["WithHoles4", "Counterbore_1"]
+    },
+    {
+      "type": "cut",
+      "name": "WithCB2",
+      "parameters": {},
+      "booleans": ["WithCB1", "Counterbore_2"]
+    },
+    {
+      "type": "cut",
+      "name": "WithCB3",
+      "parameters": {},
+      "booleans": ["WithCB2", "Counterbore_3"]
+    },
+    {
+      "type": "cut",
+      "name": "PumpMounting",
+      "parameters": {},
+      "booleans": ["WithCB3", "Counterbore_4"]
+    },
+    {
+      "type": "add_fillet",
+      "name": "Fillet_BossBase",
+      "parameters": {
+        "radius": 3
+      },
+      "target": "PumpMounting"
+    }
+  ],
+  "expected_geometry": {
+    "bounding_box": {
+      "x_min": -110, "x_max": 110,
+      "y_min": -80, "y_max": 80,
+      "z_min": 0, "z_max": 50
+    }
+  }
+}

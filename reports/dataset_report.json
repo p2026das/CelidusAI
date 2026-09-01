@@ -1,0 +1,38 @@
+{
+  "total_examples": 100,
+  "valid_examples": 100,
+  "invalid_examples": 0,
+  "duplicates": 0,
+  "missing_fields": {},
+  "source_distribution": {
+    "synthetic": 100
+  },
+  "families": {
+    "mounting_plate": 10,
+    "flange": 10,
+    "shaft": 10,
+    "pipe": 10,
+    "hollow_box": 10,
+    "dumbbell": 10,
+    "table": 10,
+    "bracket": 10,
+    "cone": 10,
+    "washer": 10
+  },
+  "issues": [],
+  "examples_by_split": {
+    "train": 70,
+    "validation": 20,
+    "test": 10
+  },
+  "checks": [
+    "malformed json",
+    "missing fields",
+    "duplicates",
+    "freecad syntax",
+    "impossible dimensions",
+    "contradictory instructions",
+    "expected geometry"
+  ],
+  "issue_total": 0
+}

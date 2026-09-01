@@ -1,0 +1,134 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "celidusai"
+version = "1.0.0"
+description = "CelidusAI — validated CAD generation with honesty-first geometry checks"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+dependencies = [
+    "jsonschema>=4.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+freecad = [
+    # FreeCAD is installed externally; this marker documents the dependency.
+    # Install FreeCAD separately, then point FREECAD_PYTHON at its interpreter.
+]
+training = [
+    "torch>=2.2",
+    "transformers>=4.40",
+    "datasets>=2.18",
+    "peft>=0.10",
+    "bitsandbytes>=0.43",
+    "accelerate>=0.29",
+    "build123d>=0.11",
+]
+
+# ---------------------------------------------------------------------------
+# pytest — unified discovery, path resolution, markers, coverage gate
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["src", ".", "scripts", "generators"]
+markers = [
+    "freecad: marks tests that require the FreeCAD Python interpreter (deselect with -m 'not freecad')",
+    "slow: marks slow integration tests (deselect with -m 'not slow')",
+]
+addopts = [
+    "-v",
+    "--cov=src/validated_cad",
+    "--cov=generators",
+    "--cov-report=term-missing",
+    "--cov-fail-under=35",
+    "-m",
+    "not freecad",
+]
+filterwarnings = [
+    "error",
+    "ignore::DeprecationWarning",
+    "ignore::ResourceWarning",
+    "ignore::pytest.PytestUnraisableExceptionWarning",
+]
+
+# ---------------------------------------------------------------------------
+# coverage
+# ---------------------------------------------------------------------------
+[tool.coverage.run]
+source = ["src/validated_cad", "generators"]
+branch = true
+omit = [
+    "*/__pycache__/*",
+    "src/celidusai_server.py",   # launches FreeCAD; covered by smoke + e2e
+    "src/vision.py",             # network-dependent
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+    "except ImportError:",
+]
+
+# ---------------------------------------------------------------------------
+# ruff — linting
+# ---------------------------------------------------------------------------
+[tool.ruff]
+target-version = "py39"
+src = ["src", "generators", "scripts", "tests"]
+extend-exclude = [
+    ".freebuff",
+    "data",
+    "reports",
+    "*.canvas.tsx",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "W",    # pycodestyle warnings
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "SIM",  # flake8-simplify
+]
+ignore = [
+    "E501",  # line length — handled by formatter
+    "E402",  # module-level import not at top — still needed in some scripts
+    "B008",  # function call in default argument
+]
+per-file-ignores = {"tests/*" = ["B017", "B011"], "scripts/*" = ["E402"]}
+
+[tool.ruff.lint.isort]
+known-first-party = ["celidusai_core", "celidusai_server", "celidusai_tools", "memory", "dfm", "vision"]
+
+# ---------------------------------------------------------------------------
+# mypy — type checking (lenient to start, tighten over time)
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.9"
+packages = ["src.validated_cad", "generators"]
+ignore_missing_imports = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+check_untyped_defs = true
+# FreeCAD and other external deps aren't typed
+disable_error_code = ["import-untyped"]
+
+[[tool.mypy.overrides]]
+module = "tests.*"
+ignore_errors = true

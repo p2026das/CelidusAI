@@ -1,0 +1,295 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://celidus.com/schemas/cad_schema.json",
+  "title": "CelidusAI Intermediate CAD Representation (CAD IR)",
+  "description": "CAD-system-independent intermediate representation between natural language and FreeCAD Python. One JSON object per part/assembly example. Unknown values are the literal string \"unknown\" - never guessed.",
+  "type": "object",
+  "required": ["part", "source", "parameters", "operations", "expected_geometry"],
+  "properties": {
+    "part": {
+      "description": "Short human name of the part, e.g. \"mounting_plate\".",
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "description": "Provenance of this example. Keeps source data separate from generated data.",
+      "required": ["kind"],
+      "properties": {
+"kind": {
+            "enum": ["freecad_fcstd", "freecad_macro", "build123d", "custom", "synthetic", "generated", "user_build", "user_build_rebuild"]
+          },
+        "file": { "type": "string", "description": "Original file path/URL, or empty for synthetic." },
+        "category": { "type": "string", "description": "Library category when known, e.g. 'Mechanical Parts'." },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "content_hash": { "type": "string", "description": "Content hash for idempotent ingestion." }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Named design parameters with concrete numeric values (mm, degrees). The values here must be consistent with the operations below.",
+      "additionalProperties": { "type": ["number", "integer", "string", "boolean", "null", "array"] }
+    },
+    "coordinate_systems": {
+      "type": "array",
+      "description": "Named placements / coordinate systems used by sketches and features.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "parent": { "type": ["string", "null"] },
+          "placement": { "$ref": "#/definitions/placement" }
+        }
+      }
+    },
+    "sketches": {
+      "type": "array",
+      "description": "2D sketch profiles (geometry + constraints) when extractable.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "plane": { "type": ["string", "null"], "description": "Attachment plane, e.g. 'XY_Plane', or unknown." },
+          "geometry": {
+            "type": "array",
+            "description": "Sketch geometry entities: {type, points/params}.",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "type": "string", "enum": ["line", "circle", "arc", "ellipse", "bspline", "polyline", "point", "slot", "unknown"] },
+                "construction": { "type": "boolean" },
+                "points": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 3 } },
+                "radius": { "type": "number" },
+                "parameters": { "type": "object" }
+              },
+              "additionalProperties": true
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "description": "Sketcher constraints with FreeCAD type codes preserved.",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "type": "string", "description": "Human name, e.g. 'horizontal'. 'unknown' when the code is unmapped." },
+                "type_code": { "type": "integer", "description": "Raw FreeCAD constraint type code." },
+                "value": { "type": ["number", "null"], "description": "Numeric value when it is a dimensional constraint (distance/radius/angle)." },
+                "driving": { "type": ["boolean", "null"] },
+                "name": { "type": "string", "description": "Human label; 'unknown' when empty." }
+              },
+              "additionalProperties": true
+            }
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "description": "Ordered feature/operation list in build order. Each operation maps 1:1 to a CelidusAI tool name (the shared vocabulary).",
+      "items": { "$ref": "#/definitions/operation" }
+    },
+    "dependencies": {
+      "type": "object",
+      "description": "Feature dependency graph: {object_name: [names it depends on]}. Preserves the .FCStd ObjectDeps.",
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "transformations": {
+      "type": "array",
+      "description": "Placements applied to bodies/features, in build order.",
+      "items": {
+        "type": "object",
+        "required": ["target", "placement"],
+        "properties": {
+          "target": { "type": "string" },
+          "placement": { "$ref": "#/definitions/placement" }
+        }
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "description": "Explicit pattern operations (linear/polar/mirror) when extracted.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "enum": ["linear", "polar", "mirror", "multitransform", "add_linear_pattern", "add_polar_pattern", "mirror_object", "add_multitransform"] },
+          "feature": { "type": "string" },
+          "count": { "type": "integer" },
+          "spacing": { "type": "number" },
+          "angle": { "type": "number" },
+          "axis": { "type": "string" },
+          "parameters": { "type": "object" }
+        }
+      }
+    },
+    "materials": {
+      "type": ["string", "null"],
+      "description": "Material name when the source carries one, else \"unknown\"."
+    },
+    "expected_geometry": {
+      "type": "object",
+      "description": "Expected geometry properties. Values are 'unknown' unless actually measured/computed (kernel-dependent).",
+      "required": ["bounding_box"],
+      "properties": {
+        "bounding_box": {
+          "type": "object",
+          "properties": {
+            "xmin": { "type": ["number", "string"] },
+            "ymin": { "type": ["number", "string"] },
+            "zmin": { "type": ["number", "string"] },
+            "xmax": { "type": ["number", "string"] },
+            "ymax": { "type": ["number", "string"] },
+            "zmax": { "type": ["number", "string"] },
+            "length_x": { "type": ["number", "string"] },
+            "length_y": { "type": ["number", "string"] },
+            "length_z": { "type": ["number", "string"] }
+          }
+        },
+        "volume": { "type": ["number", "string"], "description": "mm^3; 'unknown' unless measured." },
+        "surface_area": { "type": ["number", "string"], "description": "mm^2; 'unknown' unless measured." },
+        "center_of_mass": {
+          "type": ["array", "string"],
+          "description": "[x, y, z] mm; 'unknown' unless measured.",
+          "items": { "type": "number" }
+        },
+        "feature_count": { "type": ["integer", "string"], "description": "Count of substantive features/operations." },
+        "hole_count": { "type": ["integer", "string"], "description": "Count of holes/bores when detectable." }
+      }
+    },
+    "freecad_code": {
+      "type": "string",
+      "description": "Optional: deterministic FreeCAD Python generated from this IR. Filled by generators/freecad_generator.py, not by parsers."
+    },
+    "instruction": {
+      "type": "string",
+      "description": "Optional: natural-language instruction this example answers (used for training examples)."
+    },
+    "cad_plan": {
+      "type": "array",
+      "description": "Optional: ordered human-readable plan steps.",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true,
+  "definitions": {
+    "placement": {
+      "type": ["object", "string"],
+      "pattern": "^unknown$",
+      "description": "Position + rotation. The literal string 'unknown' is allowed when not extractable (never guessed).",
+      "properties": {
+        "position": {
+          "type": ["array", "string"],
+          "description": "[x, y, z] mm.",
+          "items": { "type": "number" }
+        },
+        "rotation": {
+          "type": ["object", "string"],
+          "pattern": "^unknown$",
+          "description": "Axis-angle rotation. The literal string 'unknown' is allowed when not extractable.",
+          "properties": {
+            "axis": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+            "angle": { "type": "number", "description": "degrees" },
+            "quaternion": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+          }
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "description": "Canonical CelidusAI tool name - the shared vocabulary between the agent and the training IR. See #/definitions/operation_groups for the grouping and #/definitions/operation_parameters for per-op parameters.",
+          "type": "string",
+          "enum": [
+            "create_box", "create_cylinder", "create_sphere", "create_cone",
+            "create_torus", "fuse", "fuse_many", "cut", "common",
+            "common_many", "sketch", "sketch_rectangle", "sketch_circle",
+            "sketch_line", "sketch_arc", "sketch_polyline", "sketch_slot",
+            "sketch_regular_polygon", "sketch_spline", "sketch_text",
+            "add_pad", "add_pocket", "add_revolve", "add_loft", "add_sweep",
+            "add_hole", "add_hole_feature", "add_fillet",
+            "add_fillet_feature", "add_chamfer", "add_chamfer_feature",
+            "add_groove", "add_draft", "add_thickness", "add_prism",
+            "add_cylinder", "add_text", "add_linear_pattern",
+            "add_polar_pattern", "add_multitransform", "mirror_object",
+            "new_body", "create_part", "link", "set_color", "set_material",
+            "edit_existing", "move_by", "rename_object", "reset_doc"
+          ]
+        },
+        "name": { "type": "string", "description": "FreeCAD object name in the source file, when known." },
+        "freecad_type": { "type": "string", "description": "Original FreeCAD object type, e.g. 'Part::Box', when known." },
+        "parameters": {
+          "type": "object",
+          "description": "Concrete parameters (mm, degrees, counts). The allowed keys per op type are documented in #/definitions/operation_parameters.",
+          "additionalProperties": { "type": ["number", "integer", "string", "boolean", "null", "array"] }
+        },
+        "placement": { "$ref": "#/definitions/placement" },
+        "dependencies": { "type": "array", "items": { "type": "string" }, "description": "Object names this feature depends on (from ObjectDeps)." },
+        "expressions": {
+          "type": "object",
+          "description": "Named expressions/formulas when stored in the file.",
+          "additionalProperties": { "type": "string" }
+        },
+        "booleans": {
+          "type": "array",
+          "description": "Boolean operands for cut/fuse/common ops.",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "operation_groups": {
+      "type": "object",
+      "description": "Grouping of the canonical operation vocabulary. The generator (generators/freecad_generator.py) fully supports the primitive/sketch/feature/pattern groups; bookkeeping ops carry no buildable geometry and are skipped.",
+      "properties": {
+        "primitives": { "enum": ["create_box", "create_cylinder", "create_sphere", "create_cone", "create_torus"] },
+        "booleans": { "enum": ["fuse", "fuse_many", "cut", "common", "common_many"] },
+        "sketches": { "enum": ["sketch", "sketch_rectangle", "sketch_circle", "sketch_line", "sketch_arc", "sketch_polyline", "sketch_slot"] },
+        "features": { "enum": ["add_pad", "add_pocket", "add_revolve", "add_loft", "add_sweep", "add_hole", "add_fillet", "add_chamfer"] },
+        "patterns": { "enum": ["add_linear_pattern", "add_polar_pattern", "mirror_object"] },
+        "bookkeeping": { "enum": ["new_body", "create_part", "link", "set_color", "set_material", "edit_existing", "move_by", "rename_object", "reset_doc"] },
+        "unsupported": { "enum": ["add_groove", "add_draft", "add_thickness", "add_text", "sketch_regular_polygon", "sketch_spline", "sketch_text", "add_multitransform", "add_prism", "add_cylinder", "add_hole_feature", "add_fillet_feature", "add_chamfer_feature"] }
+      }
+    },
+    "operation_parameters": {
+      "type": "object",
+      "description": "Per-op parameter dictionary of the canonical vocabulary. Each entry lists the known parameter names with their semantic unit/meaning. Validation stays permissive (parameters is additionalProperties) so legacy records always validate; this map is the spec the generator and tooling follow.",
+      "properties": {
+        "create_box": { "description": "length x width x height (mm).", "type": "object" },
+        "create_cylinder": { "description": "radius (mm), height (mm), optional rotation_angle (deg).", "type": "object" },
+        "create_sphere": { "description": "radius (mm).", "type": "object" },
+        "create_cone": { "description": "radius1, radius2, height (mm).", "type": "object" },
+        "create_torus": { "description": "major_radius, minor_radius (mm).", "type": "object" },
+        "fuse": { "description": "operands via op.booleans/dependencies.", "type": "object" },
+        "fuse_many": { "description": ">= 2 operands via op.booleans/dependencies.", "type": "object" },
+        "cut": { "description": ">= 2 operands via op.booleans/dependencies.", "type": "object" },
+        "common": { "description": ">= 2 operands via op.booleans/dependencies.", "type": "object" },
+        "common_many": { "description": ">= 2 operands via op.booleans/dependencies.", "type": "object" },
+        "sketch": { "description": "profile built from record-level sketches[] geometry (coordinates fully determine it).", "type": "object" },
+        "sketch_rectangle": { "description": "length, width (mm); optional cx, cy (mm) offset.", "type": "object" },
+        "sketch_circle": { "description": "radius (mm); optional cx, cy (mm) offset.", "type": "object" },
+        "sketch_line": { "description": "open profile: needs record-level sketch geometry to build a solid.", "type": "object" },
+        "sketch_arc": { "description": "open profile: needs record-level sketch geometry to build a solid.", "type": "object" },
+        "sketch_polyline": { "description": "points ([[x,y]..]); closed flag or coincident endpoints for a closed loop.", "type": "object" },
+        "sketch_slot": { "description": "radius, length (mm); optional cx, cy, angle (deg).", "type": "object" },
+        "add_pad": { "description": "length (mm, positive extrusion); optional direction [dx,dy,dz], sketch name.", "type": "object" },
+        "add_pocket": { "description": "length (mm, positive depth); optional sketch name, direction.", "type": "object" },
+        "add_revolve": { "description": "angle (deg, 0..360); optional axis [dx,dy,dz], center [x,y,z], sketch name.", "type": "object" },
+        "add_loft": { "description": "sections [sketch names], >= 2; or dependencies.", "type": "object" },
+        "add_sweep": { "description": "profile (sketch name), path (sketch name).", "type": "object" },
+        "add_hole": { "description": "radius (mm) or diameter (mm), depth (mm); optional through (bool), position via placement.", "type": "object" },
+        "add_fillet": { "description": "radius (mm); optional edges [indices] (default all).", "type": "object" },
+        "add_chamfer": { "description": "size (mm); optional edges [indices] (default all).", "type": "object" },
+        "add_linear_pattern": { "description": "occurrences (int), length (mm total extent) or spacing (mm); optional direction [dx,dy,dz].", "type": "object" },
+        "add_polar_pattern": { "description": "occurrences (int), angle (deg); optional axis [dx,dy,dz], center [x,y,z].", "type": "object" },
+        "mirror_object": { "description": "plane normal [nx,ny,nz], point [x,y,z] on the mirror plane.", "type": "object" }
+      }
+    }
+  }
+}

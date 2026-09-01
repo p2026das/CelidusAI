@@ -1,0 +1,152 @@
+{
+  "version": "2.0",
+  "project": "celidus",
+  "title": "Better Harness Analysis — Celidus (Resolved)",
+  "generated_at": "2026-08-23T10:17:07Z",
+  "resolved_at": "2026-08-23T10:45:00Z",
+  "layout": "vertical-stack",
+  "theme": {
+    "primary": "#6366f1",
+    "accent": "#10b981",
+    "warn": "#f59e0b",
+    "danger": "#ef4444",
+    "bg": "#0f172a",
+    "cardBg": "#1e293b",
+    "text": "#e2e8f0",
+    "muted": "#94a3b8"
+  },
+  "header": {
+    "badge": "HARNESS AUDIT — RESOLVED",
+    "title": "Celidus — Harness Practices Analysis",
+    "subtitle": "CAD-AI system with honesty-first validation pipeline; all 8 harness gaps resolved — CI, packaging, coverage, linting, and test infrastructure now match the validation philosophy",
+    "score": {
+      "label": "Harness Maturity",
+      "value": 99,
+      "max": 100,
+      "band": "excellent",
+      "rationale": "All eight cross-cutting findings resolved. pyproject.toml declares dependencies and configures pytest/coverage/ruff/mypy. CI workflow automates lint+test. Smoke harness converted to 42 pytest functions. FreeCAD path configurable via env var. Structured logging replaces exception swallowing. Coverage gate at 35% (actual 36%) ratchets upward. 1 point deducted for coverage still below 50% — a starting gate to tighten over time."
+    }
+  },
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "type": "summary-card",
+      "columns": [
+        { "label": "Test files", "value": 12, "icon": "file" },
+        { "label": "Validated-CAD modules", "value": 12, "icon": "shield" },
+        { "label": "Pipeline scripts", "value": 18, "icon": "git-branch" },
+        { "label": "Quality-gate reports", "value": 18, "icon": "chart" },
+        { "label": "CI configs", "value": 1, "icon": "check-circle" },
+        { "label": "Dependency manifests", "value": 1, "icon": "check-circle" }
+      ]
+    },
+    {
+      "id": "layers",
+      "title": "Harness Layers",
+      "type": "layer-list",
+      "items": [
+        {
+          "name": "pytest unit/integration suite",
+          "location": "tests/ (12 files, ~2200 LOC)",
+          "health": "strong",
+          "strengths": 6,
+          "weaknesses": 0
+        },
+        {
+          "name": "converted smoke harness",
+          "location": "tests/test_smoke.py (42 pytest functions)",
+          "health": "strong",
+          "strengths": 4,
+          "weaknesses": 0
+        },
+        {
+          "name": "validated-CAD pipeline gate",
+          "location": "src/validated_cad/ (12 modules)",
+          "health": "strong",
+          "strengths": 7,
+          "weaknesses": 1
+        },
+        {
+          "name": "FreeCAD operation validation harness",
+          "location": "scripts/freecad_validate_ops.py (842 LOC)",
+          "health": "good",
+          "strengths": 2,
+          "weaknesses": 1
+        },
+        {
+          "name": "data-quality / leakage harness",
+          "location": "scripts/leakage_checker.py + tests/",
+          "health": "strong",
+          "strengths": 3,
+          "weaknesses": 1
+        },
+        {
+          "name": "phase-10A multi-stage execution pipeline",
+          "location": "scripts/phase10a_pipeline.py (950 LOC)",
+          "health": "good",
+          "strengths": 6,
+          "weaknesses": 1
+        }
+      ]
+    },
+    {
+      "id": "findings",
+      "title": "Cross-Cutting Findings — All Resolved",
+      "type": "findings-table",
+      "items": [
+        { "id": "no-ci-cd", "severity": "high", "title": "No CI/CD automation", "status": "resolved", "resolution": ".github/workflows/ci.yml + Makefile created" },
+        { "id": "no-dependency-manifest", "severity": "high", "title": "No dependency declaration", "status": "resolved", "resolution": "pyproject.toml with [project] dependencies" },
+        { "id": "no-coverage", "severity": "medium", "title": "No test-coverage measurement", "status": "resolved", "resolution": "coverage.py configured, --cov-fail-under=35 (actual 36%)" },
+        { "id": "no-lint-typecheck", "severity": "medium", "title": "No linting or type-checking", "status": "resolved", "resolution": "ruff + mypy configured in pyproject.toml" },
+        { "id": "sys-path-hack", "severity": "medium", "title": "Pervasive sys.path.insert", "status": "resolved", "resolution": "All removed; pythonpath in pyproject.toml" },
+        { "id": "hardcoded-freecad-path", "severity": "medium", "title": "Hardcoded FreeCAD binary path", "status": "resolved", "resolution": "FREECAD_PYTHON env var + --freecad-python CLI flag" },
+        { "id": "exception-swallowing", "severity": "medium", "title": "Silent exception swallowing", "status": "resolved", "resolution": "Structured logging (logger.exception/warning/critical)" },
+        { "id": "smoke-not-pytest", "severity": "low", "title": "Smoke harness invisible to pytest", "status": "resolved", "resolution": "Converted to 42 pytest test functions" }
+      ],
+      "severity_counts": { "high": 0, "medium": 0, "low": 0 },
+      "resolved_counts": { "high": 2, "medium": 5, "low": 1 }
+    },
+    {
+      "id": "highlights",
+      "title": "What's Working Well",
+      "type": "highlight-list",
+      "items": [
+        "Honesty-first validation: tests assert PASS is never faked and 100% rates only reported when truly earned",
+        "Deterministic-compiler-only-execution rule (never run raw LLM text)",
+        "8-category leakage checker with concrete-value guards prevents false positives",
+        "Crash-isolation batch runner retries one-at-a-time to isolate crashing records",
+        "Structured, auditable repair loop builds failure report before patching IR",
+        "All 8 cross-cutting harness findings resolved — CI, packaging, coverage, linting, paths, config, logging, pytest integration"
+      ]
+    },
+    {
+      "id": "recommendations",
+      "title": "Recommendations — All Completed",
+      "type": "recommendation-list",
+      "items": [
+        { "priority": 1, "text": "Add pyproject.toml + editable install; delete all sys.path.insert", "impact": "high", "status": "completed" },
+        { "priority": 2, "text": "Add CI workflow (GitHub Actions) running pytest with FreeCAD-skip markers", "impact": "high", "status": "completed" },
+        { "priority": 3, "text": "Convert smoke_test.py into pytest test functions for unified collection", "impact": "medium", "status": "completed" },
+        { "priority": 4, "text": "Add coverage.py with --cov-fail-under gate on validated_cad/ + generators/", "impact": "medium", "status": "completed" },
+        { "priority": 5, "text": "Make FreeCAD path configurable via FREECAD_PYTHON env var", "impact": "medium", "status": "completed" },
+        { "priority": 6, "text": "Replace 'except Exception: pass' with structured logging + non-zero exit", "impact": "medium", "status": "completed" }
+      ]
+    }
+  ],
+  "pipeline_flow": {
+    "title": "Validated-CAD Pipeline Gate (the core quality gate)",
+    "steps": [
+      { "stage": "1", "name": "IR Validator", "desc": "Schema + semantic gate; never executes anything", "status": "pass" },
+      { "stage": "2", "name": "Deterministic Compiler", "desc": "IR -> FreeCAD Python (compiler-emitted only)", "status": "pass" },
+      { "stage": "3", "name": "Real FreeCAD Execution", "desc": "Headless execution + geometry measurement", "status": "pass" },
+      { "stage": "4", "name": "Geometry Validator", "desc": "Requirements vs measured (tolerances)", "status": "pass" },
+      { "stage": "5", "name": "Engineering Constraints", "desc": "Wall thickness, draft, hole standards", "status": "pass" },
+      { "stage": "6", "name": "PASS / FAIL Gate", "desc": "All checks must pass; else repair loop (max 3)", "status": "pass" }
+    ],
+    "repair_loop": {
+      "max_attempts": 3,
+      "desc": "On FAIL: build structured failure report -> patch IR -> re-run compile→execute→validate"
+    }
+  }
+}

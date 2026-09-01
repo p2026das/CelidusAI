@@ -1,0 +1,159 @@
+{
+  "part": "mounting_plate_000",
+  "parameters": {
+    "length": 78.0,
+    "width": 33.0,
+    "thickness": 11.0,
+    "hole_diameter": 6.0
+  },
+  "operations": [
+    {
+      "type": "create_box",
+      "name": "base",
+      "parameters": {
+        "length": 78.0,
+        "width": 33.0,
+        "height": 11.0
+      },
+      "placement": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": "unknown"
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "hole",
+      "parameters": {
+        "radius": 3.0,
+        "height": 11.0
+      },
+      "placement": {
+        "position": [
+          10.0,
+          10.0,
+          0
+        ],
+        "rotation": "unknown"
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "hole",
+      "parameters": {
+        "radius": 3.0,
+        "height": 11.0
+      },
+      "placement": {
+        "position": [
+          68.0,
+          10.0,
+          0
+        ],
+        "rotation": "unknown"
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "hole",
+      "parameters": {
+        "radius": 3.0,
+        "height": 11.0
+      },
+      "placement": {
+        "position": [
+          10.0,
+          23.0,
+          0
+        ],
+        "rotation": "unknown"
+      }
+    },
+    {
+      "type": "create_cylinder",
+      "name": "hole",
+      "parameters": {
+        "radius": 3.0,
+        "height": 11.0
+      },
+      "placement": {
+        "position": [
+          68.0,
+          23.0,
+          0
+        ],
+        "rotation": "unknown"
+      }
+    },
+    {
+      "type": "cut",
+      "name": "plate",
+      "parameters": {},
+      "booleans": [
+        "base",
+        "hole",
+        "hole",
+        "hole",
+        "hole"
+      ],
+      "placement": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": "unknown"
+      }
+    }
+  ],
+  "expected_geometry": {
+    "bounding_box": {
+      "xmin": 0.0,
+      "ymin": 0.0,
+      "zmin": 0.0,
+      "xmax": 78.0,
+      "ymax": 33.0,
+      "zmax": 11.0,
+      "length_x": 78.0,
+      "length_y": 33.0,
+      "length_z": 11.0
+    },
+    "volume": 27069.92930917844,
+    "surface_area": 8193.185789489242,
+    "center_of_mass": "unknown",
+    "feature_count": 6,
+    "hole_count": 0
+  },
+  "instruction": "Create a 78.0 x 33.0 x 11.0 mm mounting plate with four 6.0 mm diameter holes near the corners.",
+  "cad_plan": [
+    "Create a rectangular block 78 x 33 x 11 mm.",
+    "Create a cylinder of radius 3 mm and height 11 mm.",
+    "Create a cylinder of radius 3 mm and height 11 mm.",
+    "Create a cylinder of radius 3 mm and height 11 mm.",
+    "Create a cylinder of radius 3 mm and height 11 mm.",
+    "Cut the subtractive solids from the base (plate)."
+  ],
+  "freecad_code": "import FreeCAD as App\nimport Part\nimport math\n\ndoc = App.newDocument('mounting_plate_000')\n\nobj_0 = Part.makeBox(78, 33, 11, App.Vector(0, 0, 0))\nPart.show(obj_0, 'base')\nobj_1 = Part.makeCylinder(3, 11, App.Vector(10, 10, 0), App.Vector(0, 0, 1))\nPart.show(obj_1, 'hole')\nobj_2 = Part.makeCylinder(3, 11, App.Vector(68, 10, 0), App.Vector(0, 0, 1))\nPart.show(obj_2, 'hole')\nobj_3 = Part.makeCylinder(3, 11, App.Vector(10, 23, 0), App.Vector(0, 0, 1))\nPart.show(obj_3, 'hole')\nobj_4 = Part.makeCylinder(3, 11, App.Vector(68, 23, 0), App.Vector(0, 0, 1))\nPart.show(obj_4, 'hole')\nobj_5 = ((((obj_0).cut(obj_1)).cut(obj_2)).cut(obj_3)).cut(obj_4)\nPart.show(obj_5, 'plate')\n\nApp.ActiveDocument.recompute()\nprint(\"generated mounting_plate_000 with 6 operations\")",
+  "source": {
+    "kind": "synthetic",
+    "file": "",
+    "category": "mounting_plate",
+    "keywords": [
+      "mounting_plate",
+      "synthetic"
+    ],
+    "content_hash": ""
+  },
+  "difficulty": 5,
+  "nl_source": "handwritten",
+  "feature_history": true,
+  "has_parameters": true,
+  "meta": {
+    "classification": "A",
+    "class_reason": "valid solid, measured geometry (volume within 1%% of recorded expected)",
+    "difficulty": 5
+  }
+}

@@ -757,14 +757,23 @@ def set_property(doc, target, property, value):
     require_freecad()
     obj = get_object(doc, target)
     prop = property
-    if hasattr(obj, prop):
-        obj.set(prop, value)
-    else:
+    if not hasattr(obj, prop):
         raise ToolError(
             "%s has no property '%s'. Known props: %s" % (
                 obj.Name, prop, ", ".join(obj.PropertiesList[:20]))
         )
+    _set_prop(obj, prop, value)
     return "set %s.%s = %s" % (obj.Name, prop, value)
+
+
+def _set_prop(obj, prop, value):
+    """Set a FreeCAD property. Part primitives expose obj.set(); PartDesign
+    features (Pad, Pocket, ...) don't - fall back to attribute assignment,
+    which FreeCAD turns into a real parametric property write either way."""
+    try:
+        obj.set(prop, value)
+    except AttributeError:
+        setattr(obj, prop, value)
 
 
 def edit_existing(doc, target, property, value):
@@ -777,7 +786,7 @@ def edit_existing(doc, target, property, value):
             "%s has no '%s' property to edit. Known: %s" % (
                 obj.Name, prop, ", ".join(obj.PropertiesList[:20]))
         )
-    obj.set(prop, value)
+    _set_prop(obj, prop, value)
     return "%s.%s = %s (parametric edit)" % (obj.Name, prop, value)
 
 

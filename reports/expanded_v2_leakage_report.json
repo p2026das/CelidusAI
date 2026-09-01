@@ -1,0 +1,449 @@
+{
+ "input_splits": {
+  "train": 599,
+  "validation": 49,
+  "test": 29
+ },
+ "duplicate_pairs_per_category": {
+  "train": {
+   "sig": 268,
+   "params": 1038,
+   "seq": 15,
+   "instr": 14,
+   "part": 1
+  },
+  "validation": {
+   "sig": 13,
+   "params": 5,
+   "instr": 1
+  },
+  "test": {
+   "sig": 15,
+   "params": 12,
+   "seq": 12,
+   "instr": 6
+  },
+  "train_vs_validation": {
+   "instruction": 0,
+   "parameters": 111,
+   "geometry": 0,
+   "op_sequence": 1,
+   "op_signature": 159,
+   "part_name": 0
+  },
+  "train_vs_test": {
+   "instruction": 2,
+   "parameters": 0,
+   "geometry": 0,
+   "op_sequence": 0,
+   "op_signature": 78,
+   "part_name": 0
+  },
+  "validation_vs_test": {
+   "instruction": 0,
+   "parameters": 0,
+   "geometry": 0,
+   "op_sequence": 0,
+   "op_signature": 23,
+   "part_name": 0
+  }
+ },
+ "confirmed_exact_leak_round_table": {
+  "test": "user_build_368",
+  "train": [
+   "user_build_7",
+   "user_build_29"
+  ],
+  "category": "duplicate_instruction"
+ },
+ "drop_policy": {
+  "dropped_categories": {
+   "intra_split": [
+    "duplicate_instruction",
+    "exact_duplicate",
+    "identical_op_sequence"
+   ],
+   "cross_split": [
+    "geometry",
+    "instruction",
+    "op_sequence",
+    "parameters",
+    "part_name"
+   ]
+  },
+  "reported_but_kept": [
+   "intra-split duplicate_parameters / duplicate_geometry (redundancy, not contamination)",
+   "op_signature overlaps (by-design family splits; novelty is enforced by benchmark_v2 operation-generalization tests)"
+  ]
+ },
+ "flagged_parts": [
+  "1x10-female-pin-header",
+  "2020_corner_bracket",
+  "2020x50_V_slot_profile",
+  "45x45 mm ",
+  "8cm floor drain",
+  "AerosolBox",
+  "Batman shelf",
+  "Caisson",
+  "Component_IR",
+  "ComputerDesk (100 x 50 x 75 cm WDH)",
+  "Concrete block",
+  "Corner_bracket",
+  "DIN127_CLASS_B_M10GrowerWasher",
+  "DN15_Stamped_Flange",
+  "Dir_C",
+  "Dir_D",
+  "Dishwasher_600mm",
+  "FCBL_table_parametric",
+  "Flapper TOP",
+  "FootPAD",
+  "Frax3D ventilador",
+  "Futaba3003-4-arms-horn",
+  "Futaba3003-big-rounded-horn",
+  "Generic siphon",
+  "Hirth-joint-generator",
+  "ISO4762_Hex_Socket_Head_Cap_Screw_M3x10",
+  "IkeaLikeChair",
+  "Insert_GND",
+  "LM10uu",
+  "LinearSlide-MGN15x-Block",
+  "Mannequin_mp-dummy-1850mm-sitting-000",
+  "Mannequin_mp-dummy-VariableHeight-standing-001",
+  "Motor-CC-3.3V-WlToy911",
+  "Mount nema23",
+  "NEMA-17_Stepper_Motor_40mm",
+  "PLA",
+  "PPA150",
+  "Perfil_R_5851",
+  "Plate Wheel simplex 5x2,5",
+  "PressureBag OpenLung",
+  "Profile-30x30-B-Type_Slot8",
+  "Profile-40x40L-I-Type_Slot8",
+  "Respirador ResistenciaTeam",
+  "Rib AA",
+  "Rib presion",
+  "SG90-1-arm-horn",
+  "SG90-2-arms-horn",
+  "SG90-4-arms-horn",
+  "SM-S4303R-4-arm-horn",
+  "SM-S4303R-big-rounded-horn",
+  "SM-S4303R-small-rounded-horn",
+  "SelfieCAT",
+  "Shopping Handle x2 x3",
+  "Slab adjustable scaffolder",
+  "Sprocket ISO606 simplex 5x2,5 z08",
+  "Surgical mask strap",
+  "Tapa",
+  "Trapezoidal_nut",
+  "Trapezoidal_nut_cross-section",
+  "WaveShareSD",
+  "Winch-Model1-Motor-Cable-Coil",
+  "arrow rest",
+  "battery-AA",
+  "battery-AAA",
+  "battery_lipo_3_7v_240mah",
+  "cabin_back",
+  "cabin_bumper",
+  "cabin_flashlight",
+  "cabin_roof",
+  "door-hinge-pin",
+  "door-wall",
+  "drawing-pin",
+  "fan-40x40mm",
+  "heat-sink-19x19x5mm",
+  "jumper-cap-2.54mm",
+  "makerbeam_cornercube",
+  "pcb-terminal-block-female-1x4",
+  "plate-thick_bottom",
+  "pocket text 30cm 2 sided Bow T Square",
+  "quad_robot_body_bottom",
+  "res-1_4w-1K",
+  "rivet-1",
+  "rotatory-enconder",
+  "servo-rounded-horn",
+  "user_build_29",
+  "user_build_368",
+  "user_build_7",
+  "washbasin 48x43cm",
+  "wooden folding chair"
+ ],
+ "drop_reasons": {
+  "1x10-female-pin-header": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "2020_corner_bracket": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "2020x50_V_slot_profile": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "45x45 mm ": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "8cm floor drain": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "AerosolBox": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Batman shelf": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Caisson": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Component_IR": [
+   "op_sequence (cross cross_train_vs_validation)"
+  ],
+  "ComputerDesk (100 x 50 x 75 cm WDH)": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Concrete block": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Corner_bracket": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "DIN127_CLASS_B_M10GrowerWasher": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "DN15_Stamped_Flange": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Dir_C": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Dir_D": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Dishwasher_600mm": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "FCBL_table_parametric": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Flapper TOP": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "FootPAD": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Frax3D ventilador": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Futaba3003-4-arms-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Futaba3003-big-rounded-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Generic siphon": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Hirth-joint-generator": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "ISO4762_Hex_Socket_Head_Cap_Screw_M3x10": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "IkeaLikeChair": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Insert_GND": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "LM10uu": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "LinearSlide-MGN15x-Block": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Mannequin_mp-dummy-1850mm-sitting-000": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Mannequin_mp-dummy-VariableHeight-standing-001": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Motor-CC-3.3V-WlToy911": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Mount nema23": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "NEMA-17_Stepper_Motor_40mm": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "PLA": [
+   "op_sequence (cross cross_train_vs_validation)"
+  ],
+  "PPA150": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Perfil_R_5851": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Plate Wheel simplex 5x2,5": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "PressureBag OpenLung": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Profile-30x30-B-Type_Slot8": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Profile-40x40L-I-Type_Slot8": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Respirador ResistenciaTeam": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Rib AA": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Rib presion": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SG90-1-arm-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SG90-2-arms-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SG90-4-arms-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SM-S4303R-4-arm-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SM-S4303R-big-rounded-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SM-S4303R-small-rounded-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "SelfieCAT": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Shopping Handle x2 x3": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Slab adjustable scaffolder": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Sprocket ISO606 simplex 5x2,5 z08": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Surgical mask strap": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Tapa": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Trapezoidal_nut": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Trapezoidal_nut_cross-section": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "WaveShareSD": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "Winch-Model1-Motor-Cable-Coil": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "arrow rest": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "battery-AA": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "battery-AAA": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "battery_lipo_3_7v_240mah": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "cabin_back": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "cabin_bumper": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "cabin_flashlight": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "cabin_roof": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "door-hinge-pin": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "door-wall": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "drawing-pin": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "fan-40x40mm": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "heat-sink-19x19x5mm": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "jumper-cap-2.54mm": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "makerbeam_cornercube": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "pcb-terminal-block-female-1x4": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "plate-thick_bottom": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "pocket text 30cm 2 sided Bow T Square": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "quad_robot_body_bottom": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "res-1_4w-1K": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "rivet-1": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "rotatory-enconder": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "servo-rounded-horn": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "user_build_29": [
+   "instruction (cross cross_train_vs_test)"
+  ],
+  "user_build_368": [
+   "instruction (cross cross_train_vs_test)"
+  ],
+  "user_build_7": [
+   "instruction (cross cross_train_vs_test)"
+  ],
+  "washbasin 48x43cm": [
+   "parameters (cross cross_train_vs_validation)"
+  ],
+  "wooden folding chair": [
+   "parameters (cross cross_train_vs_validation)"
+  ]
+ },
+ "drop_counts_per_split": {
+  "train": 72,
+  "validation": 16,
+  "test": 1
+ },
+ "remaining_after_drop": {
+  "train": 527,
+  "validation": 33,
+  "test": 28
+ }
+}

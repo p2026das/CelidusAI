@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+          pip install jsonschema
+
+      - name: Lint with ruff
+        run: ruff check src/ generators/ scripts/ tests/
+
+      - name: Type-check with mypy
+        run: mypy || true  # non-blocking initially; tighten once baseline is clean
+
+      - name: Run tests with coverage gate
+        run: pytest
+
+  freecad-validation:
+    # Optional: only runs when FreeCAD is available via a self-hosted runner
+    runs-on: self-hosted
+    if: false  # enable when a FreeCAD-capable runner is registered
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install test deps
+        run: pip install jsonschema pytest
+
+      - name: Run FreeCAD operation validation
+        run: $FREECAD_PYTHON scripts/freecad_validate_ops.py
+
+      - name: Run validated-CAD benchmark
+        run: $FREECAD_PYTHON scripts/run_validated_cad_benchmark.py

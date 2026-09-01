@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\celidus\scripts\audit_stage2_measure_originals.py", line 135, in main
+    agg = aggregate(shapes) if shapes else None
+          ^^^^^^^^^^^^^^^^^
+  File "D:\celidus\scripts\audit_stage2_measure_originals.py", line 74, in aggregate
+    vol = sum(s.Volume for s in solids)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\celidus\scripts\audit_stage2_measure_originals.py", line 74, in <genexpr>
+    vol = sum(s.Volume for s in solids)
+              ^^^^^^^^
+Base.FreeCADError: Unknown exception while reading attribute 'Volume' of object 'TopoShape'

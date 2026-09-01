@@ -1,0 +1,19 @@
+{
+  "benchmark_100": {
+    "dataset": "benchmark_100",
+    "total": 100,
+    "A_directly_trainable": 100,
+    "B_trainable_after_transformation": 0,
+    "C_knowledge_only": 0,
+    "D_invalid": 0
+  },
+  "expanded_677": {
+    "dataset": "expanded_677",
+    "total": 677,
+    "A_directly_trainable": 116,
+    "B_trainable_after_transformation": 542,
+    "C_knowledge_only": 19,
+    "D_invalid": 0
+  },
+  "note": "A = instruction+parameters+IR+executable FreeCAD code; B = operations/parameters present but freecad_code unknown (needs generator extension for sketch ops); C = build123d concept seeds (knowledge, not executable); D = unusable."
+}

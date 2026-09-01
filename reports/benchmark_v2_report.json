@@ -1,0 +1,19 @@
+{
+ "candidates": 186,
+ "measured_ok": 185,
+ "execution_failures": [
+  [
+   "benchmark_c_pad_fillet_003",
+   "exec error: class StdFail_NotDone BRep_API: command not done"
+  ]
+ ],
+ "leak_dropped": [],
+ "kept": 185,
+ "kept_by_type": {
+  "param": 60,
+  "composition": 66,
+  "operation": 59
+ },
+ "minimum_per_type": 50,
+ "shortfalls": {}
+}
