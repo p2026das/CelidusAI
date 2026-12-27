@@ -20,6 +20,7 @@ Pure stdlib (urllib) so the server can learn without FreeCAD installed.
 
 import json
 import os
+import re
 import subprocess
 import time
 import urllib.parse
@@ -95,7 +96,7 @@ def download_part(part, dest_dir, opener=None):
     remote path from ever touching the filesystem). Returns the local path
     or None on failure."""
     sha = part.get("sha") or ""
-    if not sha:
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", sha):
         return None
     os.makedirs(dest_dir, exist_ok=True)
     local = os.path.join(dest_dir, sha + ".FCStd")

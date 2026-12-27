@@ -75,6 +75,8 @@ LIBRARY_DIR = os.environ.get(
 LIBRARY_BATCH = int(os.environ.get("CELIDUSAI_LIBRARY_BATCH", "20"))
 LIBRARY_PARTS_MAX = int(os.environ.get("CELIDUSAI_LIBRARY_PARTS_MAX", "150"))
 LIBRARY_ROUND_PAUSE = float(os.environ.get("CELIDUSAI_LIBRARY_ROUND_PAUSE", "2"))
+LIBRARY_AUTOSTART = os.environ.get("CELIDUSAI_LIBRARY_AUTOSTART", "").lower() in (
+    "1", "true", "yes")
 MAX_REQUEST_BYTES = int(os.environ.get("CELIDUSAI_MAX_REQUEST_BYTES", "2000000"))
 
 FREECAD_HINTS = [
@@ -3021,10 +3023,11 @@ class CelidusAIServer(object):
             "dir": LIBRARY_DIR,
         }
         self._library_stop = threading.Event()
-        try:
-            self.start_library_learning()
-        except Exception:  # noqa: BLE001 - library is a bonus, never fatal
-            pass
+        if LIBRARY_AUTOSTART:
+            try:
+                self.start_library_learning()
+            except Exception:  # noqa: BLE001 - library is a bonus, never fatal
+                pass
         # build123d docs: parametric CAD concept knowledge (idempotent seed).
         self.build123d_learned = 0
         try:

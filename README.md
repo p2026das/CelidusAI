@@ -227,10 +227,12 @@ idempotent (per-file content hash) and bounded
 elsewhere with `CELIDUSAI_EXAMPLES_DIR` and inspect what it learned via
 `GET /api/insights` or re-run the scan with `POST /api/learn/examples`.
 
-**Learns from the FreeCAD community parts library.** Beyond the built-in
-examples, the server continuously trains on the 3,200+ parts of the
-[FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library) repo — in the
-background, without ever cloning it. A one-time GitHub API snapshot of the
+**Learns from the FreeCAD community parts library (opt-in).** Beyond the
+built-in examples, the server can train on the 3,200+ parts of the
+[FreeCAD-library](https://github.com/FreeCAD/FreeCAD-library) repo without
+cloning it. Automatic background downloading from GitHub is **off by default**;
+start it explicitly with `POST /api/library/learn` or set
+`CELIDUSAI_LIBRARY_AUTOSTART=1`. A one-time GitHub API snapshot of the
 repo's file tree (`fclib_tree.json`) lists every part; they download one at a
 time from `raw.githubusercontent.com`, are parsed with the same .FCStd
 miner, and are stored with their **category + keywords** derived from the
@@ -243,6 +245,7 @@ self-authoring tool library. Learning is resumable (git blob hashes make
 every part idempotent — restarts never re-download), polite (batched,
 paced rounds), and capped per run (`CELIDUSAI_LIBRARY_PARTS_MAX`, default
 150 new parts per server run; `POST /api/library/learn` continues).
+Set `CELIDUSAI_LIBRARY_AUTOSTART=1` to auto-start downloading on server launch.
 Progress shows in the launcher and via `GET /api/library/status`; tune with
 `CELIDUSAI_LIBRARY_TREE`, `CELIDUSAI_LIBRARY_DIR`, `CELIDUSAI_LIBRARY_BATCH`.
 
