@@ -96,10 +96,9 @@ def _load_env_file():
 _load_env_file()
 
 
-def resolve_api_key(env_vars, config_key, service):
-    """Resolve an API key from, in order: environment variables, a JSON config
-    file at ``~/.celidusai.json``. Raises a helpful RuntimeError if absent."""
-    for var in env_vars:
+def lookup_api_key(env_vars, config_key):
+    """Return a configured API key, or None if none is set."""
+    for var in env_vars or ():
         value = os.environ.get(var)
         if value and value.strip():
             return value.strip()
@@ -112,12 +111,68 @@ def resolve_api_key(env_vars, config_key, service):
             return str(value).strip()
     except (OSError, ValueError):
         pass
+    return None
+
+
+def resolve_api_key(env_vars, config_key, service):
+    """Resolve an API key from, in order: environment variables, a JSON config
+    file at ``~/.celidusai.json``. Raises a helpful RuntimeError if absent."""
+    value = lookup_api_key(env_vars, config_key)
+    if value:
+        return value
+    config_path = os.path.join(os.path.expanduser("~"), ".celidusai.json")
     raise RuntimeError(
         "No API key found for %s.\n"
-        "Set the environment variable %s, add {\"%s\": \"...\"} to %s,\n"
-        "or copy .env.example to src/.env and fill it in."
+        "Enter your API key in the CelidusAI UI, set the environment variable %s,\n"
+        "add {\"%s\": \"...\"} to %s, or copy .env.example to src/.env and fill it in."
         % (service, env_vars[0], config_key, config_path)
     )
+
+
+def _completer_key_attr(completer):
+    for attr in ("_api_key", "api_key", "_token", "token"):
+        if hasattr(completer, attr):
+            return attr
+    return None
+
+
+def completer_needs_api_key(completer):
+    """True when the provider requires a key that is not configured yet."""
+    if completer is None or not getattr(completer, "api_key_env_vars", None):
+        return False
+    attr = _completer_key_attr(completer)
+    if attr and getattr(completer, attr):
+        return False
+    return lookup_api_key(
+        getattr(completer, "api_key_env_vars", ()),
+        getattr(completer, "api_key_config_key", ""),
+    ) is None
+
+
+def set_completer_api_key(completer, api_key):
+    """Store a user-supplied key in memory on the completer (never on disk)."""
+    attr = _completer_key_attr(completer) or "_api_key"
+    setattr(completer, attr, (api_key or "").strip())
+
+
+def prompt_for_api_key(completer, parent=None):
+    """Ask the user for their API key with a Qt dialog (FreeCAD GUI only)."""
+    if QtWidgets is None:
+        return None
+    service = getattr(completer, "service_name", None) or getattr(
+        completer, "provider", "provider")
+    text, ok = QtWidgets.QInputDialog.getText(
+        parent,
+        "CelidusAI - %s API key" % service,
+        "Enter your %s API key.\n"
+        "It is kept in memory for this session only." % service,
+        QtWidgets.QLineEdit.Password,
+    )
+    if not ok or not (text or "").strip():
+        return None
+    key = text.strip()
+    set_completer_api_key(completer, key)
+    return key
 
 
 def _require_module(name):
@@ -199,6 +254,9 @@ class OpenAICompleter(object):
     """Chat completion client for OpenAI."""
 
     provider = "OpenAI"
+    service_name = "OpenAI"
+    api_key_env_vars = ("OPENAI_API_KEY",)
+    api_key_config_key = "openai_api_key"
     default_model = "gpt-4o"
 
     def __init__(self, model=None, api_key=None):
@@ -244,6 +302,9 @@ class AnthropicCompleter(object):
     """Chat completion client for Anthropic's Claude."""
 
     provider = "Anthropic"
+    service_name = "Anthropic"
+    api_key_env_vars = ("ANTHROPIC_API_KEY", "CLAUDE_API_KEY")
+    api_key_config_key = "anthropic_api_key"
     default_model = "claude-3-5-sonnet-20241022"
 
     def __init__(self, model=None, api_key=None):
@@ -302,6 +363,9 @@ class MistralCompleter(object):
     """Chat completion client for Mistral AI."""
 
     provider = "Mistral AI"
+    service_name = "Mistral AI"
+    api_key_env_vars = ("MISTRAL_API_KEY",)
+    api_key_config_key = "mistral_api_key"
     default_model = "mistral-large-latest"
 
     def __init__(self, model=None, api_key=None):
@@ -371,6 +435,9 @@ class OpenRouterCompleter(object):
     """
 
     provider = "OpenRouter"
+    service_name = "OpenRouter"
+    api_key_env_vars = ("OPENROUTER_API_KEY",)
+    api_key_config_key = "openrouter_api_key"
     default_model = "openai/gpt-4o-mini"
 
     def __init__(self, model=None, api_key=None):
@@ -979,11 +1046,21 @@ else:
             if not text:
                 return
 
-            self.append_user(text)
-            self.chat_input.clear()
             if CLEAR_PATTERN.match(text):
+                self.append_user(text)
+                self.chat_input.clear()
                 self.clear_document()
                 return
+            if completer_needs_api_key(self.completer):
+                if not prompt_for_api_key(self.completer, self):
+                    self.append_error(
+                        "%s API key is required. Enter a key to use this provider."
+                        % (getattr(self.completer, "service_name", None)
+                           or self.completer.provider)
+                    )
+                    return
+            self.append_user(text)
+            self.chat_input.clear()
             self.set_busy(True)
             try:
                 system = build_system_message(App.ActiveDocument)

@@ -1,0 +1,413 @@
+{
+  "when": "2026-09-30 00:47:31",
+  "results": [
+    {
+      "provider_model": "codecraft/claude-fable-5",
+      "status": 200,
+      "secs": 19.2,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/claude-fable-5.1",
+      "status": 200,
+      "secs": 15.9,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/claude-mythos-preview",
+      "status": 200,
+      "secs": 8.2,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/claude-opus-4.6",
+      "status": 200,
+      "secs": 14.7,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/claude-opus-4.7",
+      "status": 200,
+      "secs": 19.1,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/claude-opus-4.8",
+      "status": 200,
+      "secs": 20.2,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/claude-opus-5",
+      "status": 200,
+      "secs": 14.5,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/claude-opus-5.5",
+      "status": 200,
+      "secs": 18.6,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/claude-sonnet-5",
+      "status": 200,
+      "secs": 15.5,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/deepseek-v4-flash-0731",
+      "status": 200,
+      "secs": 21.0,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/deepseek-v4-pro-0813",
+      "status": 200,
+      "secs": 10.9,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/deepseek-v4-pro-max",
+      "status": null,
+      "secs": 19.4,
+      "plan": null,
+      "hole": false,
+      "note": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    {
+      "provider_model": "codecraft/gemini-3.1-pro",
+      "status": 200,
+      "secs": 23.4,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/gemini-3.6-flash",
+      "status": 200,
+      "secs": 20.4,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/gemini-3.7-flash",
+      "status": 200,
+      "secs": 23.2,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/gemma-2-2b",
+      "status": 200,
+      "secs": 21.4,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "codecraft/glm-5.2",
+      "status": null,
+      "secs": 19.5,
+      "plan": null,
+      "hole": false,
+      "note": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    {
+      "provider_model": "codecraft/glm-5.3",
+      "status": null,
+      "secs": 19.5,
+      "plan": null,
+      "hole": false,
+      "note": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    {
+      "provider_model": "codecraft/gpt-5.5",
+      "status": 200,
+      "secs": 11.3,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/gpt-5.5-pro",
+      "status": 200,
+      "secs": 19.9,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/gpt-5.6-luna",
+      "status": null,
+      "secs": 19.5,
+      "plan": null,
+      "hole": false,
+      "note": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    {
+      "provider_model": "codecraft/gpt-5.6-sol",
+      "status": null,
+      "secs": 19.5,
+      "plan": null,
+      "hole": false,
+      "note": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    {
+      "provider_model": "codecraft/gpt-5.6-terra",
+      "status": 200,
+      "secs": 15.3,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/grok-4.5",
+      "status": 200,
+      "secs": 12.0,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/grok-4.6",
+      "status": 200,
+      "secs": 12.7,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/kimi-k2.6",
+      "status": 200,
+      "secs": 13.6,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/kimi-k3",
+      "status": 200,
+      "secs": 17.3,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/muse-spark-1.1",
+      "status": null,
+      "secs": 19.5,
+      "plan": null,
+      "hole": false,
+      "note": "URLError: <urlopen error [WinError 10054] An existing connection was forcibly closed by the remote host>"
+    },
+    {
+      "provider_model": "codecraft/qwen3.7-max",
+      "status": 200,
+      "secs": 13.1,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/qwen3.8-27b",
+      "status": 200,
+      "secs": 9.6,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/qwen3.8-max",
+      "status": 200,
+      "secs": 10.5,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/seed-2.1-pro",
+      "status": 200,
+      "secs": 9.3,
+      "plan": "create_box add_hole",
+      "hole": true,
+      "note": ""
+    },
+    {
+      "provider_model": "codecraft/seed-2.1-turbo",
+      "status": 200,
+      "secs": 20.2,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "openrouter/nvidia/nemotron-3-super-120b-a12b:free",
+      "status": 200,
+      "secs": 3.8,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "status": 200,
+      "secs": 0.8,
+      "plan": null,
+      "hole": false,
+      "note": "empty response"
+    },
+    {
+      "provider_model": "openrouter/nvidia/nemotron-3.5-lightning:free",
+      "status": null,
+      "secs": 90.1,
+      "plan": null,
+      "hole": false,
+      "note": "TimeoutError: The read operation timed out"
+    },
+    {
+      "provider_model": "openrouter/qwen/qwen3.8-27b:free",
+      "status": 200,
+      "secs": 19.2,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "openrouter/inclusionai/ling-3.0-flash-sante:free",
+      "status": 200,
+      "secs": 2.8,
+      "plan": "create_box create_cylinder",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "openrouter/cohere/north-mini-code:free",
+      "status": 200,
+      "secs": 3.0,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "openrouter/google/gemma-4-31b-it:free",
+      "status": 429,
+      "secs": 0.3,
+      "plan": null,
+      "hole": false,
+      "note": "{'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'google/gemma-4-31b-it:free is tempora"
+    },
+    {
+      "provider_model": "openrouter/thinkingmachines/inkling-small:free",
+      "status": 403,
+      "secs": 0.4,
+      "plan": null,
+      "hole": false,
+      "note": "{'message': 'thinkingmachines/inkling-small:free is only available on agentic harnesses. Try plugging it into "
+    },
+    {
+      "provider_model": "openrouter/dots-studio/dots-3-note-preview:free",
+      "status": 200,
+      "secs": 4.0,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "openrouter/poolside/laguna-s-2.1:free",
+      "status": 200,
+      "secs": 9.2,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "nvidia/z-ai/glm-5.3-flash",
+      "status": 200,
+      "secs": 53.2,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
+      "status": null,
+      "secs": 90.1,
+      "plan": null,
+      "hole": false,
+      "note": "TimeoutError: The read operation timed out"
+    },
+    {
+      "provider_model": "nvidia/nvidia/nemotron-3-super-120b-a12b",
+      "status": 200,
+      "secs": 1.2,
+      "plan": "create_box",
+      "hole": false,
+      "note": ""
+    },
+    {
+      "provider_model": "google/gemini-flash-lite-latest",
+      "status": 401,
+      "secs": 0.2,
+      "plan": null,
+      "hole": false,
+      "note": "{'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login"
+    },
+    {
+      "provider_model": "google/gemini-flash-latest",
+      "status": 401,
+      "secs": 0.1,
+      "plan": null,
+      "hole": false,
+      "note": "{'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login"
+    },
+    {
+      "provider_model": "google/gemini-2.5-flash",
+      "status": 401,
+      "secs": 0.1,
+      "plan": null,
+      "hole": false,
+      "note": "{'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login"
+    },
+    {
+      "provider_model": "google/gemini-2.5-flash-lite",
+      "status": 401,
+      "secs": 0.1,
+      "plan": null,
+      "hole": false,
+      "note": "{'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login"
+    },
+    {
+      "provider_model": "google/gemini-3.1-flash-lite",
+      "status": 401,
+      "secs": 0.1,
+      "plan": null,
+      "hole": false,
+      "note": "{'code': 401, 'message': 'Request had invalid authentication credentials. Expected OAuth 2 access token, login"
+    }
+  ]
+}

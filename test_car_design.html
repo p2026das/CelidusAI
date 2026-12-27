@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CelidusAI Car Design Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        .status { padding: 15px; margin: 10px 0; border-radius: 5px; background: #f0f0f0; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .info { background: #d1ecf1; color: #0c5460; }
+        button { padding: 12px 24px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; margin: 10px 5px; }
+        button:hover { background: #0056b3; }
+        #output { margin-top: 20px; padding: 15px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; white-space: pre-wrap; font-family: monospace; font-size: 12px; max-height: 400px; overflow-y: auto; }
+        h1 { color: #333; }
+        .step { margin: 5px 0; padding: 5px; border-left: 3px solid #007bff; }
+    </style>
+</head>
+<body>
+    <h1>🚗 CelidusAI Car Design Test</h1>
+    
+    <div class="status info">
+        <strong>Status:</strong> <span id="connection">Checking connection...</span><br>
+        <strong>FreeCAD Driver:</strong> <span id="driver">...</span>
+    </div>
+
+    <button onclick="testSimpleBox()">🔷 Test: Simple Box</button>
+    <button onclick="testCarDesign()">🚗 Test: Car Design</button>
+    <button onclick="testCustomPrompt()">✏️ Custom Prompt</button>
+    <button onclick="clearOutput()">🗑️ Clear</button>
+
+    <div style="margin: 15px 0;">
+        <input type="text" id="customPrompt" placeholder="Enter your design prompt..." style="width: 500px; padding: 8px; font-size: 14px;" value="create a sports car with spoiler">
+    </div>
+
+    <div id="output"></div>
+
+    <script>
+        const API = 'http://127.0.0.1:8123/api';
+        let currentJobId = null;
+
+        async function checkStatus() {
+            try {
+                const res = await fetch(`${API}/status`);
+                const data = await res.json();
+                document.getElementById('connection').textContent = 'Connected ✅';
+                document.getElementById('driver').textContent = data.driver_connected ? 'Connected ✅' : 'Not connected ❌';
+                return data.driver_connected;
+            } catch (e) {
+                document.getElementById('connection').textContent = 'Error: ' + e.message;
+                return false;
+            }
+        }
+
+        async function submitDesign(prompt) {
+            log(`\n📤 Submitting: "${prompt}"\n`);
+            
+            try {
+                const res = await fetch(`${API}/build`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+                
+                const data = await res.json();
+                currentJobId = data.job_id;
+                log(`✅ Job created: ${currentJobId}\n`);
+                
+                // Poll for results
+                pollJob(currentJobId);
+                
+            } catch (e) {
+                log(`❌ Error: ${e.message}\n`, 'error');
+            }
+        }
+
+        async function pollJob(jobId) {
+            log('⏳ Waiting for LLM response...\n');
+            
+            for (let i = 0; i < 30; i++) {
+                await new Promise(r => setTimeout(r, 1000));
+                
+                try {
+                    const res = await fetch(`${API}/jobs/${jobId}`);
+                    const job = await res.json();
+                    
+                    if (job.steps && job.steps.length > 0) {
+                        log('\n📋 Build Steps:\n', 'info');
+                        job.steps.forEach(step => {
+                            log(`  [${step.kind}] ${step.text}\n`);
+                        });
+                    }
+                    
+                    if (job.status === 'done') {
+                        log('\n✅ Build completed successfully!\n', 'success');
+                        if (job.summary) log(`Summary: ${job.summary}\n`);
+                        break;
+                    } else if (job.status === 'failed') {
+                        log(`\n❌ Build failed: ${job.error}\n`, 'error');
+                        break;
+                    } else {
+                        log(`Status: ${job.status}... (${i+1}s)\n`);
+                    }
+                } catch (e) {
+                    log(`Poll error: ${e.message}\n`);
+                }
+            }
+        }
+
+        function log(text, type = '') {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            div.className = 'step';
+            if (type === 'error') div.style.borderLeftColor = '#dc3545';
+            if (type === 'success') div.style.borderLeftColor = '#28a745';
+            if (type === 'info') div.style.borderLeftColor = '#17a2b8';
+            div.textContent = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearOutput() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        async function testSimpleBox() {
+            clearOutput();
+            const connected = await checkStatus();
+            if (!connected) {
+                log('❌ FreeCAD driver not connected! Please run CelidusAI-Driver.FCMacro in FreeCAD.\n', 'error');
+                return;
+            }
+            submitDesign('create a box 100x50x30mm');
+        }
+
+        async function testCarDesign() {
+            clearOutput();
+            const connected = await checkStatus();
+            if (!connected) {
+                log('❌ FreeCAD driver not connected! Please run CelidusAI-Driver.FCMacro in FreeCAD.\n', 'error');
+                return;
+            }
+            submitDesign('create a car with body, cabin, and 4 wheels');
+        }
+
+        async function testCustomPrompt() {
+            clearOutput();
+            const connected = await checkStatus();
+            if (!connected) {
+                log('❌ FreeCAD driver not connected! Please run CelidusAI-Driver.FCMacro in FreeCAD.\n', 'error');
+                return;
+            }
+            const prompt = document.getElementById('customPrompt').value;
+            submitDesign(prompt);
+        }
+
+        // Check status on load
+        checkStatus();
+    </script>
+</body>
+</html>

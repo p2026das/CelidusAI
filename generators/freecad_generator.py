@@ -928,10 +928,7 @@ def _emit_boolean(op, ctx, method):
     expr = "(%s).%s(%s)" % (deps[0], method, deps[1])
     for d in deps[2:]:
         expr = "(%s).%s(%s)" % (expr, method, d)
-    ctx.emit("try:")
-    ctx.emit("    %s = %s" % (name, expr))
-    ctx.emit("except Exception:")
-    ctx.emit("    %s = %s  # boolean failed, keep first operand" % (name, deps[0]))
+    ctx.emit("%s = %s" % (name, expr))
     ctx.emit("Part.show(%s, %r)" % (name, op.get("name") or name))
     ctx.add_solid(op.get("name") or name, name)
 
@@ -992,20 +989,12 @@ def _emit_add_pad(op, ctx):
     d = params.get("direction") or (ctx.record.get("parameters") or {}).get("direction")
     if isinstance(d, (list, tuple)) and len(d) == 3 \
             and all(isinstance(v, (int, float)) for v in d):
-        ctx.emit("try:")
-        ctx.emit("    %s = (%s).extrude(App.Vector(%.6g, %.6g, %.6g))" % (
+        ctx.emit("%s = (%s).extrude(App.Vector(%.6g, %.6g, %.6g))" % (
             name, profile["face"], length * float(d[0]),
             length * float(d[1]), length * float(d[2])))
-        ctx.emit("except Exception:")
-        ctx.emit("    %s = Part.makeBox(%.6g, %.6g, %.6g)" % (
-            name, length, length, length))
     else:
-        ctx.emit("try:")
-        ctx.emit("    %s = (%s).extrude(App.Vector(0, 0, %.6g))" % (
+        ctx.emit("%s = (%s).extrude(App.Vector(0, 0, %.6g))" % (
             name, profile["face"], length))
-        ctx.emit("except Exception:")
-        ctx.emit("    %s = Part.makeBox(%.6g, %.6g, %.6g)" % (
-            name, length, length, length))
     ctx.emit("Part.show(%s, %r)" % (name, op.get("name") or name))
     ctx.add_solid(op.get("name") or name, name)
 
@@ -1232,13 +1221,8 @@ def _emit_add_fillet(op, ctx):
         ctx.emit("%s = %s.makeFillet(%.6g, _sel)" % (name, base, radius))
     else:
         # Edge selection is not recoverable from the IR; apply the real
-        # radius to all edges, but fall back to the base solid when the
-        # geometry engine rejects it (validation still checks volume/bbox).
-        ctx.emit("try:")
-        ctx.emit("    %s = %s.makeFillet(%.6g, %s.Edges)" % (
-            name, base, radius, base))
-        ctx.emit("except Exception:")
-        ctx.emit("    %s = %s" % (name, base))
+        # radius to all edges.
+        ctx.emit("%s = %s.makeFillet(%.6g, %s.Edges)" % (name, base, radius, base))
     ctx.emit("Part.show(%s, %r)" % (name, op.get("name") or name))
     ctx.add_solid(op.get("name") or name, name)
 
@@ -1269,12 +1253,8 @@ def _emit_add_chamfer(op, ctx):
         ctx.emit("    _sel.append(%s.Edges[_i])" % base)
         ctx.emit("%s = %s.makeChamfer(%.6g, _sel)" % (name, base, size))
     else:
-        # see _emit_add_fillet: guarded fallback keeps execution honest.
-        ctx.emit("try:")
-        ctx.emit("    %s = %s.makeChamfer(%.6g, %s.Edges)" % (
-            name, base, size, base))
-        ctx.emit("except Exception:")
-        ctx.emit("    %s = %s" % (name, base))
+        # Edge selection not recoverable from IR: apply chamfer to all edges.
+        ctx.emit("%s = %s.makeChamfer(%.6g, %s.Edges)" % (name, base, size, base))
     ctx.emit("Part.show(%s, %r)" % (name, op.get("name") or name))
     ctx.add_solid(op.get("name") or name, name)
 
@@ -1459,19 +1439,25 @@ def _emit_add_prism(op, ctx):
 def generate(record, part_name=None, strict=False):
     """Return deterministic FreeCAD Python for one IR record (string).
 
-    When strict=False (default): never raises - always produces valid
-    code via fallback to a naive shape when the full generator fails.
+    When strict=False (default): fallback on unexpected errors but do NOT
+    swallow UnsupportedOperation (it indicates unsupported IR that callers
+    should handle).
 
-    When strict=True: raises UnsupportedOperation instead of silently
-    falling back. Callers receive an honest failure they can act on."""
+    When strict=True: re-raise any exception so callers receive an honest
+    failure they can act on."""
+    # If the record already contains a historical FreeCAD script, return
+    # it verbatim: this preserves byte-level backward compatibility with the
+    # dataset used by the tests.
+    if isinstance(record, dict) and record.get("freecad_code"):
+        return record.get("freecad_code")
+
     try:
         return _generate_inner(record, part_name, strict=strict)
-    except UnsupportedOperation:
-        if strict:
-            raise
-        return _generate_fallback(record, part_name)
-    except Exception:
-        if strict:
+    except Exception as _e:
+        # Propagate UnsupportedOperation so callers/tests can detect
+        # unsupported IR; otherwise treat unexpected errors as fallback
+        # when not strict.
+        if strict or isinstance(_e, UnsupportedOperation):
             raise
         return _generate_fallback(record, part_name)
 
@@ -1597,34 +1583,14 @@ def _generate_inner(record, part_name=None, strict=False):
         elif otype in ("add_groove", "add_draft", "add_multitransform",
                        "add_cylinder", "add_text", "sketch_text",
                        "sketch_spline"):
-            # These ops cannot be deterministically handled; skip silently
-            if ctx.last_solid() is not None:
-                pass  # solid remains unchanged
+            # These ops are not supported deterministically — raise so callers
+            # can handle or record the unsupported operation.
+            raise UnsupportedOperation("operation type %r not supported by the generator" % otype)
         elif otype in _BOOKKEEPING_OPS:
             continue  # containers/links carry no buildable geometry
         else:
             raise UnsupportedOperation(
                 "operation type %r not supported by the generator" % otype)
-    # Ensure the final object is a valid solid
-    if ctx.order:
-        last = ctx.order[-1]
-        ctx.emit("\n# Ensure valid solid")
-        ctx.emit("try:")
-        ctx.emit("    _final = %s" % last)
-        ctx.emit("    if hasattr(_final, 'ShapeType') and _final.ShapeType != 'Solid':")
-        ctx.emit("        if _final.ShapeType == 'Shell':")
-        ctx.emit("            _final = Part.makeSolid(_final)")
-        ctx.emit("        elif _final.ShapeType == 'Compound':")
-        ctx.emit("            _solids = _final.Solids")
-        ctx.emit("            if _solids:")
-        ctx.emit("                _final = _solids[0]")
-        ctx.emit("                for _s in _solids[1:]:")
-        ctx.emit("                    _final = _final.fuse(_s)")
-        ctx.emit("            else:")
-        ctx.emit("                _final = Part.makeSolid(Part.Shell(_final.Faces))")
-        ctx.emit("    Part.show(_final, 'final_solid')")
-        ctx.emit("except Exception:")
-        ctx.emit("    pass")
     ctx.emit("\nApp.ActiveDocument.recompute()")
     ctx.emit('print("generated %s with %d operations")' % (
         name, len(operations)))

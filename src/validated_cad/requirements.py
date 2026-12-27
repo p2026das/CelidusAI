@@ -134,7 +134,7 @@ _THREAD_RE = re.compile(r"(?i)\bM(\d+(?:\.\d+)?)\b")
 _WORD = re.compile(r"[a-zA-Z][a-zA-Z\-]*")
 
 
-_DELIM = set(" ,;:.()[]\n\t\r")
+_DELIM = set(",;:.()[]\n\t\r")
 
 
 def _context(text, span, window=5):

@@ -36,8 +36,9 @@ so the OpenAI / Claude / Mistral / OpenRouter editions share one codebase.
   API key, so you can verify the pipeline before configuring any provider.
 - 🛠️ **Safe execution** — generated scripts run in a controlled namespace; errors and
   tracebacks are shown right in the chat.
-- 🔑 **Flexible keys** — API keys via environment variables, `~/.celidusai.json`, or a local
-  `.env` file.
+- 🔑 **Bring your own key** — CelidusAI ships no API keys. The launcher and chat dock
+  prompt for your provider key on first use (kept in memory only); environment variables,
+  `~/.celidusai.json`, or a local `.env` file also work.
 - 🎨 **Polished UI** — message bubbles, rendered code blocks, busy indicator, chat history.
 - 📐 **Learning Design Reviewer** — after every build the driver measures the real geometry
   in FreeCAD and the server runs shape-grounded DFM rules (thin wall, non-standard holes,
@@ -103,9 +104,12 @@ respond to its reviews** is what makes CelidusAI an agent rather than a code gen
    (On Windows use the `python.exe` that ships with FreeCAD, or
    `pip install --user …` if FreeCAD picks up your user site-packages.)
 
-3. **Set your API key** — any one of these works:
-   - Environment variable: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `MISTRAL_API_KEY`, or
-     `OPENROUTER_API_KEY`
+3. **Use your own API key** — no keys are bundled with CelidusAI. When you first send a
+   prompt, the chat dock asks for your provider's key (kept in memory for that session
+   only). If you prefer not to be prompted, any one of these also works:
+   - Environment variable: `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `MISTRAL_API_KEY`,
+     `OPENROUTER_API_KEY`, `GOOGLE_API_KEY`, `NVIDIA_API_KEY`, `BAI_API_KEY`, or
+     `HF_API_TOKEN`
    - JSON config: add the key to `~/.celidusai.json`, e.g.
      ```json
      { "openrouter_api_key": "sk-or-v1-..." }
@@ -178,12 +182,21 @@ executed immediately — the model appears in your FreeCAD tree view.
 For the full experience (design review panel, Fix/Ignore/Approve, image upload), run the
 launcher server instead of the in-FreeCAD dock:
 
-1. `python src/celidusai_server.py --provider openrouter`
+1. `python src/celidusai_server.py --provider openrouter` (provider is optional;
+   the launcher prompts for your provider and API key if none is configured).
 2. Open `http://127.0.0.1:8123` in your browser.
+   Enter your own API key in the dialog (stored in server memory only, never on disk),
+   or choose **Offline demo** to try the launcher without a key.
 3. Type a design or upload a sketch/photo. After a build finishes, a **Design Review**
    panel shows DFM issues with severity badges and **Fix / Ignore / Approve** buttons.
    Clicking **Fix** rebuilds the model with the corrected dimension.
 4. The driver macro runs in the FreeCAD GUI and measures your geometry after every batch.
+
+> **Security boundary:** the launcher is a local-only prototype. It rejects non-loopback
+> `CELIDUSAI_HOST` values, permits browser requests only from the local launcher origin,
+> and does not implement JWT or user authentication. Do not expose port 8123 to a LAN,
+> proxy, tunnel, or public interface. The `mock` provider is for offline demos only;
+> select a real provider and configure its API key for actual use.
 
 **Modify the same design:** after a build completes, the launcher switches to
 **Modify ▸** mode — type a follow-up like *"make it bigger"*, *"change the color to
@@ -241,6 +254,7 @@ Progress shows in the launcher and via `GET /api/library/status`; tune with
 | `ANTHROPIC_API_KEY` / `CLAUDE_API_KEY` | — | Anthropic API key |
 | `MISTRAL_API_KEY` | — | Mistral API key |
 | `OPENROUTER_API_KEY` | — | OpenRouter API key (one key, many model families) |
+| `GOOGLE_API_KEY` / `NVIDIA_API_KEY` / `BAI_API_KEY` / `HF_API_TOKEN` | — | Optional keys for the corresponding server providers |
 | `CELIDUSAI_OPENAI_MODEL` | `gpt-4o` | OpenAI model |
 | `CELIDUSAI_ANTHROPIC_MODEL` | `claude-3-5-sonnet-20241022` | Claude model |
 | `CELIDUSAI_MISTRAL_MODEL` | `mistral-large-latest` | Mistral model |

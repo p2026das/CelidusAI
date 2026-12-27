@@ -3,689 +3,1605 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CelidusAI — text-to-CAD launcher</title>
+<title>CelidusAI — Text-to-CAD</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body {
-    background: #141414;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    color: #e0e0e0;
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px;
-  }
-  .window {
-    width: min(820px, 100%);
-    height: min(720px, 94vh);
-    display: flex; flex-direction: column;
-    border: 1px solid #3d3d3d; border-radius: 10px; overflow: hidden;
-    box-shadow: 0 12px 48px rgba(0,0,0,.6);
-    background: #1e1e1e;
-  }
-  .head {
-    background: #2d2d2d; color: #fff; padding: 10px 16px;
-    font-size: 15px; font-weight: 600; letter-spacing: .3px;
-    display: flex; align-items: center; gap: 10px;
-    border-bottom: 1px solid #3d3d3d;
-  }
-  .head .logo { font-size: 18px; }
-  .head .badge { margin-left: auto; font-size: 11px; font-weight: normal; color: #8a8a8a; }
-  .head .status {
-    font-size: 11px; font-weight: normal; padding: 3px 10px; border-radius: 12px;
-    background: #335577; color: #cfd8e3;
-  }
-  .head .status.connecting { background: #775533; color: #ffe0b0; }
-  .head .status.building  { background: #335577; color: #cfe0ff; }
-  .head .status.done      { background: #2d5a2d; color: #c8ffc8; }
-  .head .status.failed    { background: #6b2d2d; color: #ffc8c8; }
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
 
-  .prompt {
-    padding: 14px 16px;
-    border-bottom: 1px solid #3d3d3d;
-    background: #252526;
-  }
-  .prompt .label { font-size: 11px; color: #9a9a9a; margin-bottom: 8px; }
-  .prompt form { display: flex; gap: 8px; }
-  .prompt input {
-    flex: 1; background: #1e1e1e; border: 1px solid #3d3d3d; border-radius: 10px;
-    color: #fff; font-size: 14px; padding: 10px 14px; outline: none;
-    font-family: inherit;
-  }
-  .prompt input:focus { border-color: #0066cc; }
-  .prompt input::placeholder { color: #8a8a9a; }
-  .buildbtn {
-    border: none; border-radius: 10px; padding: 0 22px;
-    background: #0066cc; color: #fff; font-size: 14px; font-weight: 600;
-    cursor: pointer;
-  }
-  .buildbtn:hover:not(:disabled) { background: #0077ee; }
-  .buildbtn:disabled { background: #335577; cursor: default; }
-  .buildbtn.modify { background: #7a5a00; color: #ffe8b0; }
-  .buildbtn.modify:hover:not(:disabled) { background: #8f6a00; }
-  .newbtn {
-    border: none; border-radius: 8px; padding: 8px 14px; margin-left: 8px;
-    background: #333; color: #cfcfcf; font-size: 13px; cursor: pointer;
-  }
-  .newbtn:hover { background: #444; }
+/* ── Variables ── */
+:root {
+  --bg: #0f0f0f;
+  --surface: #1a1a1a;
+  --surface2: #222;
+  --surface3: #2a2a2a;
+  --border: #2e2e2e;
+  --border2: #3a3a3a;
+  --text: #e8e8e8;
+  --text2: #9a9a9a;
+  --text3: #6a6a6a;
+  --accent: #2563eb;
+  --accent-hover: #3b82f6;
+  --accent-dim: #1d3a6e;
+  --green: #16a34a;
+  --green-dim: #14532d;
+  --green-text: #86efac;
+  --red: #dc2626;
+  --red-dim: #7f1d1d;
+  --red-text: #fca5a5;
+  --amber: #d97706;
+  --amber-dim: #78350f;
+  --amber-text: #fcd34d;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 20px 60px rgba(0,0,0,.7);
+}
 
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 2px; }
-  .chip {
-    font-size: 11px; color: #c8c8c8; background: #2d2d2d; border: 1px solid #3d3d3d;
-    border-radius: 12px; padding: 4px 10px; cursor: pointer;
-  }
-  .chip:hover { border-color: #0066cc; color: #fff; }
+body {
+  background: var(--bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  min-height: 100%;
+}
 
-  .log-wrap { flex: 1; overflow-y: auto; padding: 12px 16px; font-size: 13px; min-height: 0; }
-  .log-line { margin: 5px 0; line-height: 1.45; word-break: break-word; }
-  .log-line .tick { font-family: Consolas, monospace; }
-  .log-line.call  { color: #c8d4e8; font-family: Consolas, monospace; font-size: 12.5px; }
-  .log-line.ok    { color: #7ab97a; }
-  .log-line.error { color: #ff8f8f; }
-  .log-line.retry { color: #ffb86b; font-style: italic; }
-  .log-line.info  { color: #9a9a9a; }
-  .log-line.assistant { color: #e8e8e8; }
-  .typing { color: #9a9a9a; font-style: italic; }
-  .typing::after {
-    content: ''; display: inline-block; width: 4px; height: 12px; margin-left: 3px;
-    background: #9a9a9a; vertical-align: -1px; animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-  .empty { color: #6a6a6a; font-size: 12px; text-align: center; padding: 60px 20px; }
-  .empty .big { font-size: 40px; margin-bottom: 12px; }
+/* ── Shell ── */
+.shell {
+  width: min(860px, 100%);
+  height: min(780px, 96vh);
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
 
-  .foot {
-    background: #1b1b1f; border-top: 1px solid #3d3d3d; padding: 8px 16px;
-    font-size: 11px; color: #7d8aa0; display: flex; gap: 16px; align-items: center;
-  }
-  .foot .dot { width: 8px; height: 8px; border-radius: 50%; background: #555; }
-  .foot .dot.on { background: #63b35f; }
-  .foot .dot.off { background: #b34f4f; }
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.header-logo {
+  font-size: 20px;
+  line-height: 1;
+}
+.header-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+.header-sub {
+  font-size: 11px;
+  color: var(--text3);
+  font-weight: 400;
+  margin-left: 2px;
+}
+.header-spacer { flex: 1; }
 
-  .design { border-top: 1px solid #3d3d3d; background: #232326; }
-  .design-head {
-    display: flex; align-items: center; padding: 8px 16px; font-size: 12px;
-    color: #c8d4e8; cursor: pointer; user-select: none;
-  }
-  .design-head:hover { background: #28282c; }
-  .design-head .minbtn {
-    margin-left: auto; background: none; border: 1px solid #3d3d3d; color: #9a9a9a;
-    border-radius: 8px; padding: 2px 10px; font-size: 11px; cursor: pointer;
-  }
-  .design-body { max-height: 200px; overflow-y: auto; padding: 4px 16px 12px; }
-  .d-sec { margin-top: 8px; }
-  .d-title { font-size: 10px; color: #7d8aa0; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
-  .d-rows { display: flex; flex-direction: column; gap: 3px; }
-  .d-row {
-    display: flex; align-items: center; gap: 8px; font-size: 12px;
-    font-family: Consolas, monospace; color: #d0d0d0;
-  }
-  .d-row .nm { color: #8ab4f8; min-width: 110px; }
-  .d-row .vl { color: #ffd479; }
-  .d-row input.dv {
-    background: #1a1a1c; border: 1px solid #3d3d3d; color: #ffd479;
-    border-radius: 6px; font-size: 12px; font-family: Consolas, monospace;
-    width: 90px; padding: 2px 6px;
-  }
-  .d-row input.dv:focus { outline: none; border-color: #0066cc; }
-  .d-row .tag { color: #6a6a6a; font-size: 10px; }
-  .d-actions { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
-  .rebuildbtn {
-    border: none; border-radius: 8px; padding: 8px 16px;
-    background: #7a5a00; color: #ffe8b0; font-size: 13px; font-weight: 600;
-    cursor: pointer;
-  }
-  .rebuildbtn:hover:not(:disabled) { background: #8f6a00; }
-  .rebuildbtn:disabled { background: #3a3a3a; color: #777; cursor: default; }
-  .d-hint { font-size: 11px; color: #7d8aa0; }
+/* connection badge */
+.conn-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text2);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: var(--surface3);
+  transition: all .3s;
+  cursor: default;
+  user-select: none;
+}
+.conn-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--text3);
+  transition: background .3s;
+}
+.conn-badge.connected { color: var(--green-text); border-color: var(--green-dim); background: rgba(22,163,74,.1); }
+.conn-badge.connected .conn-dot { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+.conn-badge.connecting .conn-dot { background: var(--amber); animation: pulse 1s infinite; }
+.conn-badge.error { color: var(--red-text); border-color: var(--red-dim); }
+.conn-badge.error .conn-dot { background: var(--red); }
 
-  .panel { border: 1px solid #3d3d3d; border-radius: 8px; background: #252526; }
-  .panel-head {
-    display: flex; align-items: center; padding: 8px 12px; font-size: 12px;
-    color: #c8d4e8; border-bottom: 1px solid #3d3d3d;
-  }
-  .panel-head .minbtn {
-    margin-left: auto; background: none; border: 1px solid #3d3d3d; color: #9a9a9a;
-    border-radius: 8px; padding: 2px 10px; font-size: 11px; cursor: pointer;
-  }
-  .panel-body { max-height: 220px; overflow-y: auto; padding: 8px 12px; font-size: 12px; }
+@keyframes pulse { 50% { opacity: .4; } }
+
+/* status pill */
+.status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  color: var(--text2);
+  transition: all .25s;
+  min-width: 70px;
+  text-align: center;
+}
+.status-pill.planning { background: rgba(37,99,235,.2); border-color: var(--accent-dim); color: #93c5fd; }
+.status-pill.building { background: rgba(37,99,235,.2); border-color: var(--accent-dim); color: #93c5fd; }
+.status-pill.done     { background: rgba(22,163,74,.2); border-color: var(--green-dim); color: var(--green-text); }
+.status-pill.failed   { background: rgba(220,38,38,.2); border-color: var(--red-dim); color: var(--red-text); }
+.status-pill.modify   { background: rgba(217,119,6,.2); border-color: var(--amber-dim); color: var(--amber-text); }
+
+/* ── Provider bar ── */
+.provbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text3);
+}
+.provbar span { color: var(--text2); font-weight: 600; }
+.provbar .sep { color: var(--border2); }
+
+/* ── Prompt area ── */
+.prompt-area {
+  padding: 14px 18px 10px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.prompt-label {
+  font-size: 11px;
+  color: var(--text2);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.prompt-label .kbd {
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-family: monospace;
+  color: var(--text3);
+}
+.prompt-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.prompt-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 14px;
+  padding: 10px 14px;
+  outline: none;
+  font-family: inherit;
+  transition: border-color .2s;
+}
+.prompt-input:focus { border-color: var(--accent); }
+.prompt-input::placeholder { color: var(--text3); }
+.prompt-input:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-build {
+  border: none;
+  border-radius: var(--radius);
+  padding: 10px 22px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s, opacity .2s, transform .1s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-build:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-build:active:not(:disabled) { transform: scale(.97); }
+.btn-build:disabled { background: var(--accent-dim); cursor: not-allowed; opacity: .7; }
+.btn-build.modify { background: var(--amber); }
+.btn-build.modify:hover:not(:disabled) { background: #f59e0b; }
+.btn-build .spinner {
+  width: 13px; height: 13px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  display: none;
+}
+.btn-build.loading .spinner { display: block; }
+.btn-build.loading .btn-text { display: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.btn-aux {
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  background: var(--surface3);
+  color: var(--text2);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.btn-aux:hover { background: var(--border2); color: var(--text); }
+.btn-aux:disabled { opacity: .4; cursor: not-allowed; }
+
+.prompt-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ── Alert banner ── */
+.alert {
+  display: none;
+  margin: 8px 18px 0;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  align-items: center;
+  gap: 10px;
+}
+.alert.show { display: flex; }
+.alert.warn { background: rgba(217,119,6,.15); border: 1px solid var(--amber-dim); color: var(--amber-text); }
+.alert.err  { background: rgba(220,38,38,.15); border: 1px solid var(--red-dim); color: var(--red-text); }
+.alert.info { background: rgba(37,99,235,.15); border: 1px solid var(--accent-dim); color: #93c5fd; }
+.alert-close { margin-left: auto; cursor: pointer; opacity: .7; }
+.alert-close:hover { opacity: 1; }
+
+/* ── Chips ── */
+.chips-wrap {
+  padding: 8px 18px 4px;
+  flex-shrink: 0;
+}
+.chips-label {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 6px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chip {
+  font-size: 11px;
+  color: var(--text2);
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 4px 11px;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+}
+.chip:hover { border-color: var(--accent); color: #fff; background: rgba(37,99,235,.12); }
+
+/* ── Progress bar ── */
+.progress-bar {
+  height: 2px;
+  background: var(--border);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width .4s ease, background .3s;
+}
+.progress-fill.indeterminate {
+  width: 35%;
+  animation: indeterminate 1.4s ease infinite;
+}
+.progress-fill.done { background: var(--green); width: 100%; }
+.progress-fill.failed { background: var(--red); width: 100%; }
+
+@keyframes indeterminate {
+  0%   { margin-left: -35%; width: 35%; }
+  50%  { margin-left: 50%;  width: 35%; }
+  100% { margin-left: 110%; width: 35%; }
+}
+
+/* ── Log area ── */
+.log-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 18px;
+  font-size: 13px;
+  min-height: 0;
+  scroll-behavior: smooth;
+}
+.log-area::-webkit-scrollbar { width: 6px; }
+.log-area::-webkit-scrollbar-track { background: transparent; }
+.log-area::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+.log-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text3);
+  text-align: center;
+  gap: 12px;
+}
+.log-empty .icon { font-size: 40px; }
+.log-empty h3 { font-size: 15px; color: var(--text2); font-weight: 600; }
+.log-empty p { font-size: 12px; max-width: 360px; line-height: 1.6; }
+
+.log-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 3px 0;
+  line-height: 1.5;
+  word-break: break-word;
+  animation: fadeIn .15s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(2px); } }
+
+.log-line .icon { font-size: 11px; margin-top: 2px; flex-shrink: 0; }
+.log-line .text { flex: 1; }
+
+.log-line.info   .icon { color: var(--text3); }
+.log-line.info   .text { color: var(--text2); }
+.log-line.call   .icon { color: #60a5fa; }
+.log-line.call   .text { color: #bfdbfe; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 12px; }
+.log-line.ok     .icon { color: #4ade80; }
+.log-line.ok     .text { color: #86efac; }
+.log-line.error  .icon { color: #f87171; }
+.log-line.error  .text { color: #fca5a5; }
+.log-line.retry  .icon { color: var(--amber); }
+.log-line.retry  .text { color: var(--amber-text); font-style: italic; }
+.log-line.assistant .icon { color: var(--text3); }
+.log-line.assistant .text { color: var(--text); }
+
+/* typing indicator */
+.typing-indicator {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  color: var(--text3);
+  font-size: 12px;
+}
+.typing-indicator.show { display: flex; }
+.typing-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--text3);
+  animation: bounce .9s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: .15s; }
+.typing-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes bounce { 0%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+
+/* ── Design panel ── */
+.design-panel {
+  display: none;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+  max-height: 220px;
+}
+.design-panel.show { display: flex; flex-direction: column; }
+.design-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text2);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.design-panel-head:hover { color: var(--text); }
+.design-panel-head .arrow { margin-left: auto; font-size: 10px; transition: transform .2s; }
+.design-panel-head.collapsed .arrow { transform: rotate(-90deg); }
+.design-panel-body {
+  overflow-y: auto;
+  padding: 10px 18px 12px;
+}
+.design-panel-body::-webkit-scrollbar { width: 5px; }
+.design-panel-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+.dp-section { margin-bottom: 10px; }
+.dp-section-title {
+  font-size: 10px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin-bottom: 6px;
+}
+.dp-rows { display: flex; flex-direction: column; gap: 4px; }
+.dp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+}
+.dp-name { color: #93c5fd; min-width: 120px; }
+.dp-val  { color: #fde68a; }
+.dp-input {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: #fde68a;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: inherit;
+  width: 90px;
+  padding: 2px 7px;
+  outline: none;
+  transition: border-color .2s;
+}
+.dp-input:focus { border-color: var(--accent); }
+.dp-input.invalid { border-color: var(--red); background: rgba(220,38,38,.08); }
+.dp-tag { color: var(--text3); font-size: 10px; }
+.dp-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.btn-rebuild {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 7px 16px;
+  background: var(--amber-dim);
+  color: var(--amber-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s;
+  border: 1px solid var(--amber-dim);
+}
+.btn-rebuild:hover:not(:disabled) { background: var(--amber); color: #000; }
+.btn-rebuild:disabled { opacity: .4; cursor: not-allowed; }
+.dp-hint { font-size: 10px; color: var(--text3); }
+
+/* ── Review panel ── */
+.review-panel {
+  display: none;
+  margin: 8px 18px 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.review-panel.show { display: block; }
+.review-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+}
+.review-head:hover { color: var(--text); }
+.review-body { padding: 8px 12px 10px; max-height: 200px; overflow-y: auto; }
+.review-issue {
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.review-issue.critical { background: rgba(220,38,38,.1); border: 1px solid var(--red-dim); }
+.review-issue.warning  { background: rgba(217,119,6,.1);  border: 1px solid var(--amber-dim); }
+.review-issue.info     { background: rgba(37,99,235,.1);  border: 1px solid var(--accent-dim); }
+.review-severity { font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: .5px; }
+.review-finding { color: var(--text); margin-top: 2px; }
+.review-suggestion { color: var(--text3); font-size: 11px; margin-top: 2px; }
+.review-actions { display: flex; gap: 6px; margin-top: 6px; }
+.review-chip {
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border2);
+  background: var(--surface3);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+}
+.review-chip:hover { border-color: var(--accent); color: #fff; }
+.review-decided { font-size: 11px; font-weight: 600; }
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+  background: var(--surface2);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+.footer-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.btn-connect {
+  border: 1px solid var(--amber-dim);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  background: rgba(217,119,6,.1);
+  color: var(--amber-text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-connect:hover { background: var(--amber-dim); }
+.btn-connect.connecting { opacity: .6; cursor: not-allowed; }
+.version { color: var(--text3); }
+
+/* ── Scroll-lock toggle ── */
+.scroll-lock {
+  font-size: 10px;
+  color: var(--text3);
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: all .2s;
+}
+.scroll-lock:hover { border-color: var(--border2); color: var(--text2); }
+.scroll-lock.active { border-color: var(--accent-dim); color: #93c5fd; background: rgba(37,99,235,.1); }
+
+/* ── Responsive ── */
+/* API key modal */
+.btn-key {
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  background: var(--surface3);
+  color: var(--text2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-key:hover { border-color: var(--accent); color: #fff; }
+.key-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, .72);
+}
+.key-modal.show { display: flex; }
+.key-card {
+  width: min(460px, 100%);
+  padding: 20px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  background: var(--surface2);
+  box-shadow: var(--shadow);
+}
+.key-card h3 { font-size: 16px; margin-bottom: 6px; }
+.key-card p { font-size: 12px; line-height: 1.5; color: var(--text2); margin-bottom: 14px; }
+.key-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+.key-row label {
+  font-size: 10px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.key-row select, .key-row input {
+  padding: 9px 10px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--surface3);
+  color: var(--text);
+  font-size: 13px;
+}
+.key-row select:focus, .key-row input:focus { border-color: var(--accent); }
+.key-error { min-height: 16px; margin-bottom: 8px; color: var(--red-text); font-size: 12px; }
+.key-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.btn-primary, .btn-ghost {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-primary { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+.btn-ghost { border: 1px solid var(--border2); background: var(--surface3); color: var(--text2); }
+.btn-ghost:hover { border-color: var(--accent); color: #fff; }
+.key-hint { margin-top: 10px; color: var(--text3); font-size: 11px; line-height: 1.4; }
+
+@media (max-width: 600px) {
+  .header-sub { display: none; }
+  .provbar { display: none; }
+  .shell { height: 100vh; height: 100dvh; border-radius: 0; border: none; }
+  body { padding: 0; }
+  .btn-build { padding: 10px 16px; font-size: 13px; }
+  .chips-wrap { overflow-x: auto; }
+  .chips { flex-wrap: nowrap; }
+}
 </style>
 </head>
-
 <body>
 
-<div class="window">
-  <div class="head">
-    <span class="logo">🛠️</span> CelidusAI
-    <span class="badge">Text-To-CAD · FreeCAD launcher</span>
-    <span class="status idle" id="status">Idle</span>
+<div class="shell">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="header-logo">⬡</span>
+    <span class="header-title">CelidusAI<span class="header-sub"> · Text-to-CAD</span></span>
+    <div class="header-spacer"></div>
+    <div class="conn-badge connecting" id="connBadge">
+      <span class="conn-dot"></span>
+      <span id="connText">Connecting…</span>
+    </div>
+    <div class="status-pill" id="statusPill">Idle</div>
   </div>
 
-  <div class="banner" id="banner" style="display:none; background: #3d3d3d; border: 1px solid #3d3d3d; padding: 8px 12px; margin: -8px -16px; font-size: 12px; color: #c8d4e8;">
-    <span id="bannerText">Ready — driver connected</span>
-    <span style="margin-left:12px;">[<a id="openFreeCAD" href="javascript:void(0)" style="color:#7ab97a;">Start FreeCAD</a>]</span>
+  <!-- Provider bar -->
+  <div class="provbar" id="provbar">
+    <span id="provName">—</span>
+    <span class="sep">·</span>
+    <span id="provModel">Loading…</span>
+    <span class="sep">·</span>
+    <span id="provJobs">0 builds</span>
   </div>
 
-  <div class="prompt">
-    <div class="label" id="promptLabel">Describe the CAD model to build in FreeCAD:</div>
-    <form id="promptForm" autocomplete="off">
-      <input id="prompt" placeholder="e.g. a 100x50x15 mm plate with four 10 mm corner holes…" list="history">
-      <datalist id="history"></datalist>
-      <button class="buildbtn" id="buildBtn" type="submit">Build ▸</button>
-      <button class="newbtn" id="newDesignBtn" type="button" style="display:none;">New design</button>
-      <button class="newbtn" id="undoBtn" type="button" style="display:none;" title="Undo the last change in FreeCAD" disabled>↶ Undo</button>
-      <button class="newbtn" id="redoBtn" type="button" style="display:none;" title="Redo the last change in FreeCAD" disabled>↷ Redo</button>
-    </form>
-    <div style="padding: 8px 0 2px;">
-      <label class="chip" style="cursor:pointer; display:inline-block; margin:0; opacity:.45; cursor:default;"
-             title="Vision is on hold - add OpenRouter credits to re-enable">
-        Upload sketch/photo &#128444; <span style="color:#888">(on hold)</span>
-        <input id="imageInput" type="file" accept="image/*" style="display:none;" disabled>
-      </label>
+  <!-- Prompt area -->
+  <div class="prompt-area">
+    <div class="prompt-label" id="promptLabel">
+      Describe the part to build in FreeCAD
+      <span class="kbd">Enter</span> to submit
+    </div>
+    <div class="prompt-row">
+      <input
+        id="promptInput"
+        class="prompt-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="e.g. a 100×50×15 mm mounting plate with four corner holes…"
+        list="promptHistory"
+        aria-label="CAD prompt"
+      >
+      <datalist id="promptHistory"></datalist>
+      <button class="btn-build" id="buildBtn" type="button" aria-label="Build">
+        <span class="spinner"></span>
+        <span class="btn-text" id="buildBtnLabel">Build ▸</span>
+      </button>
     </div>
 
-    <div class="panel" id="reviewPanel" style="display:none; margin-top:12px;">
-      <div class="panel-head">
-        <span>Design Review</span>
-        <button id="reviewMin" class="minbtn" type="button">Hide ▾</button>
+    <div class="prompt-actions" id="promptActions" style="display:none;">
+      <button class="btn-aux" id="newDesignBtn">↩ New design</button>
+      <button class="btn-aux" id="undoBtn" disabled title="Undo (Ctrl+Z)">↶ Undo</button>
+      <button class="btn-aux" id="redoBtn" disabled title="Redo (Ctrl+Y)">↷ Redo</button>
+    </div>
+
+    <!-- Review panel (inside prompt-area so it's near the input) -->
+    <div class="review-panel" id="reviewPanel">
+      <div class="review-head" id="reviewHead">
+        <span>⚠ Design Review</span>
+        <span id="reviewCount" style="margin-left:4px;font-weight:400;"></span>
+        <span style="margin-left:auto;font-size:10px;" id="reviewToggleLabel">Hide ▾</span>
       </div>
-      <div id="reviewBody" class="panel-body"></div>
+      <div class="review-body" id="reviewBody"></div>
     </div>
   </div>
 
-  <div class="chips" id="chips">
-    <span class="chip" data-p="Create a gearbox housing">gearbox housing</span>
-    <span class="chip" data-p="Create an engine block with a stepped shaft">engine block</span>
-    <span class="chip" data-p="Create a flange with 6 bolt holes in a polar pattern">flange</span>
-    <span class="chip" data-p="Create a slotted mounting plate">slotted plate</span>
-    <span class="chip" data-p="Create an L-shaped angle bracket">L-bracket</span>
-    <span class="chip" data-p="Create a box 100x50x15 mm with a hole">box with hole</span>
-    <span class="chip" data-p="Create a sphere">sphere</span>
-    <span class="chip" data-p="Create a cylinder">cylinder</span>
-    <span class="chip" data-p="Create a round table">table</span>
-    <span class="chip" data-p="Retry demo">retry demo</span>
+  <!-- Alert banner -->
+  <div class="alert" id="alertBanner">
+    <span id="alertText"></span>
+    <span class="alert-close" id="alertClose" title="Dismiss">✕</span>
   </div>
 
-  <div class="chips" id="modChips" style="display:none;">
-    <span class="chip" data-mp="make it bigger">bigger</span>
-    <span class="chip" data-mp="make it smaller">smaller</span>
-    <span class="chip" data-mp="change the color to red">red</span>
-    <span class="chip" data-mp="drill a 12 mm hole through the middle">add hole</span>
-    <span class="chip" data-mp="round the sharp edges">fillet</span>
-    <span class="chip" data-mp="move it up 20 mm">move up</span>
+  <!-- Suggestion chips -->
+  <div class="chips-wrap" id="chipsWrap">
+    <div class="chips-label">Quick starts</div>
+    <div class="chips" id="chips">
+      <span class="chip" data-p="Create a gearbox housing with two bore holes">gearbox housing</span>
+      <span class="chip" data-p="Create a flange with 6 bolt holes in a polar pattern">flange</span>
+      <span class="chip" data-p="Create an L-shaped angle bracket">L-bracket</span>
+      <span class="chip" data-p="Create a slotted mounting plate 200×100×12 mm">slotted plate</span>
+      <span class="chip" data-p="Create a box 100×50×15 mm with a 12mm center hole">box with hole</span>
+      <span class="chip" data-p="Create a phone case with rounded edges">phone case</span>
+      <span class="chip" data-p="Create a cylinder 40mm diameter 80mm tall">cylinder</span>
+      <span class="chip" data-p="Create a sphere 30mm diameter">sphere</span>
+    </div>
   </div>
 
-  <div class="log-wrap" id="log"><div class="empty"><div class="big">🛠️</div>
-    Describe a part in plain English, then press <b>Build</b>. Watch it appear
-    in FreeCAD. Built-in chips above are pre-tested demo plans.</div>
+  <div class="chips-wrap" id="modChipsWrap" style="display:none;">
+    <div class="chips-label">Modify current design</div>
+    <div class="chips" id="modChips">
+      <span class="chip" data-mp="make it 20% bigger">bigger</span>
+      <span class="chip" data-mp="make it 20% smaller">smaller</span>
+      <span class="chip" data-mp="change the color to red">red</span>
+      <span class="chip" data-mp="change the color to blue">blue</span>
+      <span class="chip" data-mp="drill a 12mm hole through the center">add hole</span>
+      <span class="chip" data-mp="add 3mm fillets to all edges">fillet</span>
+      <span class="chip" data-mp="move it up 20mm">move up</span>
+    </div>
   </div>
 
-  <div class="design" id="designPanel" style="display:none;">
-    <div class="design-head" id="designHead">Design</div>
-    <div class="design-body" id="designBody"></div>
+  <!-- Progress bar -->
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Log area -->
+  <div class="log-area" id="logArea">
+    <div class="log-empty" id="logEmpty">
+      <div class="icon">⬡</div>
+      <h3>Ready to build</h3>
+      <p>Describe a mechanical part in plain English and CelidusAI will generate and build it in FreeCAD — live, in seconds.</p>
+    </div>
+    <div id="logLines"></div>
+    <div class="typing-indicator" id="typingIndicator">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <span style="margin-left:4px;font-size:11px;">Planning…</span>
+    </div>
   </div>
 
-  <div class="foot">
-    <span class="dot" id="dot"></span>
-    <span id="footText">disconnected</span>
-    <span style="margin-left:auto;">v1 · FreeCAD 1.1</span>
-    <button id="connectDriver" style="margin-left:12px; border: none; border-radius: 6px; padding: 6px 12px; background: #7a5a00; color: #ffe8b0; font-size: 12px; font-weight: 600; cursor: pointer;">Connect Driver</button>
+  <!-- Design panel -->
+  <div class="design-panel" id="designPanel">
+    <div class="design-panel-head" id="designPanelHead">
+      <span>⊞</span>
+      <span>Design</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="design-panel-body" id="designPanelBody"></div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span id="footerText">Waiting for server…</span>
+    <div class="footer-right">
+      <span class="scroll-lock active" id="scrollLock" title="Auto-scroll to latest output"> auto</span>
+      <button class="btn-key" id="keyBtn" type="button">API Key</button>
+      <button class="btn-connect" id="connectBtn">Connect FreeCAD</button>
+      <span class="version" id="versionText">CelidusAI v1</span>
+    </div>
+  </div>
+</div><!-- .shell -->
+
+<!-- API key dialog -->
+<div class="key-modal" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+  <div class="key-card">
+    <h3 id="keyTitle">Enter your API key</h3>
+    <p>CelidusAI does not ship or store API keys. Your key is used for this server session only and is never written to disk.</p>
+    <div class="key-row">
+      <label for="keyProvider">Provider</label>
+      <select id="keyProvider">
+        <option value="openrouter">OpenRouter (one key for many models)</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+        <option value="mistral">Mistral AI</option>
+        <option value="google">Google Gemini</option>
+        <option value="nvidia">NVIDIA NIM</option>
+        <option value="bai">B.AI</option>
+        <option value="huggingface">HuggingFace</option>
+        <option value="local">Ollama (local, no key)</option>
+        <option value="mock">Offline demo (no key)</option>
+      </select>
+    </div>
+    <div class="key-row" id="keyInputRow">
+      <label for="keyInput">API key</label>
+      <input id="keyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your provider API key">
+    </div>
+    <div class="key-error" id="keyError"></div>
+    <div class="key-actions">
+      <button class="btn-ghost" id="keyOfflineBtn" type="button">Use offline demo</button>
+      <button class="btn-primary" id="keySaveBtn" type="button">Save key</button>
+    </div>
+    <div class="key-hint">Tip: you can also set OPENROUTER_API_KEY (or your provider's env var) before starting the server.</div>
   </div>
 </div>
 
 <script>
 (function () {
-  "use strict";
+"use strict";
 
-  var pollTimer = null;
-  var currentJob = null;
-  var lastJob = null;   // last snapshot (for re-rendering the review panel)
-  var decided = {};     // issue_type -> 'fix' | 'ignore' | 'approve'
-  var cached = {};      // job_id -> snapshot (for design panel)
-  var mode = "build";  // "build" | "modify" (edit the last design in place)
-  var baseJob = null;  // job_id whose model a modify build edits
-  var undoDepth = 0;   // completed model states that can be undone
-  var redoDepth = 0;   // undone states that can be redone
-  var undoing = false; // true while an undo job is being polled
-  var redoing = false; // true while a redo job is being polled
-  var inputEl = document.getElementById("prompt");
-  var logEl = document.getElementById("log");
-  var statusEl = document.getElementById("status");
+// ── State ──────────────────────────────────────────────────────────────────
+var S = {
+  building:    false,   // debounce guard
+  mode:        "build", // "build" | "modify"
+  baseJobId:   null,
+  currentJob:  null,
+  lastJob:     null,
+  pollTimer:   null,
+  undoDepth:   0,
+  redoDepth:   0,
+  undoing:     false,
+  redoing:     false,
+  reviewHidden: false,
+  decided:     {},
+  promptHistory: [],
+  autoScroll:  true,
+  connected:   false,
+  panelCollapsed: false,
+  needsKey:    false,
+  keyPrompted: false,
+  modalOpen:   false,
+};
 
-  function updateUndoRedo() {
-    document.getElementById("undoBtn").disabled = undoDepth <= 0;
-    document.getElementById("redoBtn").disabled = redoDepth <= 0;
+// ── Element refs ───────────────────────────────────────────────────────────
+var $ = function(id) { return document.getElementById(id); };
+var el = {
+  connBadge:       $("connBadge"),
+  connText:        $("connText"),
+  statusPill:      $("statusPill"),
+  provName:        $("provName"),
+  provModel:       $("provModel"),
+  provJobs:        $("provJobs"),
+  promptLabel:     $("promptLabel"),
+  promptInput:     $("promptInput"),
+  buildBtn:        $("buildBtn"),
+  buildBtnLabel:   $("buildBtnLabel"),
+  promptActions:   $("promptActions"),
+  newDesignBtn:    $("newDesignBtn"),
+  undoBtn:         $("undoBtn"),
+  redoBtn:         $("redoBtn"),
+  alertBanner:     $("alertBanner"),
+  alertText:       $("alertText"),
+  alertClose:      $("alertClose"),
+  chipsWrap:       $("chipsWrap"),
+  chips:           $("chips"),
+  modChipsWrap:    $("modChipsWrap"),
+  modChips:        $("modChips"),
+  progressFill:    $("progressFill"),
+  logArea:         $("logArea"),
+  logEmpty:        $("logEmpty"),
+  logLines:        $("logLines"),
+  typingIndicator: $("typingIndicator"),
+  designPanel:     $("designPanel"),
+  designPanelHead: $("designPanelHead"),
+  designPanelBody: $("designPanelBody"),
+  reviewPanel:     $("reviewPanel"),
+  reviewHead:      $("reviewHead"),
+  reviewCount:     $("reviewCount"),
+  reviewToggleLabel: $("reviewToggleLabel"),
+  reviewBody:      $("reviewBody"),
+  footerText:      $("footerText"),
+  scrollLock:      $("scrollLock"),
+  connectBtn:      $("connectBtn"),
+  versionText:     $("versionText"),
+  keyBtn:          $("keyBtn"),
+  keyModal:        $("keyModal"),
+  keyTitle:        $("keyTitle"),
+  keyProvider:     $("keyProvider"),
+  keyInputRow:     $("keyInputRow"),
+  keyInput:        $("keyInput"),
+  keyError:        $("keyError"),
+  keySaveBtn:      $("keySaveBtn"),
+  keyOfflineBtn:   $("keyOfflineBtn"),
+};
+
+// ── Utilities ──────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function scrollLog() {
+  if (S.autoScroll) el.logArea.scrollTop = el.logArea.scrollHeight;
+}
+
+// ── Connection status ──────────────────────────────────────────────────────
+function setConn(state, text) {
+  el.connBadge.className = "conn-badge " + state;
+  el.connText.textContent = text;
+}
+
+function setStatus(text, cls) {
+  el.statusPill.textContent = text;
+  el.statusPill.className = "status-pill " + (cls || "");
+}
+
+function setProgress(state) {
+  var f = el.progressFill;
+  f.className = "progress-fill";
+  if (state === "run")   f.classList.add("indeterminate");
+  else if (state === "done")   { f.classList.add("done"); setTimeout(function() { f.className = "progress-fill"; }, 2000); }
+  else if (state === "failed") { f.classList.add("failed"); setTimeout(function() { f.className = "progress-fill"; }, 2000); }
+}
+
+// ── Alert ─────────────────────────────────────────────────────────────────
+function showAlert(text, type) {
+  el.alertText.textContent = text;
+  el.alertBanner.className = "alert show " + (type || "warn");
+}
+function hideAlert() {
+  el.alertBanner.className = "alert";
+}
+el.alertClose.addEventListener("click", hideAlert);
+
+// ── Log lines ─────────────────────────────────────────────────────────────
+var ICONS = {
+  info: "·", call: "→", ok: "✓", error: "✗", retry: "↺", assistant: "◆"
+};
+
+function clearLog() {
+  el.logLines.innerHTML = "";
+  el.logEmpty.style.display = "flex";
+  el.typingIndicator.className = "typing-indicator";
+  S.decided = {};
+}
+
+function addLine(kind, text) {
+  el.logEmpty.style.display = "none";
+  var div = document.createElement("div");
+  div.className = "log-line " + kind;
+  div.innerHTML =
+    '<span class="icon">' + esc(ICONS[kind] || "·") + '</span>' +
+    '<span class="text">' + esc(text) + '</span>';
+  el.logLines.appendChild(div);
+  scrollLog();
+  return div;
+}
+
+function renderLog(job) {
+  var steps = job.steps || [];
+  var existing = el.logLines.querySelectorAll(".log-line").length;
+  if (steps.length === existing) return; // nothing new
+  // Only append new lines rather than full re-render — avoids scroll fights
+  el.logEmpty.style.display = "none";
+  for (var i = existing; i < steps.length; i++) {
+    var s = steps[i];
+    var kind = s.kind === "call" ? "call"
+             : s.kind === "ok" ? "ok"
+             : s.kind === "error" ? "error"
+             : s.kind === "retry" ? "retry"
+             : s.kind === "assistant" ? "assistant"
+             : "info";
+    addLine(kind, s.text);
+  }
+}
+
+// ── Typing indicator ───────────────────────────────────────────────────────
+function showTyping(text) {
+  el.typingIndicator.querySelector("span").textContent = text || "Planning…";
+  el.typingIndicator.className = "typing-indicator show";
+  scrollLog();
+}
+function hideTyping() {
+  el.typingIndicator.className = "typing-indicator";
+}
+
+// ── Build button state ─────────────────────────────────────────────────────
+function setBuildLoading(on) {
+  if (on) {
+    el.buildBtn.classList.add("loading");
+    el.buildBtn.disabled = true;
+    el.promptInput.disabled = true;
+  } else {
+    el.buildBtn.classList.remove("loading");
+    el.buildBtn.disabled = false;
+    el.promptInput.disabled = false;
+    el.promptInput.focus();
+  }
+}
+
+// ── Prompt history datalist ────────────────────────────────────────────────
+function pushHistory(text) {
+  if (!text || S.promptHistory.indexOf(text) !== -1) return;
+  S.promptHistory.unshift(text);
+  if (S.promptHistory.length > 20) S.promptHistory.pop();
+  var dl = $("promptHistory");
+  dl.innerHTML = "";
+  S.promptHistory.forEach(function(h) {
+    var opt = document.createElement("option");
+    opt.value = h;
+    dl.appendChild(opt);
+  });
+}
+
+// ── Undo / Redo ────────────────────────────────────────────────────────────
+function updateUndoRedo() {
+  el.undoBtn.disabled = S.undoDepth <= 0;
+  el.redoBtn.disabled = S.redoDepth <= 0;
+}
+
+function docAction(which) {
+  if (which === "undo") S.undoing = true; else S.redoing = true;
+  fetch("/api/" + which, { method: "POST" })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.job_id) startPoll(d.job_id);
+      else { S.undoing = S.redoing = false; if (d.error) addLine("error", d.error); }
+    })
+    .catch(function() { S.undoing = S.redoing = false; });
+}
+
+// ── Polling ───────────────────────────────────────────────────────────────
+var POLL_MAX = 2250; // 15 minutes max (2250 × 400ms) - long reasoning-model
+                     // plans legitimately take minutes; the server enforces
+                     // its own 180s FreeCAD timeout per batch and retries up
+                     // to MAX_RETRIES, so the UI must not give up first.
+var pollCount = 0;
+
+function startPoll(id) {
+  if (S.pollTimer) clearInterval(S.pollTimer);
+  S.currentJob = id;
+  pollCount = 0;
+  setStatus("Building…", "building");
+  setProgress("run");
+  showTyping("Planning with AI…");
+  S.pollTimer = setInterval(pollJob, 400);
+}
+
+function pollJob() {
+  if (!S.currentJob) return;
+  if (++pollCount > POLL_MAX) {
+    clearInterval(S.pollTimer); S.pollTimer = null;
+    fail("Build timed out after 15 minutes. Check the server console " +
+         "(celidusai_server.log) and FreeCAD's driver log for details.");
+    return;
   }
 
-  function showUndoRedo() {
-    document.getElementById("undoBtn").style.display = "";
-    document.getElementById("redoBtn").style.display = "";
-    updateUndoRedo();
-  }
+  fetch("/api/jobs/" + encodeURIComponent(S.currentJob))
+    .then(function(r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function(job) {
+      if (!job) return;
+      S.lastJob = job;
 
-  function docAction(which) {
-    if (which === "undo") undoing = true; else redoing = true;
-    fetch("/api/" + which, { method: "POST" })
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (data.job_id) { startPoll(data.job_id); }
-        else {
-          undoing = redoing = false;
-          if (data.error) addLine("info", data.error);
-        }
-      })
-      .catch(function () { undoing = redoing = false; });
-  }
+      // Update typing hint based on current status
+      if (job.status === "planning") showTyping("Planning with AI…");
+      else if (job.status === "building") showTyping("Building in FreeCAD…");
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+      renderLog(job);
 
-  function addLine(kind, text) {
-    var el = document.createElement("div");
-    el.className = "log-line " + kind;
-    el.innerHTML = "<span class=\"tick\">▸</span> " + esc(text);
-    logEl.appendChild(el);
-    logEl.scrollTop = logEl.scrollHeight;
-    return el;
-  }
-
-  function clearLog() {
-    logEl.innerHTML = "";
-    var d = document.getElementById("designBody");
-    d.innerHTML = "";
-    document.getElementById("designPanel").style.display = "none";
-    decided = {};  // fresh build -> fresh decisions
-  }
-
-  function setStatus(text, cls) {
-    statusEl.textContent = text;
-    statusEl.className = "status " + (cls || "idle");
-  }
-
-  function setDriver(on, text) {
-    var dot = document.getElementById("dot");
-    dot.className = "dot " + (on ? "on" : "off");
-    document.getElementById("footText").textContent = text || (on ? "Driver connected" : "disconnected");
-  }
-
-  function fail(msg) {
-    clearInterval(pollTimer); pollTimer = null;
-    setStatus("Failed", "failed");
-    addLine("error", msg);
-  }
-
-  function startPoll(id) {
-    currentJob = id;
-    cached[id] = null;
-    setStatus("Building…", "building");
-    addLine("info", "job " + id + " submitted — building in FreeCAD…");
-    document.getElementById("undoBtn").disabled = true;
-    document.getElementById("redoBtn").disabled = true;
-    pollTimer = setInterval(pollJob, 400);
-  }
-
-  function pollJob() {
-    if (!currentJob) return;
-    fetch("/api/jobs/" + encodeURIComponent(currentJob))
-      .then(function (r) { return r.json(); })
-      .then(function (job) {
-        if (!job) { clearInterval(pollTimer); pollTimer = null; return; }
-        cached[job.id] = job;
-        lastJob = job;
-        renderLog(job);
-        if (job.status === "done") {
-          clearInterval(pollTimer); pollTimer = null;
-          setStatus("Done", "done");
-          renderDesign(job);
-          renderReview(job);
-          if (undoing) { undoing = false; undoDepth--; redoDepth++; }
-          else if (redoing) { redoing = false; redoDepth--; undoDepth++; }
-          else { undoDepth++; redoDepth = 0; }
-          updateUndoRedo();
-          building = false; document.getElementById("buildBtn").disabled = false;
-          enterModify(job);
-        } else if (job.status === "failed") {
-          clearInterval(pollTimer); pollTimer = null;
-          setStatus("Failed", "failed");
-          if (job.error) addLine("error", job.error);
-          building = false; document.getElementById("buildBtn").disabled = false;
-        }
-      })
-      .catch(function () {});
-  }
-
-  function renderLog(job) {
-    var shown = 0;
-    logEl.querySelectorAll(".log-line").forEach(function (n) { n.remove(); });
-    logEl.querySelectorAll(".empty").forEach(function (n) { n.remove(); });
-    (job.steps || []).forEach(function (s) {
-      var el = addLine(s.kind === "call" ? "call" : (s.kind === "ok" ? "ok" : (s.kind === "error" ? "error" : (s.kind === "retry" ? "retry" : (s.kind === "assistant" ? "assistant" : "info")))), s.text);
-      shown++;
-    });
-    if (!shown) {
-      var empty = document.createElement("div");
-      empty.className = "empty";
-      empty.innerHTML = "<div class=\"big\">🛠️</div>Waiting for plan…";
-      logEl.appendChild(empty);
-    }
-  }
-
-  function renderDesign(job) {
-    var panel = document.getElementById("designPanel");
-    var body = document.getElementById("designBody");
-    panel.style.display = "block";
-    var h = "";
-    var params = job.params || {};
-    var pk = Object.keys(params);
-    if (pk.length) {
-      h += "<div class=\"d-sec\"><div class=\"d-title\">Parameters</div><div class=\"d-rows\">";
-      pk.forEach(function (k) {
-        h += "<div class=\"d-row\"><span class=\"nm\">" + esc(k) + "</span>" +
-             "<input class=\"dv\" value=\"" + esc(params[k]) + "\" data-k=\"" + esc(k) + "\">" +
-             "<span class=\"tag\">mm</span></div>";
-      });
-      h += "</div></div>";
-    }
-    h += "<div class=\"d-sec\"><div class=\"d-title\">Steps</div><div class=\"d-rows\">";
-    (job.history || []).forEach(function (st) {
-      h += "<div class=\"d-row\"><span class=\"nm\">" + esc(st.name) + "</span>" +
-           "<span class=\"vl\">" + esc(JSON.stringify(st.arguments || {})) + "</span></div>";
-    });
-    h += "</div></div>";
-    if (pk.length) {
-      h += "<div class=\"d-actions\">" +
-           "<button class=\"rebuildbtn\" id=\"rebuildBtn\">Rebuild with values ▸</button>" +
-           "<span class=\"d-hint\">edits apply as $params on the next build</span></div>";
-    }
-    body.innerHTML = h;
-    var rb = document.getElementById("rebuildBtn");
-    if (rb) {
-      rb.addEventListener("click", function () {
-        var params = {};
-        body.querySelectorAll("input.dv").forEach(function (inp) {
-          params[inp.dataset.k] = Number(inp.value);
-        });
-        fetch("/api/rebuild", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ job_id: currentJob, params: params })
-        }).then(function (r) { return r.json(); }).then(function (data) {
-          if (data.job_id) startPoll(data.job_id);
-          else if (data.error) fail(data.error);
-        }).catch(function (err) { fail("Rebuild failed: " + err); });
-      });
-    }
-  }
-
-  var reviewHidden = false;  // sticky Hide/Show toggle, survives re-renders
-
-  function renderReview(job) {
-    var panel = document.getElementById("reviewPanel");
-    var body = document.getElementById("reviewBody");
-    var crit = (job.critique || []);
-    if (!crit.length) { panel.style.display = "none"; return; }
-    panel.style.display = "block";
-    body.style.display = reviewHidden ? "none" : "block";
-    document.getElementById("reviewMin").textContent = reviewHidden ? "Show ▸" : "Hide ▾";
-    body.innerHTML = crit.map(function (i) {
-      var sev = { critical: "#c0392b", warning: "#e67e22", info: "#2980b9" }[i.severity] || "#666";
-      var d = decided[i.issue_type];
-      var actions = "";
-      if (d) {
-        // Already decided: show a confirmation badge instead of the buttons.
-        var label = d === "fix" ? "Fixed — rebuilding" : (d === "ignore" ? "Ignored" : "Approved");
-        var dcol = d === "ignore" ? "#8a8a8a" : "#63b35f";
-        actions = "<span style=\"color:" + dcol + "; font-weight:600;\">\u2713 " + esc(label) + "</span>";
-      } else {
-        actions =
-          "<button class=\"chip\" data-act=\"fix\" data-issue=\"" + esc(i.issue_type) + "\">Fix</button> " +
-          "<button class=\"chip\" data-act=\"ignore\" data-issue=\"" + esc(i.issue_type) + "\">Ignore</button> " +
-          "<button class=\"chip\" data-act=\"approve\" data-issue=\"" + esc(i.issue_type) + "\">Approve</button>";
+      if (job.status === "done") {
+        clearInterval(S.pollTimer); S.pollTimer = null;
+        hideTyping();
+        setStatus("Done ✓", "done");
+        setProgress("done");
+        renderDesignPanel(job);
+        renderReviewPanel(job);
+        if (S.undoing)       { S.undoing = false; S.undoDepth--; S.redoDepth++; }
+        else if (S.redoing)  { S.redoing = false; S.redoDepth--; S.undoDepth++; }
+        else                 { S.undoDepth++; S.redoDepth = 0; }
+        updateUndoRedo();
+        setBuildLoading(false);
+        enterModify(job);
+        updateJobCount();
+      } else if (job.status === "failed") {
+        clearInterval(S.pollTimer); S.pollTimer = null;
+        hideTyping();
+        setStatus("Failed", "failed");
+        setProgress("failed");
+        if (job.error) showAlert(job.error, "err");
+        setBuildLoading(false);
       }
-      return "<div class=\"issue\" style=\"border:1px solid " + sev +
-        "; border-radius:6px; padding:8px; margin:6px 0;\">" +
-        "<div><b style=\"color:" + sev + "\">" + esc(i.severity.toUpperCase()) +
-        "</b> " + esc(i.issue_type) + "</div>" +
-        "<div style=\"color:#dde6f0;\">" + esc(i.finding) + "</div>" +
-        (i.suggestion ? "<div style=\"color:#8fa3c0; font-size:11px;\">suggestion: " +
-          esc(i.suggestion) + "</div>" : "") +
-        "<div style=\"margin-top:6px;\">" + actions + "</div></div>";
-    }).join("");
-    return true;
+    })
+    .catch(function(err) {
+      // Don't hard-fail on a single dropped response — just skip this tick
+      console.warn("Poll error:", err);
+    });
+}
+
+// ── Build submission ───────────────────────────────────────────────────────
+function attemptBuild(text) {
+  if (S.building || !text.trim()) return;
+  if (S.needsKey) { openKeyModal(true); return; }
+  S.building = true;
+  setBuildLoading(true);
+  hideAlert();
+  clearLog();
+  showTyping("Submitting…");
+  setStatus("Planning…", "planning");
+  setProgress("run");
+
+  pushHistory(text);
+
+  var payload = { prompt: text };
+  if (S.mode === "modify" && S.baseJobId) payload.base_job_id = S.baseJobId;
+
+  fetch("/api/build", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then(function(r) {
+      if (!r.ok) return r.json().then(function(d) { throw new Error(d.error || "HTTP " + r.status); });
+      return r.json();
+    })
+    .then(function(d) {
+      S.building = false;
+      if (d.error) { fail(d.error); return; }
+      startPoll(d.job_id);
+    })
+    .catch(function(err) {
+      S.building = false;
+      fail("Build failed: " + err.message);
+    });
+}
+
+function fail(msg) {
+  if (S.pollTimer) { clearInterval(S.pollTimer); S.pollTimer = null; }
+  setStatus("Failed", "failed");
+  setProgress("failed");
+  hideTyping();
+  addLine("error", msg);
+  showAlert(msg, "err");
+  setBuildLoading(false);
+}
+
+// ── Design panel ───────────────────────────────────────────────────────────
+function renderDesignPanel(job) {
+  var params = job.params || {};
+  var history = job.history || [];
+  var pk = Object.keys(params);
+  if (!pk.length && !history.length) return;
+
+  el.designPanel.className = "design-panel show";
+  var h = "";
+
+  if (pk.length) {
+    h += '<div class="dp-section"><div class="dp-section-title">Parameters</div><div class="dp-rows">';
+    pk.forEach(function(k) {
+      h += '<div class="dp-row">' +
+           '<span class="dp-name">' + esc(k) + '</span>' +
+           '<input class="dp-input" data-k="' + esc(k) + '" value="' + esc(params[k]) + '">' +
+           '<span class="dp-tag">mm</span></div>';
+    });
+    h += '</div></div>';
+    h += '<div class="dp-actions">' +
+         '<button class="btn-rebuild" id="rebuildBtn">Rebuild ▸</button>' +
+         '<span class="dp-hint">Edit values then click Rebuild</span></div>';
   }
 
-  function showDriverPrompt() {
-    document.getElementById("banner").style.display = "block";
-    document.getElementById("bannerText").textContent = "FreeCAD not running — click below to start it, then rebuild";
+  if (history.length) {
+    h += '<div class="dp-section" style="margin-top:8px"><div class="dp-section-title">Build steps (' + history.length + ')</div><div class="dp-rows">';
+    history.forEach(function(st) {
+      var args = JSON.stringify(st.arguments || {});
+      if (args.length > 60) args = args.slice(0, 60) + "…";
+      h += '<div class="dp-row"><span class="dp-name">' + esc(st.name) + '</span>' +
+           '<span class="dp-val">' + esc(args) + '</span></div>';
+    });
+    h += '</div></div>';
   }
 
-  function hideDriverBanner() {
-    document.getElementById("banner").style.display = "none";
-    document.getElementById("bannerText").textContent = "Ready — driver connected";
+  el.designPanelBody.innerHTML = h;
+
+  // Validate numeric inputs
+  el.designPanelBody.querySelectorAll(".dp-input").forEach(function(inp) {
+    inp.addEventListener("input", function() {
+      var v = parseFloat(inp.value);
+      inp.classList.toggle("invalid", isNaN(v) || v <= 0);
+    });
+  });
+
+  // Rebuild button
+  var rb = document.getElementById("rebuildBtn");
+  if (rb) {
+    rb.addEventListener("click", function() {
+      var hasInvalid = false;
+      var newParams = {};
+      el.designPanelBody.querySelectorAll(".dp-input").forEach(function(inp) {
+        var v = parseFloat(inp.value);
+        if (isNaN(v) || v <= 0) { inp.classList.add("invalid"); hasInvalid = true; }
+        else newParams[inp.dataset.k] = v;
+      });
+      if (hasInvalid) { showAlert("Fix invalid parameter values first.", "warn"); return; }
+      rb.disabled = true;
+      rb.textContent = "Rebuilding…";
+      hideAlert();
+      fetch("/api/rebuild", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ job_id: S.currentJob, params: newParams }),
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          rb.disabled = false; rb.textContent = "Rebuild ▸";
+          if (d.job_id) { clearLog(); startPoll(d.job_id); }
+          else fail(d.error || "Rebuild failed.");
+        })
+        .catch(function(err) { rb.disabled = false; rb.textContent = "Rebuild ▸"; fail("Rebuild error: " + err.message); });
+    });
   }
+}
 
-  function tryStartFreeCAD() {
-    window.open("D:\\FreeCAD_1.1.1-Windows-x86_64-py311\\FreeCAD_1.1.1-Windows-x86_64-py311\\bin\\FreeCAD.exe", "_blank");
-  }
+el.designPanelHead.addEventListener("click", function() {
+  S.panelCollapsed = !S.panelCollapsed;
+  el.designPanelBody.style.display = S.panelCollapsed ? "none" : "";
+  el.designPanelHead.classList.toggle("collapsed", S.panelCollapsed);
+});
 
-  function enterModify(job) {
-    // The design is built - switch the prompt box to 'modify the same
-    // design' mode so follow-up edits happen in place, not from scratch.
-    mode = "modify";
-    baseJob = job.id;
-    document.getElementById("promptLabel").textContent =
-      "Modify the existing design in FreeCAD:";
-    var b = document.getElementById("buildBtn");
-    b.textContent = "Modify ▸";
-    b.className = "buildbtn modify";
-    document.getElementById("newDesignBtn").style.display = "";
-    showUndoRedo();
-    document.getElementById("chips").style.display = "none";
-    document.getElementById("modChips").style.display = "";
-    inputEl.placeholder = "e.g. make it bigger, change color to red, add a hole…";
-    addLine("info", "design done - you can now modify this same design");
-  }
+// ── Review panel ───────────────────────────────────────────────────────────
+function renderReviewPanel(job) {
+  var crit = job.critique || [];
+  if (!crit.length) { el.reviewPanel.className = "review-panel"; return; }
+  el.reviewPanel.className = "review-panel show";
+  el.reviewCount.textContent = "(" + crit.length + ")";
 
-  function exitModify() {
-    mode = "build";
-    baseJob = null;
-    document.getElementById("promptLabel").textContent =
-      "Describe the CAD model to build in FreeCAD:";
-    var b = document.getElementById("buildBtn");
-    b.textContent = "Build ▸";
-    b.className = "buildbtn";
-    document.getElementById("newDesignBtn").style.display = "none";
-    document.getElementById("chips").style.display = "";
-    document.getElementById("modChips").style.display = "none";
-    inputEl.placeholder = "e.g. a 100x50x15 mm plate with four 10 mm corner holes…";
-  }
+  el.reviewBody.style.display = S.reviewHidden ? "none" : "";
+  el.reviewToggleLabel.textContent = S.reviewHidden ? "Show ▸" : "Hide ▾";
 
-  var building = false;  // debounce guard — prevents double-click double-launch
-
-  function attemptBuild(text) {
-    if (building) return;  // already submitting
-    building = true;
-    document.getElementById("buildBtn").disabled = true;
-    // Submit directly - the server launches FreeCAD automatically if the
-    // driver is not connected yet. In modify mode we pass the finished
-    // job so the follow-up edits the same model instead of a new one.
-    reviewHidden = false;  // a fresh build shows the new review
-    document.getElementById("reviewMin").textContent = "Hide ▾";
-    clearLog();
-    addLine("info", "submitting…");
-    setStatus("Planning…", "building");
-    var payload = { prompt: text };
-    if (mode === "modify" && baseJob) payload.base_job_id = baseJob;
-    fetch("/api/build", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    }).then(function (r) { return r.json(); }).then(function (data) {
-      if (data.error) { fail(data.error); building = false; document.getElementById("buildBtn").disabled = false; return; }
-      startPoll(data.job_id);
-      hideDriverBanner();
-    }).catch(function (err) { fail("Build failed: " + err); building = false; document.getElementById("buildBtn").disabled = false; });
-  }
-
-  document.getElementById("promptForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var text = inputEl.value.trim();
-    if (!text) return;
-    attemptBuild(text);
-  });
-
-  function decide(act, issueType) {
-    if (!currentJob) return;
-    fetch("/api/issues/decide", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ job_id: currentJob, issue_type: issueType, action: act })
-    }).then(function (r) { return r.json(); }).then(function (data) {
-      if (data.job_id) {
-        // Fix: the server started a rebuild - poll the new job.
-        decided[issueType] = act;
-        addLine("ok", "fixing " + issueType + " - rebuilding…");
-        currentJob = data.job_id;
-        setStatus("Rebuilding…", "building");
-        pollTimer = setInterval(pollJob, 400);
-      } else if (data.ok) {
-        // Ignore / Approve: record the decision and show it on the issue.
-        decided[issueType] = act;
-        addLine("ok", (act === "ignore" ? "ignored " : "approved ") + issueType);
-        if (lastJob) renderReview(lastJob);
-      }
-    }).catch(function () {});
-  }
-
-  document.getElementById("chips").addEventListener("click", function (e) {
-    var chip = e.target.closest("[data-p]");
-    if (chip) {
-      inputEl.value = chip.dataset.p;
-      document.getElementById("promptForm").dispatchEvent(new Event("submit"));
-    }
-  });
-
-  document.getElementById("modChips").addEventListener("click", function (e) {
-    var chip = e.target.closest("[data-mp]");
-    if (chip) {
-      inputEl.value = chip.dataset.mp;
-      document.getElementById("promptForm").dispatchEvent(new Event("submit"));
-    }
-  });
-
-  document.getElementById("newDesignBtn").addEventListener("click", function () {
-    exitModify();
-  });
-
-  document.getElementById("undoBtn").addEventListener("click", function () {
-    docAction("undo");
-  });
-  document.getElementById("redoBtn").addEventListener("click", function () {
-    docAction("redo");
-  });
-
-  document.getElementById("reviewBody").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-act]");
-    if (b) decide(b.dataset.act, b.dataset.issue);
-  });
-
-  document.getElementById("reviewMin").addEventListener("click", function () {
-    reviewHidden = !reviewHidden;
-    var body = document.getElementById("reviewBody");
-    body.style.display = reviewHidden ? "none" : "block";
-    document.getElementById("reviewMin").textContent = reviewHidden ? "Show ▸" : "Hide ▾";
-  });
-
-  document.getElementById("imageInput").addEventListener("change", function (e) {
-    var f = e.target.files[0];
-    if (!f) { fail("Vision is on hold. Text-to-CAD builds still work."); return; }
-    if (f.size > 5 * 1024 * 1024) { alert("Image too large (max 5 MB)."); return; }
-    var r = new FileReader();
-    r.onload = function () {
-      clearLog();
-      addLine("info", "Vision is on hold - this endpoint is disabled.");
-      addLine("info", "Describe the part in text instead, or add OpenRouter credits to re-enable.");
-      setStatus("Idle", "idle");
-    };
-    r.readAsDataURL(f);
-  });
-
-  // Show what CelidusAI has learned from FreeCAD's example library
-  fetch("/api/insights").then(function (r) { return r.json(); }).then(function (d) {
-    if (d.examples > 0) {
-      addLine("info", "learned from " + d.examples + " FreeCAD example" +
-        (d.examples === 1 ? "" : "s") + (d.tools > 0 ? " — " + d.tools +
-        " shared design idiom" + (d.tools === 1 ? "" : "s") + " packaged as tools" : ""));
-    }
-    if (d.build123d > 0) {
-      addLine("info", "learned " + d.build123d + " CAD concept" +
-        (d.build123d === 1 ? "" : "s") +
-        " from the build123d docs (parametric modeling idioms)");
-    }
-    if (d.library && d.library.parts_total > 0) {
-      showLibraryLearning(d.library);
-    }
-  }).catch(function () {});
-
-  // Show FreeCAD community library learning progress (background job).
-  // One log line, updated in place, polled while learning continues.
-  var libraryLine = null, libraryPoll = null;
-  function showLibraryLearning(lib) {
-    var line;
-    if (lib.status === "done" || lib.parts_learned >= lib.parts_total) {
-      line = "learned from FreeCAD-library: " + lib.parts_learned + "/" +
-        lib.parts_total + " community parts" + (lib.errors ? " (" + lib.errors + " skipped)" : "");
-      clearTimeout(libraryPoll); libraryPoll = null;
+  el.reviewBody.innerHTML = crit.map(function(i) {
+    var sev = i.severity || "info";
+    var sevColor = { critical: "#f87171", warning: "#fbbf24", info: "#60a5fa" }[sev] || "#9ca3af";
+    var d = S.decided[i.issue_type];
+    var actions = "";
+    if (d) {
+      var label = d === "fix" ? "✓ Fixing…" : d === "ignore" ? "✓ Ignored" : "✓ Approved";
+      var col = d === "ignore" ? "#9ca3af" : "#4ade80";
+      actions = '<span class="review-decided" style="color:' + col + '">' + label + '</span>';
     } else {
-      if (lib.status === "paused") {
-        line = "learning from FreeCAD-library: " + lib.parts_learned + "/" +
-          lib.parts_total + " parts (paused — resumes on next server start)";
-      } else {
-        line = "learning from FreeCAD-library: " + lib.parts_learned + "/" +
-          lib.parts_total + " parts...";
-        if (lib.current) { line += " (" + lib.current + ")"; }
-      }
-      if (libraryPoll == null && lib.running) {
-        libraryPoll = setTimeout(function () {
-          libraryPoll = null;
-          fetch("/api/library/status").then(function (r) { return r.json(); })
-            .then(function (l) { showLibraryLearning(l); })
-            .catch(function () {});
-        }, 4000);
-      }
+      actions =
+        '<span class="review-chip" data-act="fix" data-issue="' + esc(i.issue_type) + '">Fix</span> ' +
+        '<span class="review-chip" data-act="ignore" data-issue="' + esc(i.issue_type) + '">Ignore</span> ' +
+        '<span class="review-chip" data-act="approve" data-issue="' + esc(i.issue_type) + '">Approve</span>';
     }
-    if (libraryLine) { libraryLine.textContent = ""; libraryLine.innerHTML = "<span class=\"tick\">▸</span> " + esc(line); }
-    else { libraryLine = addLine("info", line); }
-  }
+    return '<div class="review-issue ' + sev + '">' +
+      '<div><span class="review-severity" style="color:' + sevColor + '">' + esc(sev) + '</span> ' + esc(i.issue_type) + '</div>' +
+      '<div class="review-finding">' + esc(i.finding) + '</div>' +
+      (i.suggestion ? '<div class="review-suggestion">Suggestion: ' + esc(i.suggestion) + '</div>' : "") +
+      '<div class="review-actions">' + actions + '</div></div>';
+  }).join("");
+}
 
-  // Status polling for the driver dot
-  function pollStatus() {
-    fetch("/api/status").then(function (r) { return r.json(); }).then(function (s) {
-      setDriver(!!s.driver_connected, s.driver_connected ? "Driver connected" : "disconnected");
-    }).catch(function () { setDriver(false, "server unreachable"); });
-  }
-  pollStatus();
-  setInterval(pollStatus, 2000);
+el.reviewHead.addEventListener("click", function() {
+  S.reviewHidden = !S.reviewHidden;
+  el.reviewBody.style.display = S.reviewHidden ? "none" : "";
+  el.reviewToggleLabel.textContent = S.reviewHidden ? "Show ▸" : "Hide ▾";
+});
 
-  // Connect Driver: ask the server to register the FreeCAD driver
-  function connectDriver() {
-    fetch("/api/driver/register", {method: "POST", headers: {"Content-Type": "application/json"}})
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        if (data.ok) {
-          setDriver(true, "Driver connected");
-          addLine("info", "Driver registered successfully");
-        } else {
-          setDriver(false, "Driver registration failed");
-          addLine("error", "Could not connect driver — make sure FreeCAD is running with CelidusAI-Driver.FCMacro");
-        }
-      })
-      .catch(function () { setDriver(false, "server unreachable"); addLine("error", "Could not reach server to connect driver"); });
-  }
+el.reviewBody.addEventListener("click", function(e) {
+  var chip = e.target.closest("[data-act]");
+  if (!chip || !S.currentJob) return;
+  var act = chip.dataset.act;
+  var issue = chip.dataset.issue;
+  fetch("/api/issues/decide", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ job_id: S.currentJob, issue_type: issue, action: act }),
+  })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      S.decided[issue] = act;
+      if (d.job_id) {
+        S.currentJob = d.job_id;
+        addLine("ok", "Fixing " + issue + "…");
+        setStatus("Rebuilding…", "building");
+        S.pollTimer = setInterval(pollJob, 400);
+      } else {
+        if (S.lastJob) renderReviewPanel(S.lastJob);
+      }
+    })
+    .catch(function() {});
+});
 
-  document.getElementById("connectDriver").addEventListener("click", connectDriver);
+// ── Mode switching ─────────────────────────────────────────────────────────
+function enterModify(job) {
+  S.mode = "modify";
+  S.baseJobId = job.id;
+  el.promptLabel.innerHTML = 'Modify the current design <span class="kbd">Enter</span>';
+  el.buildBtnLabel.textContent = "Modify ▸";
+  el.buildBtn.className = "btn-build modify";
+  el.promptInput.placeholder = "e.g. make it bigger, add a hole, change color to red…";
+  el.promptActions.style.display = "flex";
+  el.chipsWrap.style.display = "none";
+  el.modChipsWrap.style.display = "";
+  addLine("info", "Design built — type to modify, or click New design to start over.");
+  setStatus("Ready", "modify");
+}
+
+function exitModify() {
+  S.mode = "build";
+  S.baseJobId = null;
+  el.promptLabel.innerHTML = 'Describe the part to build in FreeCAD <span class="kbd">Enter</span>';
+  el.buildBtnLabel.textContent = "Build ▸";
+  el.buildBtn.className = "btn-build";
+  el.promptInput.placeholder = "e.g. a 100×50×15 mm mounting plate with four corner holes…";
+  el.promptActions.style.display = "none";
+  el.chipsWrap.style.display = "";
+  el.modChipsWrap.style.display = "none";
+  el.designPanel.className = "design-panel";
+  el.reviewPanel.className = "review-panel";
+  setStatus("Idle");
+  clearLog();
+}
+
+// ── Event listeners ────────────────────────────────────────────────────────
+el.buildBtn.addEventListener("click", function() {
+  var text = el.promptInput.value.trim();
+  if (text) { el.promptInput.value = ""; attemptBuild(text); }
+});
+
+el.promptInput.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    var text = el.promptInput.value.trim();
+    if (text) { el.promptInput.value = ""; attemptBuild(text); }
+  }
+});
+
+el.chips.addEventListener("click", function(e) {
+  var chip = e.target.closest("[data-p]");
+  if (chip) attemptBuild(chip.dataset.p);
+});
+
+el.modChips.addEventListener("click", function(e) {
+  var chip = e.target.closest("[data-mp]");
+  if (chip) attemptBuild(chip.dataset.mp);
+});
+
+el.newDesignBtn.addEventListener("click", exitModify);
+el.undoBtn.addEventListener("click", function() { docAction("undo"); });
+el.redoBtn.addEventListener("click", function() { docAction("redo"); });
+
+// Keyboard shortcuts
+document.addEventListener("keydown", function(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === "z" && !e.shiftKey) {
+    if (S.undoDepth > 0) { e.preventDefault(); docAction("undo"); }
+  }
+  if ((e.ctrlKey || e.metaKey) && (e.key === "y" || (e.shiftKey && e.key === "z"))) {
+    if (S.redoDepth > 0) { e.preventDefault(); docAction("redo"); }
+  }
+  if (e.key === "Escape" && S.mode === "modify") exitModify();
+});
+
+// Auto-scroll toggle
+el.scrollLock.addEventListener("click", function() {
+  S.autoScroll = !S.autoScroll;
+  el.scrollLock.className = "scroll-lock" + (S.autoScroll ? " active" : "");
+});
+
+// Pause auto-scroll when user scrolls up
+el.logArea.addEventListener("scroll", function() {
+  var atBottom = el.logArea.scrollHeight - el.logArea.scrollTop - el.logArea.clientHeight < 40;
+  if (!atBottom && S.autoScroll) {
+    S.autoScroll = false;
+    el.scrollLock.className = "scroll-lock";
+  } else if (atBottom && !S.autoScroll) {
+    S.autoScroll = true;
+    el.scrollLock.className = "scroll-lock active";
+  }
+});
+
+// Connect driver button
+el.connectBtn.addEventListener("click", function() {
+  if (el.connectBtn.classList.contains("connecting")) return;
+  el.connectBtn.classList.add("connecting");
+  el.connectBtn.textContent = "Connecting…";
+  fetch("/api/driver/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "{}",
+  })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      el.connectBtn.classList.remove("connecting");
+      el.connectBtn.textContent = d.ok ? "Connected ✓" : "Connect FreeCAD";
+      setTimeout(function() { el.connectBtn.textContent = "Connect FreeCAD"; }, 3000);
+      pollStatus();
+    })
+    .catch(function() {
+      el.connectBtn.classList.remove("connecting");
+      el.connectBtn.textContent = "Connect FreeCAD";
+    });
+});
+
+// ── Status polling ─────────────────────────────────────────────────────────
+var statusRetry = 0;
+
+function updateJobCount() {
+  fetch("/api/status")
+    .then(function(r) { return r.json(); })
+    .then(function(s) { el.provJobs.textContent = (s.jobs || 0) + " build" + (s.jobs === 1 ? "" : "s"); })
+    .catch(function() {});
+}
+
+function pollStatus() {
+  fetch("/api/status")
+    .then(function(r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function(s) {
+      statusRetry = 0;
+      var connected = !!s.driver_connected;
+      S.connected = connected;
+
+      if (connected) {
+        setConn("connected", "FreeCAD connected");
+        el.footerText.textContent = "FreeCAD ready";
+        el.connectBtn.style.display = "none";
+      } else {
+        setConn("", "FreeCAD disconnected");
+        el.footerText.textContent = s.freecad_found
+          ? "FreeCAD found — click Build to auto-launch"
+          : "FreeCAD not found — check FREECAD_EXE";
+        el.connectBtn.style.display = "";
+      }
+
+      el.provJobs.textContent = (s.jobs || 0) + " build" + (s.jobs === 1 ? "" : "s");
+      if (s.provider) el.provName.textContent = s.provider;
+      S.needsKey = !!s.needs_api_key;
+      if (S.needsKey && !S.keyPrompted) {
+        S.keyPrompted = true;
+        openKeyModal(true);
+      }
+    })
+    .catch(function() {
+      statusRetry++;
+      if (statusRetry > 3) setConn("error", "Server unreachable");
+    });
+}
+
+// ── Insights (startup) ────────────────────────────────────────────────────
+function loadInsights() {
+  fetch("/api/status")
+    .then(function(r) { return r.json(); })
+    .then(function(s) {
+      // Show provider info
+      var info = s.driver_info || {};
+      if (s.provider) el.provName.textContent = s.provider;
+      if (info.version) el.versionText.textContent = "FreeCAD " + (info.version[0] || "1") + "." + (info.version[1] || "x");
+    })
+    .catch(function() {});
+
+  fetch("/api/insights")
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var parts = [];
+      if (d.examples > 0) parts.push(d.examples + " learned examples");
+      if (d.tools > 0) parts.push(d.tools + " composite tools");
+      if (d.build123d > 0) parts.push(d.build123d + " CAD concepts");
+      if (parts.length) {
+        el.provModel.textContent = parts.join(" · ");
+      } else {
+        el.provModel.textContent = "Ready";
+      }
+    })
+    .catch(function() { el.provModel.textContent = "Ready"; });
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────
+setConn("connecting", "Connecting…");
+pollStatus();
+// API key dialog
+var PROVIDER_IDS = {
+  "OpenRouter": "openrouter",
+  "OpenAI": "openai",
+  "Anthropic": "anthropic",
+  "Mistral AI": "mistral",
+  "Google": "google",
+  "NVIDIA-NIM": "nvidia",
+  "B.AI": "bai",
+  "HuggingFace-Local": "huggingface",
+  "CelidusAI-Local": "local",
+  "MockLLM": "mock"
+};
+
+function providerNeedsKey(provider) {
+  return provider !== "local" && provider !== "mock";
+}
+
+function updateKeyFields() {
+  var needs = providerNeedsKey(el.keyProvider.value);
+  el.keyInputRow.style.display = needs ? "" : "none";
+  el.keySaveBtn.textContent = needs ? "Save key" : "Use provider";
+}
+
+function openKeyModal(required) {
+  S.modalOpen = true;
+  el.keyError.textContent = "";
+  el.keyTitle.textContent = required
+    ? "Enter your API key to start"
+    : "API key settings";
+  var current = PROVIDER_IDS[S.provider];
+  if (current && (!required || !providerNeedsKey(el.keyProvider.value))) {
+    el.keyProvider.value = current;
+  }
+  updateKeyFields();
+  el.keyModal.classList.add("show");
+  if (providerNeedsKey(el.keyProvider.value)) el.keyInput.focus();
+}
+
+function closeKeyModal() {
+  S.modalOpen = false;
+  el.keyModal.classList.remove("show");
+}
+
+function submitKey(provider, apiKey) {
+  el.keyError.textContent = "";
+  el.keySaveBtn.disabled = true;
+  fetch("/api/config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ provider: provider, api_key: apiKey || "" }),
+  })
+    .then(function(r) {
+      return r.json().then(function(d) {
+        if (!r.ok) throw new Error(d.error || "HTTP " + r.status);
+        return d;
+      });
+    })
+    .then(function(d) {
+      el.keySaveBtn.disabled = false;
+      el.keyInput.value = "";
+      S.provider = d.provider;
+      S.needsKey = !!d.needs_api_key;
+      S.keyPrompted = true;
+      el.provName.textContent = d.provider;
+      if (d.needs_api_key) {
+        el.keyError.textContent = "An API key is required for this provider.";
+        return;
+      }
+      closeKeyModal();
+    })
+    .catch(function(err) {
+      el.keySaveBtn.disabled = false;
+      el.keyError.textContent = err.message || "Could not save settings.";
+    });
+}
+
+el.keyProvider.addEventListener("change", updateKeyFields);
+el.keySaveBtn.addEventListener("click", function() {
+  var provider = el.keyProvider.value;
+  var key = el.keyInput.value.trim();
+  if (providerNeedsKey(provider) && !key) {
+    el.keyError.textContent = "Please enter your API key.";
+    return;
+  }
+  submitKey(provider, key);
+});
+el.keyOfflineBtn.addEventListener("click", function() {
+  el.keyProvider.value = "mock";
+  updateKeyFields();
+  submitKey("mock", "");
+});
+el.keyBtn.addEventListener("click", function() { openKeyModal(false); });
+el.keyModal.addEventListener("click", function(e) {
+  if (e.target === el.keyModal) closeKeyModal();
+});
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape" && S.modalOpen) closeKeyModal();
+});
+
+loadInsights();
+setInterval(pollStatus, 3000);
+
 })();
 </script>
 </body>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Bearing Housing with Real LLM</title>
+    <style>
+        body { font-family: Arial; max-width: 900px; margin: 30px auto; padding: 20px; }
+        button { padding: 12px 20px; margin: 10px 5px; font-size: 14px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #0056b3; }
+        #status { padding: 15px; margin: 15px 0; border-radius: 5px; background: #f0f0f0; }
+        #output { margin-top: 20px; padding: 15px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 5px; white-space: pre-wrap; font-family: monospace; font-size: 12px; max-height: 600px; overflow-y: auto; }
+        .step { margin: 8px 0; padding: 8px; border-left: 4px solid #007bff; background: white; }
+        .error { border-left-color: #dc3545; background: #fff5f5; }
+        .success { border-left-color: #28a745; background: #f0fff4; }
+    </style>
+</head>
+<body>
+    <h1>🔩 Bearing Housing Test (Real LLM)</h1>
+    
+    <div id="status">
+        <strong>Provider:</strong> <span id="provider">Checking...</span><br>
+        <strong>FreeCAD:</strong> <span id="freecad">...</span><br>
+        <strong>Training Data:</strong> <span id="training">...</span>
+    </div>
+
+    <button onclick="testBearing()">🔩 Build Bearing Housing</button>
+    <button onclick="clearLog()">🗑️ Clear Log</button>
+
+    <div id="output"></div>
+
+    <script>
+        const API = 'http://127.0.0.1:8123/api';
+
+        async function checkStatus() {
+            try {
+                const [status, insights] = await Promise.all([
+                    fetch(`${API}/status`).then(r => r.json()),
+                    fetch(`${API}/insights`).then(r => r.json())
+                ]);
+                
+                document.getElementById('provider').textContent = 
+                    status.driver_connected ? 'OpenRouter ✅' : 'OpenRouter (FreeCAD not connected) ⚠️';
+                document.getElementById('freecad').textContent = 
+                    status.driver_connected ? 'Connected ✅' : 'Not connected ❌';
+                document.getElementById('training').textContent = 
+                    `${insights.examples} examples, ${insights.tools} tools`;
+                
+                return status.driver_connected;
+            } catch (e) {
+                log(`❌ Server error: ${e.message}\n`, 'error');
+                return false;
+            }
+        }
+
+        async function testBearing() {
+            clearLog();
+            log('=== Testing Bearing Housing Design ===\n\n');
+            
+            const connected = await checkStatus();
+            if (!connected) {
+                log('❌ FreeCAD not connected! Run CelidusAI-Driver.FCMacro first.\n', 'error');
+                return;
+            }
+
+            const prompt = 'Create a bearing housing with an outer cylindrical diameter of 90 mm and length of 60 mm. Create a Ø50 mm through-bore. Add two symmetric mounting ears, each containing a Ø10 mm through-hole. Add a 3 mm chamfer to the external circular edges.';
+            
+            log(`📤 Prompt:\n${prompt}\n\n`);
+            log('⏳ Sending to OpenRouter LLM...\n');
+
+            try {
+                const res = await fetch(`${API}/build`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+                
+                const data = await res.json();
+                const jobId = data.job_id;
+                
+                if (!jobId) {
+                    log('❌ No job ID returned!\n', 'error');
+                    return;
+                }
+                
+                log(`✅ Job created: ${jobId}\n\n`);
+                log('📊 Monitoring build progress...\n\n');
+                
+                // Poll for updates
+                for (let i = 0; i < 60; i++) {
+                    await new Promise(r => setTimeout(r, 1000));
+                    
+                    const jobRes = await fetch(`${API}/jobs/${jobId}`);
+                    const job = await jobRes.json();
+                    
+                    if (job.steps && job.steps.length > 0) {
+                        // Show new steps
+                        const displayed = document.querySelectorAll('.step').length;
+                        for (let j = displayed; j < job.steps.length; j++) {
+                            const step = job.steps[j];
+                            log(`[${step.kind}] ${step.text}\n`, step.kind === 'error' ? 'error' : '');
+                        }
+                    }
+                    
+                    if (job.status === 'done') {
+                        log('\n✅ BUILD COMPLETED!\n', 'success');
+                        if (job.summary) log(`Summary: ${job.summary}\n`);
+                        if (job.metrics) {
+                            log(`\nMetrics:\n`, 'success');
+                            log(`  - Volume: ${job.metrics.volume || 'N/A'} mm³\n`);
+                            log(`  - Build time: ${job.metrics.elapsed || 'N/A'}s\n`);
+                        }
+                        break;
+                    } else if (job.status === 'failed') {
+                        log(`\n❌ BUILD FAILED: ${job.error}\n`, 'error');
+                        break;
+                    }
+                }
+                
+            } catch (e) {
+                log(`\n❌ Error: ${e.message}\n`, 'error');
+            }
+        }
+
+        function log(text, type = '') {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            div.className = `step ${type}`;
+            div.textContent = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('output').innerHTML = '';
+        }
+
+        // Check status on load
+        checkStatus();
+    </script>
+</body>
+</html>

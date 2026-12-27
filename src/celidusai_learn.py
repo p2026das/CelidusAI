@@ -125,7 +125,9 @@ def synthesize_composite(name, window, steps, keywords=None):
     desc = ("Learned composite tool (built from a successful build): "
             "%s. Dimensions are parameters with defaults - override them "
             "to change the size.") % flow
-    params = {p: {"type": ["number", "integer"], "description": str(v)}
+    # Single "number" type: union types like ["number", "integer"] break
+    # Gemini's proto-based function-declaration parser (HTTP 400).
+    params = {p: {"type": "number", "description": str(v)}
               for p, v in param_defaults.items()}
     schema = {
         "type": "function",

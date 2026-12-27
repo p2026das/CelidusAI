@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CelidusAI - Live Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #1e1e1e; color: #e0e0e0; display: flex; height: 100vh; }
+        
+        #sidebar { width: 400px; background: #252525; border-right: 1px solid #3a3a3a; display: flex; flex-direction: column; }
+        #preview { flex: 1; background: #2a2a2a; display: flex; flex-direction: column; }
+        
+        #controls { padding: 20px; border-bottom: 1px solid #3a3a3a; }
+        #status { padding: 15px 20px; background: #1a1a1a; border-bottom: 1px solid #3a3a3a; font-size: 12px; }
+        #status .item { margin: 5px 0; }
+        #status .label { color: #888; display: inline-block; width: 100px; }
+        #status .value { color: #4CAF50; }
+        
+        #log { flex: 1; overflow-y: auto; padding: 15px; font-family: 'Consolas', monospace; font-size: 12px; }
+        .log-entry { margin: 5px 0; padding: 8px; border-radius: 4px; background: #1a1a1a; border-left: 3px solid #888; }
+        .log-entry.info { border-left-color: #2196F3; }
+        .log-entry.assistant { border-left-color: #4CAF50; }
+        .log-entry.call { border-left-color: #FF9800; }
+        .log-entry.ok { border-left-color: #8BC34A; }
+        .log-entry.error { border-left-color: #f44336; background: #2a1a1a; }
+        
+        #viewport { flex: 1; position: relative; background: linear-gradient(to bottom, #2a3a4a, #1a2a3a); }
+        #canvas { width: 100%; height: 100%; }
+        #viewport-info { position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.7); padding: 10px 15px; border-radius: 5px; font-size: 12px; }
+        
+        button { padding: 12px 24px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; margin: 5px; }
+        button:hover { background: #45a049; }
+        button:disabled { background: #555; cursor: not-allowed; }
+        
+        input[type="text"] { width: 100%; padding: 10px; background: #1a1a1a; border: 1px solid #3a3a3a; color: #e0e0e0; border-radius: 4px; font-size: 14px; margin-top: 10px; }
+        
+        h2 { font-size: 16px; margin-bottom: 10px; color: #4CAF50; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+    <div id="sidebar">
+        <div id="controls">
+            <h2>🚀 CelidusAI Live Preview</h2>
+            <button id="bearingBtn" onclick="buildBearing()">🔩 Bearing Housing</button>
+            <button onclick="buildCustom()">✏️ Custom Design</button>
+            <button onclick="clearAll()">🗑️ Clear</button>
+            <input type="text" id="customPrompt" placeholder="Enter custom CAD prompt..." 
+                   value="Create a bearing housing with 90mm outer diameter, 60mm length, Ø50mm bore, mounting ears with Ø10mm holes, 3mm chamfers">
+        </div>
+        
+        <div id="status">
+            <div class="item"><span class="label">Provider:</span> <span class="value" id="provider">...</span></div>
+            <div class="item"><span class="label">FreeCAD:</span> <span class="value" id="freecad">...</span></div>
+            <div class="item"><span class="label">Status:</span> <span class="value" id="buildStatus">Idle</span></div>
+            <div class="item"><span class="label">Training:</span> <span class="value" id="training">...</span></div>
+        </div>
+        
+        <div id="log"></div>
+    </div>
+    
+    <div id="preview">
+        <div id="viewport">
+            <canvas id="canvas"></canvas>
+            <div id="viewport-info">
+                <div>🎨 Live 3D Preview</div>
+                <div style="font-size: 11px; color: #888; margin-top: 5px;">Rotate: Left Mouse | Zoom: Scroll | Pan: Right Mouse</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API = 'http://127.0.0.1:8123/api';
+        let currentJobId = null;
+        let eventSource = null;
+        
+        // Three.js setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a2a3a);
+        
+        const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 10000);
+        camera.position.set(200, 200, 200);
+        
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas'), antialias: true });
+        renderer.setSize(window.innerWidth - 400, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0x404040, 2);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+        directionalLight.position.set(100, 100, 100);
+        directionalLight.castShadow = true;
+        scene.add(directionalLight);
+        
+        // Grid
+        const gridHelper = new THREE.GridHelper(500, 50, 0x444444, 0x222222);
+        scene.add(gridHelper);
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        animate();
+        
+        // Window resize
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth - 400;
+            camera.aspect = width / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, window.innerHeight);
+        });
+        
+        // Add 3D object to scene
+        function addShape(type, params) {
+            let geometry, material, mesh;
+            
+            material = new THREE.MeshPhongMaterial({ 
+                color: 0x4CAF50, 
+                shininess: 80,
+                specular: 0x333333
+            });
+            
+            switch(type) {
+                case 'box':
+                    geometry = new THREE.BoxGeometry(params.length || 50, params.width || 50, params.height || 50);
+                    break;
+                case 'cylinder':
+                    geometry = new THREE.CylinderGeometry(
+                        params.radius || 25, 
+                        params.radius || 25, 
+                        params.height || 50, 
+                        32
+                    );
+                    break;
+                case 'sphere':
+                    geometry = new THREE.SphereGeometry(params.radius || 25, 32, 32);
+                    break;
+                default:
+                    geometry = new THREE.BoxGeometry(50, 50, 50);
+            }
+            
+            mesh = new THREE.Mesh(geometry, material);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            
+            if (params.position) {
+                mesh.position.set(params.position[0] || 0, params.position[2] || 0, params.position[1] || 0);
+            }
+            
+            scene.add(mesh);
+            log(`✓ Added ${type} to preview`, 'ok');
+        }
+        
+        // API functions
+        async function checkStatus() {
+            try {
+                const [status, insights] = await Promise.all([
+                    fetch(`${API}/status`).then(r => r.json()),
+                    fetch(`${API}/insights`).then(r => r.json())
+                ]);
+                
+                document.getElementById('provider').textContent = 'OpenRouter (Qwen 3.8-27B)';
+                document.getElementById('freecad').textContent = status.driver_connected ? 'Connected ✅' : 'Not Connected ❌';
+                document.getElementById('training').textContent = `${insights.examples} examples, ${insights.tools} tools`;
+                
+                return status.driver_connected;
+            } catch (e) {
+                log(`❌ Server error: ${e.message}`, 'error');
+                return false;
+            }
+        }
+        
+        async function buildBearing() {
+            const prompt = document.getElementById('customPrompt').value;
+            await startBuild(prompt);
+        }
+        
+        async function buildCustom() {
+            const prompt = document.getElementById('customPrompt').value;
+            if (!prompt.trim()) {
+                log('⚠️ Enter a prompt first!', 'error');
+                return;
+            }
+            await startBuild(prompt);
+        }
+        
+        async function startBuild(prompt) {
+            // Clear scene
+            while(scene.children.length > 3) { 
+                scene.remove(scene.children[3]); 
+            }
+            
+            document.getElementById('buildStatus').textContent = 'Building...';
+            document.getElementById('bearingBtn').disabled = true;
+            
+            log(`\n📤 Prompt: ${prompt.substring(0, 100)}...`, 'info');
+            
+            const connected = await checkStatus();
+            if (!connected) {
+                log('❌ FreeCAD not connected!', 'error');
+                document.getElementById('buildStatus').textContent = 'Error';
+                document.getElementById('bearingBtn').disabled = false;
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API}/build`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt })
+                });
+                
+                const data = await res.json();
+                currentJobId = data.job_id;
+                
+                if (!currentJobId) {
+                    log('❌ Failed to create job', 'error');
+                    return;
+                }
+                
+                log(`✓ Job ${currentJobId} started`, 'info');
+                
+                // Connect to SSE stream for live updates
+                connectSSE(currentJobId);
+                
+                // Also poll for updates
+                monitorJob(currentJobId);
+                
+            } catch (e) {
+                log(`❌ ${e.message}`, 'error');
+                document.getElementById('buildStatus').textContent = 'Error';
+                document.getElementById('bearingBtn').disabled = false;
+            }
+        }
+        
+        function connectSSE(jobId) {
+            if (eventSource) {
+                eventSource.close();
+            }
+            
+            eventSource = new EventSource(`${API}/preview/${jobId}`);
+            
+            eventSource.onmessage = (e) => {
+                try {
+                    const data = JSON.parse(e.data);
+                    if (data.type === 'step') {
+                        log(`[${data.kind}] ${data.text}`, data.kind);
+                    } else if (data.type === 'complete') {
+                        document.getElementById('buildStatus').textContent = data.status === 'done' ? 'Complete ✅' : 'Failed ❌';
+                        document.getElementById('bearingBtn').disabled = false;
+                        eventSource.close();
+                    }
+                } catch (err) {
+                    console.error('SSE parse error:', err);
+                }
+            };
+            
+            eventSource.onerror = () => {
+                eventSource.close();
+            };
+        }
+        
+        async function monitorJob(jobId) {
+            for (let i = 0; i < 60; i++) {
+                await new Promise(r => setTimeout(r, 2000));
+                
+                try {
+                    const res = await fetch(`${API}/jobs/${jobId}`);
+                    const job = await res.json();
+                    
+                    // Parse tool calls and add to 3D view
+                    if (job.history) {
+                        for (const step of job.history) {
+                            const name = step.name;
+                            const args = step.arguments || {};
+                            
+                            if (name === 'create_box') {
+                                addShape('box', args);
+                            } else if (name === 'create_cylinder') {
+                                addShape('cylinder', args);
+                            } else if (name === 'create_sphere') {
+                                addShape('sphere', args);
+                            }
+                        }
+                    }
+                    
+                    if (job.status === 'done' || job.status === 'failed') {
+                        document.getElementById('buildStatus').textContent = 
+                            job.status === 'done' ? 'Complete ✅' : 'Failed ❌';
+                        document.getElementById('bearingBtn').disabled = false;
+                        break;
+                    }
+                } catch (e) {
+                    console.error('Poll error:', e);
+                }
+            }
+        }
+        
+        function log(text, type = '') {
+            const logDiv = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = text;
+            logDiv.appendChild(entry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+        
+        function clearAll() {
+            document.getElementById('log').innerHTML = '';
+            while(scene.children.length > 3) { 
+                scene.remove(scene.children[3]); 
+            }
+            document.getElementById('buildStatus').textContent = 'Idle';
+        }
+        
+        // Initialize
+        checkStatus();
+        setInterval(checkStatus, 5000);
+    </script>
+</body>
+</html>

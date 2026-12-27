@@ -22,6 +22,7 @@ Usage
 
 import glob
 import hashlib
+import ipaddress
 import json
 import os
 import re
@@ -46,6 +47,15 @@ from memory import Memory  # noqa: E402
 from self_healing import SelfHealingLearner  # noqa: E402
 from dfm import evaluate as dfm_evaluate, signature_from_history  # noqa: E402
 
+# Load src/.env once at startup so every provider (OpenAI SDK included, which
+# reads OPENAI_API_KEY / OPENAI_BASE_URL from the process env) sees the
+# configuration. Existing environment variables always win.
+try:
+    from dotenv import load_dotenv as _load_dotenv
+    _load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
+except ImportError:
+    pass
+
 PORT = int(os.environ.get("CELIDUSAI_PORT", "8123"))
 HOST = os.environ.get("CELIDUSAI_HOST", "127.0.0.1")
 MAX_RETRIES = int(os.environ.get("CELIDUSAI_MAX_RETRIES", "3"))
@@ -65,6 +75,7 @@ LIBRARY_DIR = os.environ.get(
 LIBRARY_BATCH = int(os.environ.get("CELIDUSAI_LIBRARY_BATCH", "20"))
 LIBRARY_PARTS_MAX = int(os.environ.get("CELIDUSAI_LIBRARY_PARTS_MAX", "150"))
 LIBRARY_ROUND_PAUSE = float(os.environ.get("CELIDUSAI_LIBRARY_ROUND_PAUSE", "2"))
+MAX_REQUEST_BYTES = int(os.environ.get("CELIDUSAI_MAX_REQUEST_BYTES", "2000000"))
 
 FREECAD_HINTS = [
     os.environ.get("FREECAD_EXE"),
@@ -81,6 +92,20 @@ def find_freecad():
     return None
 
 
+def validate_loopback_host(host):
+    """Return a clear error for bind addresses that would expose the API."""
+    normalized = (host or "").strip().lower()
+    if normalized == "localhost":
+        return None
+    try:
+        address = ipaddress.ip_address(normalized)
+    except ValueError:
+        return "CELIDUSAI_HOST must be localhost, 127.0.0.1, or ::1"
+    if address.is_loopback:
+        return None
+    return "CELIDUSAI_HOST must be a loopback address; refusing non-local bind"
+
+
 # ---------------------------------------------------------------------------
 # Mock LLM - deterministic tool-call plans, no API key. Mirrors the intent
 # table in preview/index.html so the launcher demos the same designs.
@@ -88,12 +113,18 @@ def find_freecad():
 
 class MockCompleter(object):
     """Stand-in for the real provider clients. Returns canned tool-call plans
-    for a fixed set of intents, and can script a failure to demo retries."""
+    for a fixed set of intents, uses learned composite tools when available,
+    and can decompose any real-world object into primitives."""
 
     provider = "MockLLM"
 
-    def __init__(self):
+    def __init__(self, server=None):
         self._retry_armed = False  # true while the "retry demo" is mid-fix
+        self._server = server  # optional: access to learned_tools
+    
+    def set_server(self, server):
+        """Allow injecting server reference after construction."""
+        self._server = server
 
     def complete_with_tools(self, system, messages, tools):
         # messages[-1] is the user prompt on the first turn; afterwards it is
@@ -133,8 +164,12 @@ class MockCompleter(object):
 
     def _plan(self, text):
         t = text.lower()
+        
+        # ── 1. Specific named engineering parts (always take priority) ──────
         if "modify the existing model" in t or "objects in document" in t:
             return self._modify_plan(text)
+        if "bearing" in t and ("housing" in t or "house" in t):
+            return self._bearing_housing_plan(text)
         if "stepped shaft" in t or ("shaft" in t and "stepped" in t):
             return self._stepped_shaft_plan()
         if "crank" in t or "crankshaft" in t or "crank shaft" in t:
@@ -142,8 +177,6 @@ class MockCompleter(object):
         if "fan" in t or "propeller" in t or "impeller" in t or "rotor" in t:
             return self._fan_plan(t)
         if any(k in t for k in ("retry demo", "fail demo")):
-            # Deliberately emit a bad tool call so the agent loop gets an
-            # "error:" result back and retries - demonstrates the retry UX.
             self._retry_armed = True
             return {
                 "text": "Starting the build... (mock: first attempt will fail)",
@@ -155,38 +188,74 @@ class MockCompleter(object):
             }
         if "sphere" in t and ("cylinder" in t or "connect" in t):
             return self._dumbbell_plan()
-        if "table" in t:
-            return self._table_plan(t)
-        if "gearbox" in t or "housing" in t or "pump" in t:
-            return self._gearbox_plan()
-        if "flange" in t or ("bolt" in t and "hole" in t and "pattern" in t):
-            return self._flange_plan()
-        if "engine" in t or "machined" in t or "machining" in t:
-            return self._engine_block_plan()
-        if "slot" in t or "slotted" in t:
-            return self._slotted_plate_plan()
-        if ("bolt" in t or "screw" in t) and "hole" not in t:
-            return self._bolt_plan()
-        if "bracket" in t and ("l" in t or "l-shaped" in t or "angle" in t):
-            return self._lbracket_plan()
-        if ("hole" in t or "drill" in t) and not any(
-                k in t for k in ("plate", "block", "box", "with", "mounting")):
-            return self._hole_plan()
-        if ("plate" in t or "box" in t or "block" in t or "design demo" in t) \
-                and not any(k in t for k in ("hole", "mount", "slot")):
-            return self._box_plan()
         if "sphere" in t:
             return self._sphere_plan()
-        if "cylinder" in t:
-            return self._cylinder_plan()
-        if "color" in t or "red" in t or "blue" in t or "green" in t:
-            return self._color_plan(t)
-        if "rotate" in t:
-            return self._rotate_plan()
-        if "fuse" in t or "union" in t or "combine" in t:
-            return self._fuse_plan()
-        # Fallback: parse the natural language and generate a plan for
-        # ANY description, understanding both natural and engineering language
+        if "table" in t:
+            return self._table_plan(t)
+        if "engine block" in t:
+            return self._engine_block_plan()
+        if "slotted" in t:
+            return self._slotted_plate_plan()
+        if "gearbox" in t or "housing" in t or "pump" in t:
+            return self._gearbox_plan()
+        if "flange" in t:
+            return self._flange_plan()
+        if "hole" in t or "drill" in t:
+            return self._hole_plan()
+        if "bracket" in t or "l-bracket" in t or "angle" in t:
+            return self._lbracket_plan()
+        if "pipe" in t or "tube" in t or "duct" in t:
+            return self._generic_plan(text)
+        if "spring" in t or "coil" in t:
+            return self._generic_plan(text)
+        if "bolt" in t or "screw" in t or "fastener" in t:
+            return self._bolt_plan()
+        if "nut" in t and ("hex" in t or "thread" in t):
+            return self._generic_plan(text)
+        if "gear" in t and "worm" not in t:
+            return self._generic_plan(text)
+        if "worm" in t and "gear" in t:
+            return self._generic_plan(text)
+        if "pulley" in t or "sheave" in t:
+            return self._generic_plan(text)
+        if "cam" in t:
+            return self._generic_plan(text)
+        if "bushing" in t or "sleeve" in t or "liner" in t:
+            return self._generic_plan(text)
+        if "plate" in t or "box" in t:
+            return self._box_plan()
+        
+        # ── 2. Semantic search in learned composite tools ───────────────────
+        if self._server and hasattr(self._server, 'learned_tools'):
+            import celidusai_learn
+            prompt_kw = set(celidusai_learn.keywords_from_text(t))
+            scored = []
+            for name, defn in self._server.learned_tools.items():
+                tool_kw = set(defn.get("keywords") or [])
+                desc = (defn.get("description") or "").lower()
+                kw_overlap = len(prompt_kw & tool_kw)
+                desc_overlap = len(prompt_kw &
+                                   set(celidusai_learn.keywords_from_text(desc)))
+                score = (kw_overlap * 3) + desc_overlap
+                if score > 0:
+                    scored.append((score, defn))
+            if scored:
+                scored.sort(key=lambda x: x[0], reverse=True)
+                best_score, best_match = scored[0]
+                if best_score >= 2:
+                    params = best_match.get("params") or {}
+                    return {
+                        "text": "Using learned CAD pattern '%s' (score: %d): %s" % (
+                            best_match["name"], best_score,
+                            best_match.get("description", "")[:100]),
+                        "tool_calls": [
+                            {"name": best_match["name"],
+                             "arguments": {k: v for k, v in params.items()}}
+                        ],
+                        "params": params,
+                    }
+        
+        # ── 3. Generic natural-language fallback ────────────────────────────
         return self._generic_plan(text)
 
     # -- modify-the-same-design plans (follow-up builds) ------------------
@@ -475,10 +544,11 @@ class MockCompleter(object):
                     "plate with a boolean cut.",
             "tool_calls": [
                 {"name": "create_box",
-                 "arguments": {"length": 100, "width": 50, "height": 10,
+                 "arguments": {"name": "Block", "length": 100,
+                               "width": 50, "height": 10,
                                "position": [-50, -25, 0]}},
                 {"name": "add_hole",
-                 "arguments": {"target": "Box", "radius": 6, "through": True,
+                 "arguments": {"target": "Block", "radius": 5, "through": True,
                                "position": [0, 0]}},
             ],
         }
@@ -763,6 +833,140 @@ class MockCompleter(object):
             ],
         }
 
+    def _bearing_housing_plan(self, text):
+        """Bearing housing: outer cylinder + central bore + mounting ears + chamfers.
+        Reads dimensions from the prompt; falls back to sensible defaults."""
+        import re
+        dims = CelidusAIServer.extract_dimensions(text)
+        
+        # Extract all numbers with mm
+        nums = [float(m) for m in re.findall(r"(\d+(?:\.\d+)?)\s*mm", text)]
+        # Also catch Ø/diameter notation: Ø50, Ø90, ⌀50
+        bore_match = re.search(r"[Ø⌀\u00d8]?\s*(\d+)\s*(?:mm)?\s*(?:through.bore|bore|hole)",
+                               text, re.IGNORECASE)
+        outer_match = re.search(r"outer.*?(\d+)\s*mm|(\d+)\s*mm.*?outer",
+                                text, re.IGNORECASE)
+        len_match   = re.search(r"length\s+of\s+(\d+)\s*mm|(\d+)\s*mm.*?length",
+                                text, re.IGNORECASE)
+        ear_match   = re.search(r"[Ø⌀\u00d8]?\s*(\d+)\s*mm.*?(?:ear|mount)|"
+                                r"(?:ear|mount).*?[Ø⌀\u00d8]?\s*(\d+)\s*mm",
+                                text, re.IGNORECASE)
+        cham_match  = re.search(r"(\d+)\s*mm\s*chamfer|chamfer.*?(\d+)\s*mm",
+                                text, re.IGNORECASE)
+
+        # Defaults matching the example prompt
+        outer_r  = 45.0   # outer radius → 90 mm diameter
+        length   = 60.0
+        bore_r   = 25.0   # bore radius → 50 mm diameter
+        ear_w    = 20.0   # ear width
+        ear_h    = 20.0   # ear height (sticks out from cylinder)
+        ear_hole = 5.0    # ear hole radius → 10 mm diameter
+        chamfer  = 3.0
+
+        # Apply extracted values
+        if outer_match:
+            v = float(outer_match.group(1) or outer_match.group(2))
+            outer_r = v / 2.0
+        elif nums and max(nums) >= 80:
+            outer_r = max(nums) / 2.0
+
+        if len_match:
+            length = float(len_match.group(1) or len_match.group(2))
+        elif dims.get("length"):
+            length = dims["length"]
+
+        if bore_match:
+            bore_r = float(bore_match.group(1)) / 2.0
+        elif len(nums) >= 2:
+            sorted_nums = sorted(nums)
+            bore_r = sorted_nums[len(sorted_nums)//2] / 2.0
+
+        if ear_match:
+            v = float(next(g for g in ear_match.groups() if g))
+            ear_hole = v / 2.0
+        else:
+            # Default: 10mm diameter = 5mm radius
+            ear_hole = 5.0
+
+        if cham_match:
+            chamfer = float(cham_match.group(1) or cham_match.group(2))
+
+        ear_offset = outer_r + ear_h / 2.0
+        desc = ("Building bearing housing: Ø%.0fmm outer, %.0fmm long, "
+                "Ø%.0fmm bore, 2 × mounting ears (Ø%.0fmm holes), "
+                "%.0fmm chamfer." % (
+                    outer_r*2, length, bore_r*2, ear_hole*2, chamfer))
+
+        return {
+            "text": desc,
+            "tool_calls": [
+                # ── 1. Main cylindrical body ──────────────────────────────
+                {"name": "new_body", "arguments": {"name": "Housing"}},
+                {"name": "sketch_circle", "arguments": {
+                    "body": "Housing", "radius": outer_r, "name": "OuterProfile"}},
+                {"name": "add_pad", "arguments": {
+                    "body": "Housing", "sketch": "OuterProfile",
+                    "length": length, "name": "MainCylinder"}},
+
+                # ── 2. Central through-bore ───────────────────────────────
+                {"name": "sketch_circle", "arguments": {
+                    "body": "Housing", "radius": bore_r,
+                    "name": "BoreProfile"}},
+                {"name": "add_pocket", "arguments": {
+                    "body": "Housing", "sketch": "BoreProfile",
+                    "length": length, "through": True, "name": "Bore"}},
+
+                # ── 3. Mounting ear LEFT ──────────────────────────────────
+                {"name": "new_body", "arguments": {"name": "EarL"}},
+                {"name": "sketch_rectangle", "arguments": {
+                    "body": "EarL",
+                    "length": length, "width": ear_w,
+                    "position": [0, -(outer_r + ear_h / 2.0), 0],
+                    "name": "EarLProfile"}},
+                {"name": "add_pad", "arguments": {
+                    "body": "EarL", "sketch": "EarLProfile",
+                    "length": ear_w, "name": "EarLPad"}},
+
+                # ── 4. Ear LEFT hole ──────────────────────────────────────
+                {"name": "sketch_circle", "arguments": {
+                    "body": "EarL", "radius": ear_hole,
+                    "name": "EarLHoleProfile"}},
+                {"name": "add_pocket", "arguments": {
+                    "body": "EarL", "sketch": "EarLHoleProfile",
+                    "length": ear_w, "through": True, "name": "EarLHole"}},
+
+                # ── 5. Mounting ear RIGHT (mirrored) ──────────────────────
+                {"name": "new_body", "arguments": {"name": "EarR"}},
+                {"name": "sketch_rectangle", "arguments": {
+                    "body": "EarR",
+                    "length": length, "width": ear_w,
+                    "position": [0, outer_r, 0],
+                    "name": "EarRProfile"}},
+                {"name": "add_pad", "arguments": {
+                    "body": "EarR", "sketch": "EarRProfile",
+                    "length": ear_w, "name": "EarRPad"}},
+
+                # ── 6. Ear RIGHT hole ─────────────────────────────────────
+                {"name": "sketch_circle", "arguments": {
+                    "body": "EarR", "radius": ear_hole,
+                    "name": "EarRHoleProfile"}},
+                {"name": "add_pocket", "arguments": {
+                    "body": "EarR", "sketch": "EarRHoleProfile",
+                    "length": ear_w, "through": True, "name": "EarRHole"}},
+
+                # ── 7. Chamfer on outer circular edges ────────────────────
+                {"name": "add_chamfer", "arguments": {
+                    "target": "Housing", "size": chamfer}},
+            ],
+            "params": {
+                "outer_radius": outer_r,
+                "length": length,
+                "bore_radius": bore_r,
+                "ear_hole_radius": ear_hole,
+                "chamfer": chamfer,
+            }
+        }
+
     def _stepped_shaft_plan(self):
         # Three stacked cylinders: z = 0..30 (R20), 30..80 (R15), 80..120 (R10).
         return {
@@ -916,6 +1120,178 @@ class MockCompleter(object):
         # Map common nouns to multi-primitive plans BEFORE falling through
         # to the basic shape detection, so "create a cup" doesn't become a
         # generic box.
+
+        # ── Complex Living/Organic Objects ──────────────────────────────────
+        
+        # Human body / figure / mannequin - more realistic proportions
+        if any(k in t for k in ("human body", "human figure", "person",
+                                 "human", "body", "mannequin", "figure",
+                                 "humanoid")):
+            return {
+                "text": "Building human figure: head, torso, limbs with proper joints.",
+                "tool_calls": [
+                    # Head (sphere with slight oval)
+                    {"name": "create_sphere", "arguments": {
+                        "radius": 100, "position": [0, 0, 1500], "name": "Head"}},
+                    
+                    # Neck
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 40, "height": 100,
+                        "position": [0, 0, 1400], "name": "Neck"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "Neck", "radius": 15}},
+                    
+                    # Torso (tapered box for chest/waist)
+                    {"name": "new_body", "arguments": {"name": "TorsoBody"}},
+                    {"name": "sketch_rectangle", "arguments": {
+                        "body": "TorsoBody", "length": 400, "width": 250,
+                        "centered": True, "name": "ChestProfile"}},
+                    {"name": "add_pad", "arguments": {
+                        "body": "TorsoBody", "sketch": "ChestProfile",
+                        "length": 600, "name": "Torso"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "TorsoBody", "radius": 30}},
+                    
+                    # Arms (tapered cylinders)
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 40, "height": 550,
+                        "position": [-280, 0, 850], "name": "ArmL"}},
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 40, "height": 550,
+                        "position": [280, 0, 850], "name": "ArmR"}},
+                    
+                    # Legs (tapered cylinders)
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 60, "height": 800,
+                        "position": [-100, 0, 0], "name": "LegL"}},
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 60, "height": 800,
+                        "position": [100, 0, 0], "name": "LegR"}},
+                    
+                    # Feet (simplified)
+                    {"name": "create_box", "arguments": {
+                        "length": 100, "width": 250, "height": 40,
+                        "position": [-150, -40, 0], "name": "FootL"}},
+                    {"name": "create_box", "arguments": {
+                        "length": 100, "width": 250, "height": 40,
+                        "position": [50, -40, 0], "name": "FootR"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "FootL", "radius": 15}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "FootR", "radius": 15}},
+                ],
+            }
+
+        # Animals (dog/cat/quadruped) - simplified
+        if any(k in t for k in ("dog", "cat", "animal", "lion", "tiger",
+                                 "horse", "elephant", "bear", "wolf", "fox",
+                                 "deer", "cow", "sheep")):
+            name = "dog" if "dog" in t else "cat" if "cat" in t else "animal"
+            return {
+                "text": f"Building a {name}: body + head + legs.",
+                "tool_calls": [
+                    {"name": "create_box", "arguments": {"length": 300, "width": 120, "height": 150, "position": [-150, -60, 100], "name": "Body"}},
+                    {"name": "create_sphere", "arguments": {"radius": 70, "position": [180, 0, 180], "name": "Head"}},
+                    {"name": "create_cylinder", "arguments": {"radius": 18, "height": 100, "position": [-100, -30, 0], "name": "LegFL"}},
+                    {"name": "create_cylinder", "arguments": {"radius": 18, "height": 100, "position": [100, -30, 0], "name": "LegRL"}},
+                ],
+            }
+
+        # ── Vehicles ────────────────────────────────────────────────────────
+        
+        # Car / automobile - realistic using sketches and curves
+        if any(k in t for k in ("car", "automobile", "vehicle", "sedan",
+                                 "truck", "van", "suv")):
+            return {
+                "text": "Building a realistic car: body profile → pad, wheels with fillets.",
+                "tool_calls": [
+                    # Main body using a realistic profile sketch
+                    {"name": "new_body", "arguments": {"name": "CarBody"}},
+                    {"name": "sketch_rectangle", "arguments": {
+                        "body": "CarBody", "length": 4000, "width": 1800,
+                        "centered": True, "name": "BaseProfile"}},
+                    {"name": "add_pad", "arguments": {
+                        "body": "CarBody", "sketch": "BaseProfile",
+                        "length": 1400, "name": "MainBody"}},
+                    
+                    # Windshield/cabin slope using a chamfer-like approach
+                    {"name": "sketch_rectangle", "arguments": {
+                        "body": "CarBody", "length": 1200, "width": 1600,
+                        "centered": True, "position": [600, 0, 1400],
+                        "name": "RoofProfile"}},
+                    {"name": "add_pad", "arguments": {
+                        "body": "CarBody", "sketch": "RoofProfile",
+                        "length": 800, "name": "Cabin"}},
+                    
+                    # Round all edges for car-like appearance
+                    {"name": "add_fillet", "arguments": {
+                        "target": "CarBody", "radius": 150}},
+                    
+                    # Front wheel
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 350, "height": 250,
+                        "position": [-1200, -1100, 200], "name": "WheelFL"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "WheelFL", "radius": 40}},
+                    
+                    # Rear wheel
+                    {"name": "create_cylinder", "arguments": {
+                        "radius": 350, "height": 250,
+                        "position": [1000, -1100, 200], "name": "WheelRL"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "WheelRL", "radius": 40}},
+                ],
+            }
+
+        # Airplane / aircraft - realistic fuselage with tapered nose
+        if any(k in t for k in ("airplane", "plane", "aircraft", "jet")):
+            return {
+                "text": "Building an airplane: streamlined fuselage + swept wings + tail.",
+                "tool_calls": [
+                    # Fuselage body using revolve for smooth shape
+                    {"name": "new_body", "arguments": {"name": "PlaneBody"}},
+                    {"name": "sketch_circle", "arguments": {
+                        "body": "PlaneBody", "radius": 100, "name": "FuselageProfile"}},
+                    {"name": "add_pad", "arguments": {
+                        "body": "PlaneBody", "sketch": "FuselageProfile",
+                        "length": 800, "name": "MainFuselage"}},
+                    
+                    # Tapered nose cone
+                    {"name": "create_cone", "arguments": {
+                        "radius1": 100, "radius2": 15, "height": 200,
+                        "position": [0, 0, 800], "name": "NoseCone"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "NoseCone", "radius": 20}},
+                    
+                    # Wings with proper airfoil shape (thin swept box)
+                    {"name": "create_box", "arguments": {
+                        "length": 2000, "width": 100, "height": 30,
+                        "position": [-1000, -50, 350], "name": "Wings"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "Wings", "radius": 15}},
+                    
+                    # Tail assembly
+                    {"name": "create_box", "arguments": {
+                        "length": 300, "width": 50, "height": 15,
+                        "position": [-150, -25, 700], "name": "HorizontalStabilizer"}},
+                    {"name": "create_box", "arguments": {
+                        "length": 30, "width": 150, "height": 200,
+                        "position": [-15, -75, 650], "name": "VerticalStabilizer"}},
+                    {"name": "add_fillet", "arguments": {
+                        "target": "VerticalStabilizer", "radius": 10}},
+                ],
+            }
+
+        # Rocket / missile - simplified
+        if any(k in t for k in ("rocket", "missile", "spacecraft")):
+            return {
+                "text": "Building a rocket: body + nose + fins.",
+                "tool_calls": [
+                    {"name": "create_cylinder", "arguments": {"radius": 30, "height": 400, "name": "RocketBody"}},
+                    {"name": "create_cone", "arguments": {"radius1": 30, "radius2": 0, "height": 100, "position": [0, 0, 400], "name": "Nose"}},
+                    {"name": "create_box", "arguments": {"length": 10, "width": 60, "height": 80, "position": [30, -30, 0], "name": "Fin"}},
+                ],
+            }
 
         # Cup / mug / vase / bowl (hollow cylinder)
         if any(k in t for k in ("cup", "mug", "vase", "bowl", "pot",
@@ -1693,6 +2069,9 @@ class HuggingFaceCompleter(object):
     """
 
     provider = "HuggingFace-Local"
+    service_name = "HuggingFace"
+    api_key_env_vars = ("HF_API_TOKEN", "HUGGINGFACE_TOKEN", "HF_TOKEN")
+    api_key_config_key = "huggingface_token"
 
     def __init__(self, model=None, token=None):
         self.model = (
@@ -1805,6 +2184,9 @@ class BAICompleter(object):
     """
 
     provider = "B.AI"
+    service_name = "B.AI"
+    api_key_env_vars = ("BAI_API_KEY",)
+    api_key_config_key = "bai_api_key"
 
     def __init__(self, model=None, api_key=None, api_url=None):
         self.model = (
@@ -1822,6 +2204,8 @@ class BAICompleter(object):
 
     def complete_with_tools(self, system, messages, tools):
         """Send prompt to B.AI and parse OpenAI-format response."""
+        if not self._api_key:
+            raise RuntimeError("B.AI API key required. Enter one in the launcher.")
         # Build messages in OpenAI format
         api_messages = [{"role": "system", "content": system}]
         for m in messages:
@@ -1893,36 +2277,50 @@ class BAICompleter(object):
 
 
 class NVIDIACompleter(object):
-    """Chat completion client for NVIDIA NIM (OpenAI-compatible API).
+    """Chat completion via NVIDIA NIM using the openai SDK.
 
-    Usage:
-        Set in src/.env:
-            NVIDIA_API_KEY=nvapi-xxxxx
-            NVIDIA_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
-
-        Then:
-            python -m src.celidusai_server --provider nvidia
+    Uses streaming + reasoning (thinking) mode for best results.
+    Set in src/.env:
+        NVIDIA_API_KEY=nvapi-xxxxx
+        NVIDIA_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
+        NVIDIA_API_URL=https://integrate.api.nvidia.com/v1
+        NVIDIA_DISABLE_THINKING=1   # reasoning models (e.g. z-ai/glm-5.3-flash)
     """
 
     provider = "NVIDIA-NIM"
+    service_name = "NVIDIA NIM"
+    api_key_env_vars = ("NVIDIA_API_KEY",)
+    api_key_config_key = "nvidia_api_key"
 
     def __init__(self, model=None, api_key=None, api_url=None):
-        self.model = (
-            model
-            or os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
-        )
-        self._api_key = (
-            api_key
-            or os.environ.get("NVIDIA_API_KEY", "")
-        )
-        self._api_url = (
-            api_url
-            or os.environ.get("NVIDIA_API_URL",
-                              "https://integrate.api.nvidia.com/v1/chat/completions")
-        )
+        _here = os.path.dirname(os.path.abspath(__file__))
+        _env = os.path.join(_here, ".env")
+        if os.path.isfile(_env):
+            try:
+                from dotenv import load_dotenv
+                load_dotenv(_env)
+            except ImportError:
+                pass
+
+        self.model = model or os.environ.get(
+            "NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
+        self._api_key = api_key or os.environ.get("NVIDIA_API_KEY", "")
+        self._base_url = api_url or os.environ.get(
+            "NVIDIA_API_URL", "https://integrate.api.nvidia.com/v1")
 
     def complete_with_tools(self, system, messages, tools):
-        """Send prompt to NVIDIA NIM and parse OpenAI-format response."""
+        if not self._api_key:
+            raise RuntimeError(
+                "NVIDIA NIM API key required. Enter one in the launcher.")
+        from openai import OpenAI
+
+        client = OpenAI(
+            base_url=self._base_url,
+            api_key=self._api_key,
+            timeout=120.0,  # match the rest of the system - SDK default is 600s
+        )
+
+        # Build messages in OpenAI format
         api_messages = [{"role": "system", "content": system}]
         for m in messages:
             role = m.get("role", "user")
@@ -1941,55 +2339,166 @@ class NVIDIACompleter(object):
             else:
                 api_messages.append({"role": role, "content": content})
 
-        payload = {
-            "model": self.model,
-            "messages": api_messages,
-            "temperature": 0.2,
-            "top_p": 0.95,
-            "max_tokens": 4096,
-            "stream": False,
-        }
+        # Build kwargs
+        kwargs = dict(
+            model=self.model,
+            messages=api_messages,
+            temperature=0.6,
+            top_p=0.95,
+            max_tokens=8192,
+            stream=False,
+        )
         if tools:
-            payload["tools"] = tools
+            kwargs["tools"] = tools
+            kwargs["tool_choice"] = "auto"
+
+        # Reasoning models (e.g. z-ai/glm-5.3-flash) can spend minutes in
+        # hidden chain-of-thought and blow the 120s HTTP timeout. Disable
+        # thinking unless the caller opted out of the opt-out.
+        if os.environ.get("NVIDIA_DISABLE_THINKING", "") not in (
+                "", "0", "false", "False"):
+            kwargs["extra_body"] = {"chat_template_kwargs":
+                                    {"enable_thinking": False}}
 
         try:
-            req = urllib.request.Request(
-                self._api_url,
-                data=json.dumps(payload).encode("utf-8"),
-                headers={
-                    "Authorization": "Bearer " + self._api_key,
-                    "Content-Type": "application/json",
-                },
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=120) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", "replace")[:500]
-            raise RuntimeError("NVIDIA NIM API error %s: %s" % (exc.code, body))
-        except urllib.error.URLError as exc:
-            raise RuntimeError("Could not reach NVIDIA NIM: %s" % exc.reason)
+            completion = client.chat.completions.create(**kwargs)
+        except Exception as exc:
+            raise RuntimeError("NVIDIA NIM error: %s" % exc)
 
-        # Parse OpenAI-format response
-        try:
-            msg = data["choices"][0]["message"]
-        except (KeyError, IndexError, TypeError):
-            raise RuntimeError(
-                "Unexpected NVIDIA response: %s" % str(data)[:500])
+        msg = completion.choices[0].message
 
-        calls = []
-        for tc in msg.get("tool_calls") or []:
-            fn = tc.get("function", {})
+        # Parse tool calls
+        tool_calls = []
+        for tc in getattr(msg, "tool_calls", None) or []:
+            fn = tc.function
             try:
-                args = json.loads(fn.get("arguments") or "{}")
+                args = json.loads(fn.arguments) if fn.arguments else {}
             except (ValueError, TypeError):
                 args = {}
-            calls.append({
-                "id": tc.get("id") or ("call_%d" % len(calls)),
-                "name": fn.get("name"),
+            tool_calls.append({
+                "id": tc.id or ("call_%d" % len(tool_calls)),
+                "name": fn.name,
                 "arguments": args,
             })
-        return {"text": msg.get("content") or "", "tool_calls": calls}
+
+        return {
+            "text": msg.content or "",
+            "tool_calls": tool_calls,
+        }
+
+    def tool_result_message(self, tool_call_id, result):
+        return {"role": "tool", "tool_call_id": tool_call_id, "content": result}
+
+
+class GoogleCompleter(object):
+    """Chat completion client for Google Gemini API."""
+
+    provider = "Google"
+    service_name = "Google Gemini"
+    api_key_env_vars = ("GOOGLE_API_KEY",)
+    api_key_config_key = "google_api_key"
+
+    def __init__(self, model=None, api_key=None):
+        # Load .env file relative to this source file
+        _here = os.path.dirname(os.path.abspath(__file__))
+        _env = os.path.join(_here, ".env")
+        if os.path.isfile(_env):
+            try:
+                from dotenv import load_dotenv
+                load_dotenv(_env)
+            except ImportError:
+                pass
+        self.model = model or os.environ.get("GOOGLE_MODEL", "gemini-flash-latest")
+        self.api_key = api_key or os.environ.get("GOOGLE_API_KEY")
+        self.base_url = "https://generativelanguage.googleapis.com/v1beta/models"
+
+    def complete_with_tools(self, system, messages, tools):
+        if not self.api_key:
+            raise RuntimeError(
+                "Google Gemini API key required. Enter one in the launcher.")
+        import requests
+        
+        # Convert OpenAI-style messages to Gemini format
+        contents = []
+        system_included = False
+        for msg in messages:
+            role = msg.get("role")
+            content = msg.get("content", "")
+            
+            if role == "system":
+                continue
+            elif role == "user":
+                # Prepend system prompt to first user message
+                if not system_included:
+                    content = system + "\n\n" + content
+                    system_included = True
+                contents.append({"role": "user", "parts": [{"text": content}]})
+            elif role == "assistant":
+                contents.append({"role": "model", "parts": [{"text": content}]})
+            elif role == "tool":
+                contents.append({"role": "function", "parts": [{"text": content}]})
+        
+        # Convert tools to Gemini function declarations
+        function_declarations = []
+        for tool in tools:
+            if tool.get("type") == "function":
+                func = tool["function"]
+                function_declarations.append({
+                    "name": func["name"],
+                    "description": func.get("description", ""),
+                    "parameters": func.get("parameters", {})
+                })
+        
+        payload = {
+            "contents": contents,
+            "generationConfig": {
+                "temperature": 0.7,
+                "maxOutputTokens": 8192,
+            }
+        }
+        
+        if function_declarations:
+            payload["tools"] = [{"functionDeclarations": function_declarations}]
+        
+        url = f"{self.base_url}/{self.model}:generateContent"
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.api_key
+        }
+        
+        try:
+            response = requests.post(url, headers=headers, json=payload, timeout=60)
+            response.raise_for_status()
+            data = response.json()
+            
+            # Parse Gemini response
+            candidates = data.get("candidates", [])
+            if not candidates:
+                return {"text": "No response from Gemini"}
+            
+            candidate = candidates[0]
+            content = candidate.get("content", {})
+            parts = content.get("parts", [])
+            
+            # Extract text and function calls
+            text = ""
+            tool_calls = []
+            
+            for part in parts:
+                if "text" in part:
+                    text += part["text"]
+                elif "functionCall" in part:
+                    fc = part["functionCall"]
+                    tool_calls.append({
+                        "id": f"call_{len(tool_calls)}",
+                        "name": fc.get("name"),
+                        "arguments": fc.get("args", {})
+                    })
+            
+            return {"text": text, "tool_calls": tool_calls}
+            
+        except Exception as exc:
+            return {"text": f"Gemini API error: {exc}"}
 
     def tool_result_message(self, tool_call_id, result):
         return {"role": "tool", "tool_call_id": tool_call_id, "content": result}
@@ -2021,10 +2530,28 @@ class Job(object):
         self.metrics = None
         self.critique = []
         self.pattern = None
+        # Live preview: SSE subscribers
+        self.preview_subscribers = []
+        self._sub_lock = threading.Lock()
 
     def add_step(self, kind, text):
         with self._lock:
             self.steps.append({"kind": kind, "text": text})
+        # Broadcast to live preview subscribers
+        self._broadcast_preview({"type": "step", "kind": kind, "text": text})
+    
+    def _broadcast_preview(self, data):
+        """Send event to all SSE subscribers."""
+        import queue
+        with self._sub_lock:
+            dead = []
+            for q in self.preview_subscribers:
+                try:
+                    q.put_nowait(data)
+                except queue.Full:
+                    dead.append(q)
+            for q in dead:
+                self.preview_subscribers.remove(q)
 
     def snapshot(self):
         with self._lock:
@@ -2338,7 +2865,14 @@ def run_agent(job, server):
 
 
 def _resolve_args(args, params):
-    """Substitute ${name} placeholders in tool arguments using named params."""
+    """Substitute ${name} placeholders in tool arguments using named params.
+
+    Numeric strings are coerced to numbers: some models (e.g. reasoning
+    models with thinking enabled) emit dimensions as "18" instead of 18,
+    which FreeCAD rejects with 'Either three floats, tuple or Vector
+    expected'. Object names never look like plain numbers, so coercion is
+    safe.
+    """
     if isinstance(args, dict):
         return {k: _resolve_args(v, params) for k, v in args.items()}
     if isinstance(args, list):
@@ -2348,6 +2882,10 @@ def _resolve_args(args, params):
             name = args[2:-1]
             if name in params:
                 return params[name]
+        if re.fullmatch(r"-?\d+", args):
+            return int(args)
+        if re.fullmatch(r"-?\d+\.\d+", args):
+            return float(args)
         return args
     return args
 
@@ -2427,10 +2965,17 @@ def _wait_for_results(job, server, timeout):
 # HTTP server
 # ---------------------------------------------------------------------------
 
+def _server_needs_api_key(server):
+    import celidusai_core
+    return celidusai_core.completer_needs_api_key(server.completer)
+
+
 class CelidusAIServer(object):
     def __init__(self, completer, launch_freecad=True):
         self.completer = completer
         self.launch_freecad = launch_freecad
+        self._inject_completer(completer)
+        
         self.jobs = {}
         self.driver_connected = False
         self.driver_info = {}
@@ -2486,6 +3031,16 @@ class CelidusAIServer(object):
             self.build123d_learned = self.learn_build123d()
         except Exception:  # noqa: BLE001 - knowledge is a bonus, never fatal
             pass
+
+    def _inject_completer(self, completer):
+        # Inject server reference into MockCompleter so it can use learned tools
+        if hasattr(completer, 'set_server'):
+            completer.set_server(self)
+
+    def set_completer(self, completer):
+        """Swap the active provider (used by the launcher's API-key dialog)."""
+        self.completer = completer
+        self._inject_completer(completer)
 
     def new_job(self, prompt):
         self._counter += 1
@@ -3329,34 +3884,148 @@ def make_handler(server):
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", "no-store")
+            origin = self.headers.get("Origin")
+            if self._origin_allowed(origin):
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Vary", "Origin")
+                self.send_header("Access-Control-Allow-Methods",
+                                 "GET, POST, OPTIONS")
+                self.send_header("Access-Control-Allow-Headers",
+                                 "Content-Type")
             self.end_headers()
             self.wfile.write(body)
+
+        def _origin_allowed(self, origin):
+            if not origin:
+                return True
+            port = self.server.server_port
+            return origin in {
+                "http://localhost:%d" % port,
+                "http://127.0.0.1:%d" % port,
+                "http://[::1]:%d" % port,
+            }
+
+        def _reject_cross_origin(self):
+            origin = self.headers.get("Origin")
+            if origin and not self._origin_allowed(origin):
+                self._send(403, {"error": "cross-origin requests are not allowed"})
+                return True
+            return False
+
+        def do_OPTIONS(self):
+            """Handle pre-flight requests only for the local launcher origin."""
+            if self._reject_cross_origin():
+                return
+            self.send_response(204)
+            origin = self.headers.get("Origin")
+            if origin:
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods",
+                             "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
 
         def _read_json(self):
             length = int(self.headers.get("Content-Length") or 0)
             if length == 0:
                 return {}
+            if length > MAX_REQUEST_BYTES:
+                self._send(413, {"error": "request body is too large"})
+                raise ValueError("request body is too large")
             raw = self.rfile.read(length)
             try:
                 return json.loads(raw.decode("utf-8"))
-            except ValueError:
-                return {}
+            except (ValueError, UnicodeDecodeError) as exc:
+                # Send a proper 400 so the client sees a meaningful error
+                # instead of a silent {} that causes confusing downstream 400s
+                self._send(400, {"error": "Invalid JSON body: %s" % exc})
+                raise  # propagate so the caller's try/except can bail early
 
         def do_GET(self):
             if self.path == "/" or self.path == "/index.html":
-                page = os.path.join(os.path.dirname(_HERE), "launcher", "index.html")
-                if os.path.isfile(page):
-                    self._send(200, open(page, "r", encoding="utf-8").read(),
-                               "text/html; charset=utf-8")
-                else:
-                    self._send(404, "launcher/index.html not found", "text/plain")
+                # Serve the launcher page from the in-process cache when
+                # available — falls back to reading from disk on first request
+                # or after a reload. The cache is intentionally skipped when
+                # the server is in dev mode (CELIDUSAI_DEV=1).
+                cached = getattr(server, "_launcher_html", None)
+                dev_mode = os.environ.get("CELIDUSAI_DEV", "").lower() == "1"
+                if cached is None or dev_mode:
+                    page = os.path.join(
+                        os.path.dirname(_HERE), "launcher", "index.html")
+                    if os.path.isfile(page):
+                        with open(page, "r", encoding="utf-8") as f:
+                            cached = f.read()
+                        if not dev_mode:
+                            server._launcher_html = cached
+                    else:
+                        self._send(404, "launcher/index.html not found",
+                                   "text/plain")
+                        return
+                self._send(200, cached, "text/html; charset=utf-8")
+                return
             elif self.path == "/api/status":
                 self._send(200, {
                     "driver_connected": server.driver_alive(),
                     "driver_info": server.driver_info,
                     "freecad_found": find_freecad() is not None,
                     "jobs": len(server.jobs),
+                    "provider": getattr(server.completer, "provider", "Unknown"),
+                    "needs_api_key": _server_needs_api_key(server),
                 })
+            elif self.path.startswith("/api/preview/"):
+                # Live preview SSE stream: /api/preview/{job_id}
+                job_id = self.path.split("/")[-1]
+                job = server.jobs.get(job_id)
+                if not job:
+                    self._send(404, {"error": "Job not found"})
+                    return
+                
+                # Setup SSE stream
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Connection", "keep-alive")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                
+                # Subscribe to job updates
+                import queue
+                q = queue.Queue(maxsize=100)
+                with job._sub_lock:
+                    job.preview_subscribers.append(q)
+                
+                try:
+                    # Send existing steps first
+                    with job._lock:
+                        for step in job.steps:
+                            msg = "data: %s\n\n" % json.dumps(step)
+                            self.wfile.write(msg.encode())
+                            self.wfile.flush()
+                    
+                    # Stream new events as they happen
+                    while job.status not in ("done", "failed"):
+                        try:
+                            event = q.get(timeout=30)
+                            msg = "data: %s\n\n" % json.dumps(event)
+                            self.wfile.write(msg.encode())
+                            self.wfile.flush()
+                        except queue.Empty:
+                            # Keepalive ping
+                            self.wfile.write(b": keepalive\n\n")
+                            self.wfile.flush()
+                    
+                    # Send final completion event
+                    final = {"type": "complete", "status": job.status}
+                    self.wfile.write(("data: %s\n\n" % json.dumps(final)).encode())
+                    self.wfile.flush()
+                except Exception:
+                    pass
+                finally:
+                    with job._sub_lock:
+                        if q in job.preview_subscribers:
+                            job.preview_subscribers.remove(q)
             elif self.path.startswith("/api/jobs/"):
                 job_id = self.path.split("/")[-1]
                 job = server.jobs.get(job_id)
@@ -3384,6 +4053,22 @@ def make_handler(server):
                 self._send(404, {"error": "not found"})
 
         def do_POST(self):
+            if self._reject_cross_origin():
+                return
+            # Wrap everything so a _read_json parse error (which sends a 400
+            # and re-raises) doesn't crash the handler thread.
+            try:
+                self._do_post_inner()
+            except (ValueError, UnicodeDecodeError):
+                pass  # _read_json already sent the 400 response
+            except Exception as exc:  # noqa: BLE001
+                print("CelidusAI request failed: %s" % exc, file=sys.stderr)
+                try:
+                    self._send(500, {"error": "Internal server error"})
+                except Exception:
+                    pass
+
+        def _do_post_inner(self):
             if self.path == "/api/undo":
                 job_id, err = server.undo()
                 if err:
@@ -3396,11 +4081,36 @@ def make_handler(server):
                     self._send(400, {"error": err})
                 else:
                     self._send(200, {"job_id": job_id, "kind": "redo"})
+            elif self.path == "/api/config":
+                data = self._read_json()
+                provider = (data.get("provider") or "").strip().lower()
+                if not provider:
+                    self._send(400, {"error": "provider is required"})
+                    return
+                api_key = (data.get("api_key") or "").strip()
+                try:
+                    new_completer = build_completer(provider, api_key=api_key or None)
+                except (ValueError, SystemExit) as exc:
+                    self._send(400, {"error": str(exc)})
+                    return
+                server.set_completer(new_completer)
+                self._send(200, {
+                    "ok": True,
+                    "provider": new_completer.provider,
+                    "needs_api_key": _server_needs_api_key(server),
+                })
             elif self.path == "/api/build":
                 data = self._read_json()
                 prompt = (data.get("prompt") or "").strip()
                 if not prompt:
                     self._send(400, {"error": "prompt is required"})
+                    return
+                if _server_needs_api_key(server):
+                    self._send(400, {
+                        "error": "API key required for %s. Enter your API key first."
+                                 % getattr(server.completer, "provider", "provider"),
+                        "needs_api_key": True,
+                    })
                     return
                 if not server.driver_alive():
                     server.ensure_freecad()
@@ -3493,34 +4203,40 @@ def make_handler(server):
     return Handler
 
 
-def build_completer(provider):
-    provider = (provider or "mock").lower()
+PROVIDERS = ("openrouter", "openai", "anthropic", "mistral", "nvidia", "google",
+             "bai", "huggingface", "local", "mock")
+
+
+def build_completer(provider, api_key=None):
+    provider = (provider or "openrouter").strip().lower()
     if provider == "mock":
         return MockCompleter()
-    if provider == "local":
+    if provider in ("local", "ollama"):
         return LocalCompleter()
-    if provider in ("huggingface", "hf"):
-        return HuggingFaceCompleter()
-    if provider in ("bai", "b.ai"):
-        return BAICompleter()
     if provider in ("nvidia", "nim"):
-        return NVIDIACompleter()
-    import celidusai_core
+        return NVIDIACompleter(api_key=api_key)
+    if provider in ("google", "gemini"):
+        return GoogleCompleter(api_key=api_key)
+    if provider in ("huggingface", "hf"):
+        return HuggingFaceCompleter(token=api_key)
+    if provider in ("bai", "b.ai"):
+        return BAICompleter(api_key=api_key)
     if provider in ("openai", "openrouter", "anthropic", "mistral"):
+        import celidusai_core
         cls = {
             "openai": celidusai_core.OpenAICompleter,
             "openrouter": celidusai_core.OpenRouterCompleter,
             "anthropic": celidusai_core.AnthropicCompleter,
             "mistral": celidusai_core.MistralCompleter,
         }[provider]
-        return cls()
-    raise SystemExit("Unknown provider: %s (mock, local, huggingface, bai, "
-                     "openai, openrouter, anthropic, mistral)" % provider)
+        return cls(api_key=api_key)
+    raise ValueError(
+        "Unknown provider: %s (%s)" % (provider, ", ".join(PROVIDERS)))
 
 
 def main(argv=None):
     argv = list(argv if argv is not None else sys.argv[1:])
-    provider = "mock"
+    provider = "openrouter"
     port = PORT
     no_launch = False
     i = 0
@@ -3534,11 +4250,20 @@ def main(argv=None):
             no_launch = True
         i += 1
 
-    completer = build_completer(provider)
+    try:
+        completer = build_completer(provider)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None
+    host_error = validate_loopback_host(HOST)
+    if host_error:
+        raise SystemExit(host_error)
     server = CelidusAIServer(completer, launch_freecad=not no_launch)
     httpd = ThreadingHTTPServer((HOST, port), make_handler(server))
     print("CelidusAI launcher on http://%s:%d  (provider: %s)" % (
         HOST, port, completer.provider))
+    if _server_needs_api_key(server):
+        print("API key: not set - enter your own key in the launcher page "
+              "(kept in memory only).")
     print("FreeCAD: %s" % (find_freecad() or "NOT FOUND - set FREECAD_EXE"))
     print("Open the launcher page in your browser, then type a design.")
     try:

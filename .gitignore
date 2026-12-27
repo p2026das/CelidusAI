@@ -2,10 +2,14 @@
 .env
 src/.env
 
-# Python caches
+# Python caches / coverage / local runtime logs
 __pycache__/
 *.pyc
 .pytest_cache/
+.coverage
+htmlcov/
+*.log
+*.err
 
 # Local caches
 .freebuff/
