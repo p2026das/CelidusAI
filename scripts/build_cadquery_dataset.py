@@ -28,15 +28,17 @@ import os
 import subprocess
 import sys
 
-ROOT = os.getcwd()
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "src"))
+import celidusai_paths  # noqa: E402
+
 SRC_DIR = os.path.join(ROOT, "data_sources", "cadquery")
 OUT_DIR = os.path.join(ROOT, "data", "cadquery_clean")
-FC_PYTHON = (r"D:\FreeCAD_1.1.1-Windows-x86_64-py311"
-             r"\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe")
+FC_PYTHON = celidusai_paths.find_freecad_python()
 FC_RENDER = os.path.join(ROOT, "scripts", "_freecad_render.py")
 SRC_URL = ("https://github.com/CadQuery/cadquery/tree/master/examples")
 
-sys.path.insert(0, ROOT)
 from generators.freecad_generator import generate, UnsupportedOperation  # noqa: E402
 from src.validated_cad.compiler import compile_ir  # noqa: E402
 
@@ -146,6 +148,9 @@ def measure_cadquery(code):
 
 def measure_freecad(freecad_code):
     """Run compiled FreeCAD Python headlessly and measure geometry."""
+    if not FC_PYTHON:
+        return {"ok": False,
+                "error": "FreeCAD Python not found; set FREECAD_PYTHON or FREECAD_EXE"}
     try:
         p = subprocess.run([FC_PYTHON, FC_RENDER], input=freecad_code,
                            capture_output=True, text=True, timeout=180)

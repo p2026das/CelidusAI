@@ -214,7 +214,7 @@ correct" are not sufficient.
 
 **R8.1** Execute every generated code string in headless FreeCAD using the
 existing `src/validated_cad/executor.execute_and_measure()` infrastructure.
-FreeCAD path: `D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe`
+FreeCAD path: FreeCAD's bundled Python (set `FREECAD_PYTHON` or `FREECAD_EXE` if non-standard)
 
 **R8.2** For each execution, verify all of the following. A record only
 passes when **every** applicable check passes:

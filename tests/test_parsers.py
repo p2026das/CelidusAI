@@ -141,9 +141,12 @@ def test_python_cad_parser_empty_returns_nothing():
 # FreeCAD .FCStd parser
 # ---------------------------------------------------------------------------
 
+from celidusai_paths import find_freecad_examples_dir  # noqa: E402
+
+_FREECAD_EXAMPLES_DIR = find_freecad_examples_dir()
 FREECAD_EXAMPLES = (
-    "D:/FreeCAD_1.1.1-Windows-x86_64-py311/"
-    "FreeCAD_1.1.1-Windows-x86_64-py311/data/examples/PartDesignExample.FCStd")
+    os.path.join(_FREECAD_EXAMPLES_DIR, "PartDesignExample.FCStd")
+    if _FREECAD_EXAMPLES_DIR else "")
 
 
 @pytest.mark.skipif(not os.path.exists(FREECAD_EXAMPLES),

@@ -1,7 +1,7 @@
 # Findings — Phase 10A
 
 ## Environment
-- FreeCAD python: `D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe` (imports FreeCAD + Part fine).
+- FreeCAD python: set `FREECAD_PYTHON` or `FREECAD_EXE` (auto-detected on standard installs; imports FreeCAD + Part fine).
 - `src/validated_cad/executor.py` needs FreeCAD python (imports FreeCAD lazily).
 - System python (cpython 3.11/3.14) used for non-FreeCAD scripts.
 

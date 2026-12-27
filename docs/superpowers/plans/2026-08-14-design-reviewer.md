@@ -18,7 +18,7 @@
 - DFM thresholds: thin wall < 1.5 mm critical, 1.5–3 mm warning; min radius < 0.5 mm warning; hole ±0.1 mm of standard; draft angle from Z axis > 0.5° on angled faces.
 - Material default: aluminum, density 2700 kg/m³, $3/kg (configurable via `CELIDUSAI_DENSITY_KG_M3` / `CELIDUSAI_PRICE_PER_KG`).
 - Vision model: `qwen/qwen-2.5-vl-72b-instruct` via OpenRouter; API key from `src/.env` (`OPENROUTER_API_KEY`). Never log or echo the key.
-- FreeCAD headless for probes: `D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\freecadcmd.exe`.
+- FreeCAD headless for probes: `freecadcmd` (or set `FREECAD_PYTHON`/`FREECAD_EXE` for a non-standard install).
 - Existing `tests/smoke_test.py` must stay green throughout.
 
 ---
@@ -97,7 +97,7 @@ def test_preferences():
 - [x] **Step 2: Run test to verify it fails**
 
 Run: `python -m pytest tests/test_memory.py -v`
-Expected: FAIL with `ModuleNotFoundError: No module named 'memory'` (tests run from `D:\celidus`, so add a `conftest.py` or run with `src` on path — see Step 4).
+Expected: FAIL with `ModuleNotFoundError: No module named 'memory'` (tests run from the repository root, so add a `conftest.py` or run with `src` on path — see Step 4).
 
 - [x] **Step 3: Write minimal implementation**
 
@@ -601,7 +601,7 @@ with open(OUT, "w", encoding="utf-8") as fh:
 - [x] **Step 2: Run probe to verify it fails**
 
 Run:
-`& "D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\freecadcmd.exe" "D:\celidus\src\CelidusAI-MeasureProbe.FCMacro"`
+`& "$env:FREECAD_PYTHON" "src/CelidusAI-MeasureProbe.FCMacro"`
 Expected: FAIL (`ModuleNotFoundError: No module named 'measure'`) and/or the probe prints a FAIL line for missing metrics.
 
 - [x] **Step 3: Write minimal implementation**

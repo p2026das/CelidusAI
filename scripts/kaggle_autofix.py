@@ -16,9 +16,10 @@ from kaggle.api.kaggle_api_extended import KaggleApi
 api = KaggleApi()
 api.authenticate()
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KERNEL = 'celidusai/celidusai-cad-ir-fine-tune'
-SCRIPT_PATH = 'd:/celidus/scripts/kaggle_finetune.py'
-KERNEL_DIR = 'd:/celidus/kaggle_kernel'
+SCRIPT_PATH = os.path.join(ROOT, 'scripts', 'kaggle_finetune.py')
+KERNEL_DIR = os.path.join(ROOT, 'kaggle_kernel')
 CHECK_INTERVAL = 45  # seconds
 MAX_RETRIES = 3
 
@@ -43,7 +44,7 @@ def get_log():
         return _orig(file, mode, *args, **kwargs)
     builtins.open = _utf8_open
 
-    out_dir = 'd:/celidus/kaggle_output'
+    out_dir = os.path.join(ROOT, 'kaggle_output')
     os.makedirs(out_dir, exist_ok=True)
     try:
         api.kernels_output(KERNEL, path=out_dir)

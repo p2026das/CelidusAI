@@ -41,6 +41,7 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 
 from celidusai_tools import TOOLS, tool_schemas, dispatch, ToolError  # noqa: E402
+import celidusai_paths  # noqa: E402
 import celidusai_learn  # noqa: E402
 import vision  # noqa: E402
 from memory import Memory  # noqa: E402
@@ -79,19 +80,11 @@ LIBRARY_AUTOSTART = os.environ.get("CELIDUSAI_LIBRARY_AUTOSTART", "").lower() in
     "1", "true", "yes")
 MAX_REQUEST_BYTES = int(os.environ.get("CELIDUSAI_MAX_REQUEST_BYTES", "2000000"))
 
-FREECAD_HINTS = [
-    os.environ.get("FREECAD_EXE"),
-    r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\FreeCAD.exe",
-    r"C:\Program Files\FreeCAD\bin\FreeCAD.exe",
-    r"C:\Program Files\FreeCAD 1.0\bin\FreeCAD.exe",
-]
+FREECAD_HINTS = celidusai_paths.candidate_paths()
 
 
 def find_freecad():
-    for hint in FREECAD_HINTS:
-        if hint and os.path.isfile(hint):
-            return hint
-    return None
+    return celidusai_paths.find_freecad_exe()
 
 
 def validate_loopback_host(host):
@@ -3316,7 +3309,8 @@ class CelidusAIServer(object):
         """Locate FreeCAD's data/examples directory (env var or next to the
         discovered FreeCAD executable)."""
         import example_learning
-        return example_learning.find_examples_dir(FREECAD_HINTS)
+        return example_learning.find_examples_dir(
+            FREECAD_HINTS + celidusai_paths.candidate_paths())
 
     def learn_from_examples(self, examples_dir=None):
         """Mine FreeCAD's example .FCStd files: store each one's feature

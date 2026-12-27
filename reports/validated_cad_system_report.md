@@ -4,7 +4,7 @@ Pipeline: user prompt -> LLM IR -> IR validator -> deterministic compiler -> rea
 
 **MODEL ACCURACY** is first-attempt IR correctness. **SYSTEM VALIDATED CAD SUCCESS RATE** is the final PASS through generation -> validation -> repair -> re-validation. 100% is only claimed where every example actually passed the complete chain. No QLoRA training was started; fault_injection simulates an imperfect model to exercise repair.
 
-Benchmark: `D:\celidus\data\benchmark_v2\test.jsonl`
+Benchmark: `data/benchmark_v2/test.jsonl`
 
 ## Per-configuration results
 

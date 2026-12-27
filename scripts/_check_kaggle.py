@@ -21,7 +21,8 @@ def _utf8_open(file, mode='r', *args, **kwargs):
     return _orig_open(file, mode, *args, **kwargs)
 builtins.open = _utf8_open
 
-out_dir = 'd:/celidus/kaggle_output'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+out_dir = os.path.join(ROOT, 'kaggle_output')
 os.makedirs(out_dir, exist_ok=True)
 
 try:

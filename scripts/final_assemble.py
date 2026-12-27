@@ -1,7 +1,8 @@
 import json, os, sys, collections
 
-sys.path.insert(0, r"d:\celidus")
-os.chdir(r"d:\celidus")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 
 from scripts.leakage_checker import (
     norm_text, _concrete_params, _concrete_geometry, _op_seq, _op_signature,

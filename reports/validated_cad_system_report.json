@@ -1,5 +1,5 @@
 {
- "benchmark_source": "D:\\celidus\\data\\benchmark_v2\\test.jsonl",
+ "benchmark_source": "data/benchmark_v2/test.jsonl",
  "command": "scripts/run_validated_cad_benchmark.py",
  "configurations": [
   "deterministic_gold",

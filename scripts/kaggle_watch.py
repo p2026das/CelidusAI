@@ -1,7 +1,8 @@
 import subprocess, sys, time, json, os
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KERNEL = "celidusai/celidusai-cad-ir-fine-tune"
-OUT_DIR = r"d:\celidus\kaggle_output"
+OUT_DIR = os.path.join(ROOT, "kaggle_output")
 STATUS_FILE = os.path.join(OUT_DIR, "watch_status.txt")
 INTERVAL = 60
 MAX_MINUTES = int(sys.argv[1]) if len(sys.argv) > 1 else 120

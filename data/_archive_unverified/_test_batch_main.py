@@ -1,9 +1,13 @@
 import subprocess, json, os, sys, time
-ROOT = r"d:\celidus"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)
+import celidusai_paths
 
-FREECAD = r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe"
+FREECAD = celidusai_paths.find_freecad_python()
+if not FREECAD:
+    raise SystemExit("FreeCAD Python not found; set FREECAD_PYTHON or FREECAD_EXE")
 
 # Load first 5 compilable records
 records = []
@@ -26,8 +30,8 @@ with open(input_path, "w", encoding="utf-8") as fh:
 # Write execution script
 exec_script = """
 import sys, json, os, io
-sys.path.insert(0, r"d:\\celidus")
-os.chdir(r"d:\\celidus")
+sys.path.insert(0, {root})
+os.chdir({root})
 import FreeCAD as App
 import Part
 from src.validated_cad.executor import execute_and_measure
@@ -63,7 +67,8 @@ finally:
 with open(r"{output}", "w", encoding="utf-8") as fh:
     for r in results:
         fh.write(json.dumps(r) + "\\n")
-""".format(input=input_path.replace("\\", "\\\\"), output=output_path.replace("\\", "\\\\"))
+""".format(input=input_path.replace("\\", "\\\\"), output=output_path.replace("\\", "\\\\"),
+           root=json.dumps(ROOT))
 
 script_path = os.path.join(ROOT, "data", "_test_batch_exec.py")
 with open(script_path, "w", encoding="utf-8") as fh:

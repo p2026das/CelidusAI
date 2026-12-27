@@ -1,7 +1,7 @@
 # CelidusAI — Repository Analysis (Phase 1)
 
 **Date:** 2026-08-18
-**Branch:** `master` (D:\celidus)
+**Branch:** `master` (repository root)
 **Purpose:** Inspection report for the QLoRA text-to-CAD fine-tuning pipeline.
 Everything below was verified against the actual repository and the installed
 FreeCAD 1.1.1 (Windows, OCC 7.8.1, headless import verified). Nothing is
@@ -12,7 +12,7 @@ invented; anything not extractable is explicitly marked **unknown**.
 ## 1. Repository structure
 
 ```
-D:\celidus\
+.\
 ├── src/                         # the running CelidusAI agent (Python)
 │   ├── celidusai_server.py      # HTTP server: job engine, agent loop, ~15 REST endpoints
 │   ├── celidusai_core.py        # shared core: LLM clients, system message, execution
@@ -41,7 +41,7 @@ D:\celidus\
 | --- | --- | --- |
 | `.FCStd` in repo | **0** | (no CAD files committed) |
 | `.FCStd` learned from FreeCAD-library | **3,201** | via `fclib_tree.json` + downloads; **3,120 parsed successfully** into `memory.db` |
-| `.FCStd` in FreeCAD `data/examples` | **7** | `D:\FreeCAD_1.1.1-...\data\examples\*.FCStd` |
+| `.FCStd` in FreeCAD `data/examples` | **7** | `data/examples/*.FCStd` |
 | `.step` / `.stp` in library tree | 2,812 + 82 | FreeCAD-library (not parsed today) |
 | `.stl` in library tree | 2,551 | FreeCAD-library (not parsed today) |
 | `.brep` in library tree | 33 | FreeCAD-library (not parsed today) |

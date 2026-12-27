@@ -7,7 +7,7 @@ No QLoRA training yet. benchmark_v2 must remain fully isolated.
 
 ## Current state (verified)
 - `data/expanded_v2/` = 588 records (train 527, validation 33, test 28)
-- FreeCAD headless works: `D:\FreeCAD_1.1.1-...\bin\python.exe`
+- FreeCAD headless works via FreeCAD's bundled Python (`FREECAD_PYTHON`/`FREECAD_EXE`)
 - `generators/freecad_generator.py` — deterministic IR->FreeCAD generator
 - `src/validated_cad/` — executor, geometry_validator, requirements, tolerances,
   compiler, repair, ir_validator (all runnable under FreeCAD python)

@@ -9,10 +9,9 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.getcwd())
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from src.validated_cad.build123d_backend import execute_and_measure
-
-ROOT = os.getcwd()
 DATA = os.path.join(ROOT, "data", "build123d_clean")
 SPLITS = ("train", "validation", "test")
 

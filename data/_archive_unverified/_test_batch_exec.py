@@ -1,13 +1,14 @@
 
 import sys, json, os, io
-sys.path.insert(0, r"d:\celidus")
-os.chdir(r"d:\celidus")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 import FreeCAD as App
 import Part
 from src.validated_cad.executor import execute_and_measure
 
 records = []
-for line in open(r"d:\\celidus\\data\\_test_batch_in.jsonl", encoding="utf-8"):
+for line in open(os.path.join(ROOT, "data", "_test_batch_in.jsonl"), encoding="utf-8"):
     if line.strip():
         records.append(json.loads(line))
 
@@ -34,6 +35,6 @@ try:
 finally:
     sys.stdout = old_stdout
 
-with open(r"d:\\celidus\\data\\_test_batch_out.jsonl", "w", encoding="utf-8") as fh:
+with open(os.path.join(ROOT, "data", "_test_batch_out.jsonl"), "w", encoding="utf-8") as fh:
     for r in results:
         fh.write(json.dumps(r) + "\n")

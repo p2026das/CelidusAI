@@ -51,20 +51,20 @@ verified end-to-end.
 
 ```powershell
 # 1. generator operation validation (FreeCAD python)
-& "D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe" scripts\freecad_validate_ops.py
+& "$env:FREECAD_PYTHON" scripts\freecad_validate_ops.py
 
 # 2. leakage audit
 python scripts\leakage_audit.py
 
 # 3. classification (FreeCAD python)
-& "D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe" scripts\classify_expanded.py
+& "$env:FREECAD_PYTHON" scripts\classify_expanded.py
 
 # 4. assemble expanded_v2 + report
 python scripts\assemble_expanded_v2.py
 
 # 5. benchmark_v2 build + measure (FreeCAD python)
 python scripts\generate_benchmark_v2.py
-& "D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe" scripts\validate_benchmark_v2.py
+& "$env:FREECAD_PYTHON" scripts\validate_benchmark_v2.py
 
 # 6. QLoRA readiness
 python scripts\qlora_readiness.py

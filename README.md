@@ -91,6 +91,32 @@ respond to its reviews** is what makes CelidusAI an agent rather than a code gen
   - OpenRouter: **nothing to install** — the client uses only Python's standard library
 - An API key for at least one provider.
 
+## Fresh clone quick start (any OS)
+
+The runtime and default configuration have no machine-specific paths, bundled
+keys, or required connection to the author's computer. Clone it anywhere and run
+from the repository root:
+
+```bash
+python --version   # Python 3.9+
+python src/celidusai_server.py --provider mock --no-launch --port 8123
+# then open http://127.0.0.1:8123
+```
+
+`mock` is a fully offline demo and needs no API keys or FreeCAD. For real builds,
+install FreeCAD separately and use `--provider openrouter` (enter your own key in
+the launcher, or configure `.env`), or choose another provider. The server binds to
+`127.0.0.1` only and does not auto-download community-library files.
+
+Optional local setup:
+
+- `pip install -e ".[test]"` - run the test suite with `python -m pytest` (FreeCAD-only
+  tests skip automatically when FreeCAD is not installed).
+- `pip install build123d` - run `python scripts/live_preview.py` on
+  `http://127.0.0.1:8080`.
+- FreeCAD is auto-detected on Windows/macOS/Linux; otherwise set `FREECAD_EXE` or
+  `FREECAD_PYTHON` (see `.env.example`).
+
 ## 🛠️ Installation
 
 1. **Copy the `src/` folder** into your FreeCAD macro directory
@@ -207,9 +233,10 @@ model is told exactly which objects are in the document, so it targets them with
 recreating the part. You can chain as many modifications as you like, or click
 **New design** to start over.
 
-> The server locates FreeCAD via the `FREECAD_EXE` env var (or a default path) and
-> launches it so the driver macro can build models. Flags: `--provider mock|openai|
-> openrouter|anthropic|mistral`, `--port 8123`, `--no-launch`.
+> The server locates FreeCAD automatically on Windows, macOS, and Linux, or you can
+> set `FREECAD_EXE` / `FREECAD_PYTHON`, and launches it so the driver macro can build
+> models. Flags: `--provider mock|openai|openrouter|anthropic|mistral`, `--port 8123`,
+> `--no-launch`.
 
 **Learns from FreeCAD's example library.** On startup the server mines every
 `.FCStd` in FreeCAD's `data/examples` folder (zip + `Document.xml`, no FreeCAD
@@ -266,6 +293,8 @@ Progress shows in the launcher and via `GET /api/library/status`; tune with
 | `CELIDUSAI_MEMORY_PATH` | `~/.celidusai/memory.db` | Location of the Design Reviewer's SQLite memory |
 | `CELIDUSAI_DENSITY_KG_M3` | `2700` | Material density for cost estimates (aluminum) |
 | `CELIDUSAI_PRICE_PER_KG` | `3` | Material price per kg for cost estimates |
+| `FREECAD_EXE` / `FREECAD_PYTHON` | auto-detected | FreeCAD executable / bundled Python for non-standard installs |
+| `CELIDUSAI_EXAMPLES_DIR` | auto-detected | FreeCAD `data/examples` directory for example learning |
 
 The system prompt that teaches the model how to drive FreeCAD lives in
 `build_system_message()` in `src/celidusai_core.py` — feel free to tweak it.

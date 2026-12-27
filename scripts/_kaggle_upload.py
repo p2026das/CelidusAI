@@ -4,6 +4,7 @@ import os
 import json
 import traceback
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 token_path = os.path.expanduser("~/.kaggle/access_token")
 if os.path.exists(token_path):
     with open(token_path, "r", encoding="utf-8") as f:
@@ -21,7 +22,7 @@ print("\n[1/2] Uploading training dataset...")
 sys.stdout.flush()
 try:
     result = api.dataset_create_new(
-        folder="d:/celidus/kaggle_upload",
+        folder=os.path.join(ROOT, "kaggle_upload"),
         dir_mode="zip",
         quiet=False,
     )
@@ -36,12 +37,12 @@ print("\n[2/2] Pushing notebook...")
 sys.stdout.flush()
 
 # Create kernel metadata
-kernel_dir = "d:/celidus/kaggle_kernel"
+kernel_dir = os.path.join(ROOT, "kaggle_kernel")
 os.makedirs(kernel_dir, exist_ok=True)
 
 # Copy notebook script
 import shutil
-shutil.copy2("d:/celidus/scripts/kaggle_finetune.py",
+shutil.copy2(os.path.join(ROOT, "scripts", "kaggle_finetune.py"),
              os.path.join(kernel_dir, "kaggle_finetune.py"))
 
 # Write kernel metadata

@@ -29,8 +29,9 @@ import sqlite3
 import sys
 import time
 
-ROOT = os.getcwd()
-sys.path.insert(0, ROOT)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
 from src.validated_cad.build123d_backend import execute_and_measure as b123d_run
 

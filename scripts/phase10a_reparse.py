@@ -20,8 +20,12 @@ import sys
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_DIR = os.path.join(ROOT, "src")
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
+if SRC_DIR not in sys.path:
+    sys.path.insert(0, SRC_DIR)
+import celidusai_paths  # noqa: E402
 
 RAW_BASE = "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/master/"
 TREE = os.path.join(ROOT, "fclib_tree.json")
@@ -29,13 +33,16 @@ CACHE_DIR = os.path.join(ROOT, "data", "reparsed_fcstd")
 DEFAULT_OUT = os.path.join(ROOT, "data", "reparsed_cache.jsonl")
 
 UA = "CelidusAI-Learner/1.0"
+_EXAMPLES_DIR = celidusai_paths.find_freecad_examples_dir()
+_EXAMPLE_NAMES = (
+    "ArchDetail", "BIMExample", "EngineBlock", "FEMExample",
+    "PartDesignExample", "draft_test_objects",
+)
 LOCAL_EXAMPLES = {
-    "ArchDetail": r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\data\examples\ArchDetail.FCStd",
-    "BIMExample": r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\data\examples\BIMExample.FCStd",
-    "EngineBlock": r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\data\examples\EngineBlock.FCStd",
-    "FEMExample": r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\data\examples\FEMExample.FCStd",
-    "PartDesignExample": r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\data\examples\PartDesignExample.FCStd",
-    "draft_test_objects": r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\data\examples\draft_test_objects.FCStd",
+    name: os.path.join(_EXAMPLES_DIR, name + ".FCStd")
+    for name in _EXAMPLE_NAMES
+    if _EXAMPLES_DIR and os.path.isfile(
+        os.path.join(_EXAMPLES_DIR, name + ".FCStd"))
 }
 
 

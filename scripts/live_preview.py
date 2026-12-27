@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Dependency-free live preview server for the validated CAD pipeline.
+"""Local live preview server for the validated CAD pipeline.
 
-Run:  python scripts/live_preview.py   (then open http://localhost:8080)
+Run:  python scripts/live_preview.py   (then open http://127.0.0.1:8080)
+Optional: pip install build123d, and install FreeCAD with FREECAD_PYTHON or
+FREECAD_EXE set. The server binds to loopback only.
 Type a natural-language description (or pick an example id); the server matches
 it to a 100%-verified build123d example, executes it live, and shows the
 generated code, measured geometry, validation result and an SVG render.
@@ -16,14 +18,19 @@ import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
 
-ROOT = os.getcwd()
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from build123d import ExportSVG  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "src"))
+import celidusai_paths  # noqa: E402
+
+try:
+    from build123d import ExportSVG  # noqa: E402
+except ImportError:
+    ExportSVG = None
 
 BUILD123D_DIR = os.path.join(ROOT, "data", "build123d_clean")
 PROVEN_DIR = os.path.join(ROOT, "data", "expanded_proven")
-FC_PYTHON = (r"D:\FreeCAD_1.1.1-Windows-x86_64-py311"
-             r"\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe")
+FC_PYTHON = celidusai_paths.find_freecad_python()
 FC_RENDER = os.path.join(ROOT, "scripts", "_freecad_render.py")
 
 
@@ -63,6 +70,9 @@ def match_example(desc):
 
 def execute_build123d(rec):
     """Execute a build123d example record; return (geometry, svg_data_uri)."""
+    if ExportSVG is None:
+        raise RuntimeError(
+            "build123d is not installed; run: pip install build123d")
     code = rec.get("build123d_code", "")
     n = int(rec["part"].split("ex")[-1])
     ns = {}
@@ -90,6 +100,9 @@ def execute_build123d(rec):
 
 def execute_freecad(rec):
     """Execute a FreeCAD example via the external FreeCAD interpreter."""
+    if not FC_PYTHON:
+        raise RuntimeError(
+            "FreeCAD Python not found; set FREECAD_PYTHON or FREECAD_EXE")
     code = rec.get("freecad_code", "")
     p = subprocess.run([FC_PYTHON, FC_RENDER], input=code,
                        capture_output=True, text=True, timeout=180)
@@ -202,8 +215,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     port = int(os.environ.get("PORT", "8080"))
-    print("Serving live preview at http://localhost:%d  (Ctrl+C to stop)" % port)
-    HTTPServer(("0.0.0.0", port), Handler).serve_forever()
+    print("Serving live preview at http://127.0.0.1:%d  (Ctrl+C to stop)" % port)
+    HTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

@@ -11,14 +11,13 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.getcwd())
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 from generators.freecad_generator import generate
 from src.validated_cad.geometry_validator import GeometryValidator
 from src.validated_cad.tolerances import ToleranceConfig
 from src.validated_cad.requirements import extract_requirements
-
-ROOT = os.getcwd()
 EXEC = os.path.join(ROOT, "data", "phase10a_executed.jsonl")
 OUT_DIR = os.path.join(ROOT, "data", "expanded_clean")
 FAIL_DIR = os.path.join(ROOT, "data", "expanded_clean_failures")

@@ -5,6 +5,9 @@ src/.env
 # Python caches / coverage / local runtime logs
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
 .pytest_cache/
 .coverage
 htmlcov/

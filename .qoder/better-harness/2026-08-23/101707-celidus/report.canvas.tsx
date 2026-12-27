@@ -536,7 +536,7 @@ export default function Report() {
             padding: "16px 0 8px 0",
           }}
         >
-          Better-Harness Analysis · resolved 2026-08-23 · workspace: d:\celidus · score 99/100
+          Better-Harness Analysis · resolved 2026-08-23 · workspace: repository root · score 99/100
         </footer>
       </div>
     </div>

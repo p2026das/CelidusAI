@@ -1,6 +1,6 @@
 {
   "project": "celidus",
-  "workspace": "d:\\celidus",
+  "workspace": ".",
   "analyzed_at": "2026-08-23T10:17:07Z",
   "resolved_at": "2026-08-23T10:45:00Z",
   "summary": "A CAD-AI system (CelidusAI) with a strong, honesty-first validated-CAD pipeline and multi-stage data-quality harness. All eight cross-cutting harness gaps identified in the initial audit have been resolved: pyproject.toml declares dependencies and configures pytest/coverage/ruff/mypy; a GitHub Actions CI workflow and Makefile automate the pipeline; sys.path hacks eliminated via pythonpath; smoke harness converted to 42 pytest functions; FreeCAD path made configurable via env var; exception swallowing replaced with structured logging. Coverage gate set at 35% (actual 36%), ratcheting upward. The validation philosophy remains exemplary, and the surrounding engineering plumbing now matches that bar.",
@@ -169,7 +169,7 @@
     {"priority": 2, "text": "Add a minimal CI workflow (GitHub Actions) running pytest on system Python with FreeCAD-skipped markers", "status": "completed", "evidence": ".github/workflows/ci.yml with lint-and-test + freecad-validation jobs"},
     {"priority": 3, "text": "Convert smoke_test.py into pytest test functions so it joins the unified collection and reporting", "status": "completed", "evidence": "tests/test_smoke.py with 42 pytest functions; smoke_test.py deleted"},
     {"priority": 4, "text": "Add coverage.py with a --cov-fail-under gate to enforce minimum coverage on validated_cad/ and generators/", "status": "completed", "evidence": "pyproject.toml [tool.coverage.run] + [tool.pytest.ini_options] addopts with --cov-fail-under=35 (actual 36%)"},
-    {"priority": 5, "text": "Make the FreeCAD path configurable via FREECAD_PYTHON env var with a sensible default, removing the hardcoded D:\\ path", "status": "completed", "evidence": "phase10a_batch_runner.py FREECAD_PYTHON env var + --freecad-python CLI flag"},
+    {"priority": 5, "text": "Make the FreeCAD path configurable via FREECAD_PYTHON env var with a sensible default, removing hardcoded machine-specific paths", "status": "completed", "evidence": "phase10a_batch_runner.py FREECAD_PYTHON env var + --freecad-python CLI flag"},
     {"priority": 6, "text": "Replace 'except Exception: pass' in run_batch with structured logging + a non-zero exit on unrecoverable failure", "status": "completed", "evidence": "phase10a_batch_runner.py logger.exception/warning/critical calls; FileNotFoundError re-raised"}
   ],
   "metrics": {

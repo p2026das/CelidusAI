@@ -1,8 +1,9 @@
 import sys, json, os
 from collections import Counter
 
-sys.path.insert(0, r"d:\celidus")
-os.chdir(r"d:\celidus")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 sys.stdout.reconfigure(line_buffering=True)
 
 import FreeCAD as App

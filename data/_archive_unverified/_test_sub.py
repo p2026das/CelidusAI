@@ -1,7 +1,12 @@
-import subprocess
+import os, subprocess, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+import celidusai_paths
+FC_PYTHON = celidusai_paths.find_freecad_python()
+if not FC_PYTHON:
+    raise SystemExit("FreeCAD Python not found; set FREECAD_PYTHON or FREECAD_EXE")
 result = subprocess.run(
-    [r"D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe",
-     "-c", "import FreeCAD; print('FC OK')"],
+    [FC_PYTHON, "-c", "import FreeCAD; print('FC OK')"],
     capture_output=True, text=True, timeout=30
 )
 print("returncode:", result.returncode)

@@ -12,7 +12,7 @@ import re
 import sys
 import urllib.request
 
-ROOT = os.getcwd()
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_URL = ("https://raw.githubusercontent.com/gumyr/build123d/dev/docs/"
            "general_examples.py")
 LOCAL_SRC = os.path.join(ROOT, "data", "build123d_examples_source.py")

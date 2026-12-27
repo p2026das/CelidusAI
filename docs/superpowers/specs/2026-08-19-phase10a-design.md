@@ -9,7 +9,7 @@ FreeCAD code; 456 carry `freecad_code = "unknown"`.  The goal is to produce
 Benchmark `data/benchmark_v2/` (185 records) is completely isolated throughout.
 
 FreeCAD 1.1.1 is available headlessly at:
-`D:\FreeCAD_1.1.1-Windows-x86_64-py311\FreeCAD_1.1.1-Windows-x86_64-py311\bin\python.exe`
+FreeCAD's bundled Python (`FREECAD_PYTHON` or `FREECAD_EXE`)
 
 ---
 

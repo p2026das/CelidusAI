@@ -1,6 +1,7 @@
 import sys, os
-sys.path.insert(0, r'd:\celidus')
-os.chdir(r'd:\celidus')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+os.chdir(ROOT)
 import FreeCAD as App
 import Part
 print("FreeCAD OK", flush=True)

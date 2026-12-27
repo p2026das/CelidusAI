@@ -11,6 +11,7 @@ from kaggle.api.kaggle_api_extended import KaggleApi
 api = KaggleApi()
 api.authenticate()
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KERNEL = 'celidusai/celidusai-cad-ir-fine-tune'
 CHECK_INTERVAL = 60  # seconds between checks
 MAX_CHECKS = 90  # ~90 minutes max wait
@@ -33,7 +34,7 @@ def get_log():
         return _orig(file, mode, *args, **kwargs)
     builtins.open = _utf8_open
 
-    out_dir = 'd:/celidus/kaggle_output'
+    out_dir = os.path.join(ROOT, 'kaggle_output')
     os.makedirs(out_dir, exist_ok=True)
     try:
         api.kernels_output(KERNEL, path=out_dir)
@@ -77,7 +78,8 @@ for i in range(MAX_CHECKS):
         for e in last_errors:
             print(f"  {e[:200]}")
         print("\nWill NOT auto-fix (needs manual review).")
-        print("Check full log: d:/celidus/kaggle_output/celidusai-cad-ir-fine-tune.log")
+        print("Check full log: %s" % os.path.join(
+            ROOT, "kaggle_output", "celidusai-cad-ir-fine-tune.log"))
         break
 
     elif status == "CANCELREQUESTED" or status == "CANCEL":
