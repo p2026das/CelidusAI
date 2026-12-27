@@ -11,8 +11,10 @@ htmlcov/
 *.log
 *.err
 
-# Local caches
+# Local caches / editor settings
 .freebuff/
+.vscode/
+.idea/
 
 # Kaggle training outputs (large files)
 kaggle_output/
